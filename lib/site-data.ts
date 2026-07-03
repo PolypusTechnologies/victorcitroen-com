@@ -180,6 +180,7 @@ export const stackEng: string[] = [
 
 export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
 export const work: WorkItem[] = [
+  { img: "/assets/scrapper-engine.jpg", title: "Scrapper Engine", loc: "Switzerland", ct: "Lead-intelligence engine · powers my platforms", href: "https://scrapper-engine-ruddy.vercel.app" },
   { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Zürich, Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
   { img: "/assets/soruel.jpg", title: "Soruel", loc: "Miami, USA", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
   { img: "/assets/hanaboua.jpg", title: "Hana Boua", loc: "Zürich ↔ Marrakech", ct: "Personal brand · skincare & events", href: "https://hanaboua.com" },
