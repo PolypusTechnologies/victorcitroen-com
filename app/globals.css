@@ -95,6 +95,38 @@ html.lenis, html.lenis body { height: auto; }
   .vc-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }
 }
 
+/* Hero aurora — two soft tinted fields drifting very slowly */
+.vc-aurora {
+  width: 640px;
+  height: 640px;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.5;
+}
+.vc-aurora-a {
+  left: -12%;
+  top: -18%;
+  background: radial-gradient(closest-side, rgba(0, 113, 227, 0.18), transparent 70%);
+  animation: vc-drift-a 22s ease-in-out infinite alternate;
+}
+.vc-aurora-b {
+  right: -14%;
+  top: 4%;
+  background: radial-gradient(closest-side, rgba(94, 92, 230, 0.14), transparent 70%);
+  animation: vc-drift-b 26s ease-in-out infinite alternate;
+}
+@keyframes vc-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(9%, 7%, 0) scale(1.12); }
+}
+@keyframes vc-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-8%, 9%, 0) scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vc-aurora { animation: none; }
+}
+
 /* Horizontal work gallery — hide scrollbar, keep it scrollable */
 .vc-gallery { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .vc-gallery::-webkit-scrollbar { display: none; }

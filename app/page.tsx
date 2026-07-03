@@ -4,7 +4,7 @@ import { SystemsBoard } from "@/components/systems-board";
 import { WorkGallery } from "@/components/work-gallery";
 import { ContactForm } from "@/components/contact-form";
 import { LogoMarquee } from "@/components/logo-marquee";
-import { systems, stats, clients, experience } from "@/lib/site-data";
+import { systems, stats, clients, experience, events } from "@/lib/site-data";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -181,6 +181,38 @@ export default function Home() {
               {clients.join("  ·  ")}
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ===== Events ===== */}
+      <section id="events" className="border-t border-line px-6 py-24 sm:py-32">
+        <div className="mx-auto max-w-[900px]">
+          <Reveal>
+            <SectionLabel>Events</SectionLabel>
+            <h2 className="tracking-tighter2 text-[clamp(30px,4.2vw,46px)] font-semibold leading-[1.08]">
+              Out in the field.
+            </h2>
+            <p className="mt-4 max-w-[620px] text-[16px] leading-relaxed text-muted">
+              Hackathons, talks and the rooms where the AI scene actually meets.
+            </p>
+          </Reveal>
+          <Stagger className="mt-10 grid grid-cols-1 gap-5">
+            {events.map((e) => (
+              <StaggerItem key={e.title}>
+                <div className="flex flex-col gap-3 rounded-3xl border border-line bg-paper2 p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.22)] sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">{e.tag}</span>
+                    <h3 className="mt-1.5 text-[20px] font-semibold tracking-tight">{e.title}</h3>
+                    <p className="mt-2 max-w-[520px] text-[14.5px] leading-relaxed text-muted">{e.desc}</p>
+                  </div>
+                  <div className="shrink-0 text-[13px] text-muted sm:text-right">
+                    <div>{e.where}</div>
+                    <div className="mt-0.5">{e.when}</div>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </section>
 

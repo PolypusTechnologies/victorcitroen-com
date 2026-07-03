@@ -159,6 +159,7 @@ export const stack: string[] = [
 export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
 export const work: WorkItem[] = [
   { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
+  { img: "/assets/soruel.jpg", title: "Soruel", loc: "Zürich, Switzerland", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
   { img: "/assets/servicexpress.jpg", title: "VW Service Xpress", loc: "Mexico", ct: "Service-ops · 200+ dealerships" },
   { img: "/assets/uptime.jpg", title: "International Trucks — Uptime", loc: "Mexico", ct: "Workforce compliance" },
   { img: "/assets/varkalai.jpg", title: "Varkalai — Cradle of Fate", loc: "USD 500K-funded", ct: "PC game · COO / Product Owner" },
@@ -178,4 +179,15 @@ export const work: WorkItem[] = [
   { img: "/assets/tomasreyna.jpg", title: "Dr. Tomás Reyna", loc: "Venezuela", ct: "Dental practice platform" },
   { img: "/assets/petitebreak.jpg", title: "PetiteBreak", loc: "Venezuela", ct: "Jewelry e-commerce" },
   { img: "/assets/twohi.jpg", title: "TWOHI", loc: "Venezuela", ct: "Multi-brand e-commerce" },
+];
+
+export type EventItem = { title: string; where: string; when: string; tag: string; desc: string };
+export const events: EventItem[] = [
+  {
+    title: "AI Hackathon — London",
+    where: "London, UK",
+    when: "June 2026",
+    tag: "Hackathon",
+    desc: "48 hours of building with AI teams from across Europe. Full story coming soon.",
+  },
 ];

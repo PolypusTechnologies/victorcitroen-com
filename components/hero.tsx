@@ -6,20 +6,45 @@ import { systems } from "@/lib/site-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/* One quiet line that cycles through the fleet. Static under reduced motion. */
-function Telemetry() {
+/* The fleet, alive in the hero: a strip of system pills with a pulse that
+   travels through them in order — same serpent rhythm as the board below. */
+function FleetStrip() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   useEffect(() => {
     if (reduce) return;
-    const t = setInterval(() => setI((v) => (v + 1) % systems.length), 2600);
+    const t = setInterval(() => setI((v) => (v + 1) % systems.length), 2400);
     return () => clearInterval(t);
   }, [reduce]);
-  const s = systems[i];
+
   return (
-    <p className="font-tele text-[12px] uppercase text-muted" aria-hidden>
-      <span className="text-accent">▸</span> {s.code} — {s.name} · {s.status}
-    </p>
+    <div>
+      <p className="font-tele mb-4 text-[11px] uppercase tracking-[0.14em] text-muted">
+        The fleet · {systems.length} systems
+      </p>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {systems.map((s, idx) => {
+          const on = idx === i && !reduce;
+          return (
+            <a
+              key={s.code}
+              href="#systems"
+              className={`font-tele inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] uppercase transition-all duration-500 ${
+                on
+                  ? "border-accent bg-accent text-white shadow-[0_10px_26px_-12px_rgba(0,113,227,0.55)]"
+                  : "border-line bg-paper2/70 text-muted hover:border-accent hover:text-accent"
+              }`}
+            >
+              <span
+                className={`h-[5px] w-[5px] rounded-full ${on ? "bg-white" : s.status === "LIVE" ? "bg-accent" : "bg-[#a1a1a6]"}`}
+                aria-hidden
+              />
+              {s.code}
+            </a>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -50,11 +75,9 @@ export function Hero() {
         style={{ background: "linear-gradient(to bottom, rgba(245,245,247,0.20) 0%, rgba(245,245,247,0.45) 50%, var(--paper) 100%)" }}
         aria-hidden
       />
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-70"
-        style={{ background: "radial-gradient(closest-side, rgba(0,113,227,0.12), transparent 70%)" }}
-        aria-hidden
-      />
+      {/* slow-drifting aurora — the only ambient motion on the page */}
+      <div className="vc-aurora vc-aurora-a pointer-events-none absolute -z-10" aria-hidden />
+      <div className="vc-aurora vc-aurora-b pointer-events-none absolute -z-10" aria-hidden />
 
       <div className="mx-auto max-w-[920px]">
         <motion.p
@@ -92,8 +115,8 @@ export function Hero() {
           </a>
         </motion.div>
 
-        <motion.div {...rise(4)} className="mx-auto mt-14 max-w-[560px] border-t border-line pt-5">
-          <Telemetry />
+        <motion.div {...rise(4)} className="mx-auto mt-14 max-w-[760px] border-t border-line pt-6">
+          <FleetStrip />
         </motion.div>
       </div>
     </header>
