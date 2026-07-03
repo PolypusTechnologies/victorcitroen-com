@@ -26,14 +26,14 @@ export const SEED_LISTS: SeedList[] = [
     "pitch": "White-label AI video production — they keep the client, you become the invisible factory. Proof link: the VCC video engine samples. Offer: episodes/campaign content at a fraction of shoot cost.",
     "leads": [
       {
-        "name": "12AHEAD",
         "website": "https://12ahead.ch",
         "category": "Marketing & Content Agencies",
-        "email": "hello@12ahead.ch",
         "phone": "+41443221212",
         "linkedin": "https://www.linkedin.com/company/12ahead/",
         "location": "Zürich",
         "source": "serper",
+        "name": "12AHEAD",
+        "email": "hello@12ahead.ch",
         "emails": [
           "hello@12ahead.ch"
         ],
@@ -43,15 +43,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Agence de communication à Genève",
         "website": "https://alternative.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@alternative.ch",
         "phone": "+41 (0)22 322 22 50",
         "linkedin": "https://ch.linkedin.com/company/alternative-communication-sa",
-        "primaryFocus": "Nous sommes une agence de communication à Genève qui allie le beau à l’efficace. La réflexion et la compréhension de vos attentes sont à la source de notre de travail.",
         "location": "Geneva",
         "source": "serper",
+        "name": "Agence de communication à Genève",
+        "primaryFocus": "Nous sommes une agence de communication à Genève qui allie le beau à l’efficace. La réflexion et la compréhension de vos attentes sont à la source de notre de travail.",
+        "email": "info@alternative.ch",
         "emails": [
           "info@alternative.ch"
         ],
@@ -61,14 +61,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Agentur für Werbung, Design, Content &amp; Online Marketing",
         "website": "https://rosarot.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@rosarot.ch",
         "phone": "+41-43-343-39-00",
         "linkedin": "https://ch.linkedin.com/company/rosarot-agentur",
         "location": "Zürich",
         "source": "serper",
+        "name": "Agentur für Werbung, Design, Content & Online Marketing",
+        "email": "info@rosarot.ch",
         "emails": [
           "info@rosarot.ch",
           "lauper@rosarot.ch",
@@ -80,15 +80,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Beyondweb",
         "website": "https://beyondweb.ch",
         "category": "Marketing & Content Agencies",
-        "email": "hello@beyondweb.ch",
         "phone": "+41762618944",
         "linkedin": "https://www.linkedin.com/company/beyondweb-gmbh/about/",
-        "primaryFocus": "Unsere Webdesign Agentur unterstützt ambitionierte KMU bei der Konzeption, Design, Entwicklung und der Vermarktung ihrer Website...",
         "location": "Zug",
         "source": "serper",
+        "name": "Beyondweb",
+        "primaryFocus": "Unsere Webdesign Agentur unterstützt ambitionierte KMU bei der Konzeption, Design, Entwicklung und der Vermarktung ihrer Website...",
+        "email": "hello@beyondweb.ch",
         "emails": [
           "hello@beyondweb.ch",
           "kontakt@deine-domain.ch"
@@ -99,15 +99,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Buxumlunic",
         "website": "https://buxumlunic.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@buxumlunic.ch",
         "phone": "+41229609750",
         "linkedin": "https://ch.linkedin.com/company/buxumlunic",
-        "primaryFocus": "Agence de communication Genève - BuxumLunic conçoit stratégies, branding et campagnes digitales pour accroître votre visibilité.",
         "location": "Geneva",
         "source": "serper",
+        "name": "Buxumlunic",
+        "primaryFocus": "Agence de communication Genève - BuxumLunic conçoit stratégies, branding et campagnes digitales pour accroître votre visibilité.",
+        "email": "info@buxumlunic.ch",
         "emails": [
           "info@buxumlunic.ch"
         ],
@@ -117,15 +117,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "colegram",
         "website": "https://colegram.ch",
         "category": "Marketing & Content Agencies",
-        "email": "hello@colegram.ch",
         "phone": "+41 22 301 83 45",
         "linkedin": "https://www.linkedin.com/company/colegram",
-        "primaryFocus": "L’agence de communication créative et verticale qui développe votre marque et engage vos publics par des opérations digitales et de terrain.",
         "location": "Geneva",
         "source": "serper",
+        "name": "colegram",
+        "primaryFocus": "L’agence de communication créative et verticale qui développe votre marque et engage vos publics par des opérations digitales et de terrain.",
+        "email": "hello@colegram.ch",
         "emails": [
           "hello@colegram.ch"
         ],
@@ -135,15 +135,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Deine Kreativ",
         "website": "https://tincan.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@tincan.ch",
         "phone": "+41 41 510 54 00",
         "linkedin": "https://www.linkedin.com/company/tincan-missions-to-wow",
-        "primaryFocus": "Wir entwickeln kreative Strategien und mutige Konzepte, die ganzheitliche Markenerlebnisse schaffen und Missionen ins Leben rufen, die begeistern.",
         "location": "Zug",
         "source": "serper",
+        "name": "Deine Kreativ",
+        "primaryFocus": "Wir entwickeln kreative Strategien und mutige Konzepte, die ganzheitliche Markenerlebnisse schaffen und Missionen ins Leben rufen, die begeistern.",
+        "email": "info@tincan.ch",
         "emails": [
           "info@tincan.ch",
           "boarding@tincan.ch",
@@ -155,15 +155,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Die Branding",
         "website": "https://allink.ch",
         "category": "Marketing & Content Agencies",
-        "email": "welcome@allink.ch",
         "phone": "+41 43 333 30 90",
         "linkedin": "https://www.linkedin.com/company/allink-ag/",
-        "primaryFocus": "allink ist eine führende Branding- und Marketingagentur in Zürich. Hier finden Sie unsere Arbeiten und Leistungen im Überblick.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Die Branding",
+        "primaryFocus": "allink ist eine führende Branding- und Marketingagentur in Zürich. Hier finden Sie unsere Arbeiten und Leistungen im Überblick.",
+        "email": "welcome@allink.ch",
         "emails": [
           "welcome@allink.ch",
           "welcome@avolut.ch",
@@ -175,15 +175,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "diffrent digital AG",
         "website": "https://diffrent.digital",
         "category": "Marketing & Content Agencies",
-        "email": "info@diffrent.digital",
         "phone": "+41615005115",
         "linkedin": "https://www.linkedin.com/company/diffrentdigital",
-        "primaryFocus": "Full Service Werbeagentur f&uuml;r Kommunikation & Marketing ber&auml;t und begleitet digital & analog! F&uuml;r KMUs um Pratteln, Liestal, Rheinfelden &ndash; und Engadin.",
         "location": "Basel",
         "source": "serper",
+        "name": "diffrent digital AG",
+        "primaryFocus": "Full Service Werbeagentur für Kommunikation & Marketing berät und begleitet digital & analog! Für KMUs um Pratteln, Liestal, Rheinfelden &ndash; und Engadin.",
+        "email": "info@diffrent.digital",
         "emails": [
           "info@diffrent.digital"
         ],
@@ -193,15 +193,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Digital Marketing Agentur",
         "website": "https://sidekicks.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@sidekicks.ch",
         "phone": "+41 61 551 00 81",
         "linkedin": "https://www.linkedin.com/company/yoursidekicks/",
-        "primaryFocus": "Digital Marketing Agentur in Basel mit Fokus auf Strategie, Beratung und Implementation. ✓ Digitale Werbung ✓ SEO ✓ Analytics, Tracking & KPI Dashboards",
         "location": "Basel",
         "source": "serper",
+        "name": "Digital Marketing Agentur",
+        "primaryFocus": "Digital Marketing Agentur in Basel mit Fokus auf Strategie, Beratung und Implementation. ✓ Digitale Werbung ✓ SEO ✓ Analytics, Tracking & KPI Dashboards",
+        "email": "info@sidekicks.ch",
         "emails": [
           "info@sidekicks.ch"
         ],
@@ -211,15 +211,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "dreifive",
         "website": "https://dreifive.com",
         "category": "Marketing & Content Agencies",
-        "email": "info@dreifive.com",
         "phone": "+41 44 485 55 33",
         "linkedin": "https://www.linkedin.com/company/dreifive/",
-        "primaryFocus": "dreifive bietet Leistungen in den Bereichen SEO, SEA, Display Advertising, Social Media und Kreation an den Standorten Konstanz, München, Wien und Zürich.",
         "location": "Zürich",
         "source": "serper",
+        "name": "dreifive",
+        "primaryFocus": "dreifive bietet Leistungen in den Bereichen SEO, SEA, Display Advertising, Social Media und Kreation an den Standorten Konstanz, München, Wien und Zürich.",
+        "email": "info@dreifive.com",
         "emails": [
           "info@dreifive.com"
         ],
@@ -228,18 +228,18 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "ESE Agency",
         "website": "https://eseagency.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@eseagency.ch",
         "phone": "+41522123071",
         "linkedin": "https://www.linkedin.com/company/ese-agency-gmbh",
         "location": "Zürich",
         "source": "serper",
+        "name": "ESE Agency",
+        "email": "info@eseagency.ch",
         "emails": [
           "info@eseagency.ch",
-          "vasb@rfrntrapl.pu",
-          "rznahry@rfrntrapl.pu"
+          "info@eseagency.ch",
+          "emanuel@eseagency.ch"
         ],
         "phones": [
           "+41522123071",
@@ -247,15 +247,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "EtienneEtienne - Agence de communication et publicité à Genève",
         "website": "https://etienneetienne.com",
         "category": "Marketing & Content Agencies",
-        "email": "mail@etienneetienne.com",
         "phone": "022 525 06 00",
         "linkedin": "https://www.linkedin.com/company/agenceetienneetienne",
-        "primaryFocus": "description\" content=\"Agence de communication à Genève. Campagnes 360° print, digital, film et branding conçues pour durer et marquer les esprits.",
         "location": "Geneva",
         "source": "serper",
+        "name": "EtienneEtienne - Agence de communication et publicité à Genè",
+        "primaryFocus": "description\" content=\"Agence de communication à Genève. Campagnes 360° print, digital, film et branding conçues pour durer et marquer les esprits.",
+        "email": "mail@etienneetienne.com",
         "emails": [
           "mail@etienneetienne.com",
           "art@etienneetienne.com"
@@ -265,15 +265,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Film production & video production in Zurich",
         "website": "https://video-production-switzerland.ch",
         "category": "Marketing & Content Agencies",
-        "email": "contact@youstream.ch",
         "phone": "+4143-5340035",
         "linkedin": "https://ch.linkedin.com/company/youstream",
-        "primaryFocus": "We are your professional agency for film production & video production in Zurich & Switzerland for ☑️ image films ☑️ commercials ☑️ explainer videos & more.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Film production & video production in Zurich",
+        "primaryFocus": "We are your professional agency for film production & video production in Zurich & Switzerland for ☑️ image films ☑️ commercials ☑️ explainer videos & more.",
+        "email": "contact@youstream.ch",
         "emails": [
           "contact@youstream.ch",
           "rg@youstream.ch",
@@ -285,15 +285,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Filmproduktion & Videoproduktion aus Zürich",
         "website": "https://youstream.ch",
         "category": "Marketing & Content Agencies",
-        "email": "contact@youstream.ch",
         "phone": "+4143-5340035",
         "linkedin": "https://ch.linkedin.com/company/youstream",
-        "primaryFocus": "Professionelle Filmproduktion für Zürich & die Schweiz » Top-Preise & Referenzen☑️ Filmproduktionsfirma/-agentur youstream☑️.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Filmproduktion & Videoproduktion aus Zürich",
+        "primaryFocus": "Professionelle Filmproduktion für Zürich & die Schweiz » Top-Preise & Referenzen☑️ Filmproduktionsfirma/-agentur youstream☑️.",
+        "email": "contact@youstream.ch",
         "emails": [
           "contact@youstream.ch",
           "rg@youstream.ch",
@@ -305,19 +305,19 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Filmproduktion Zürich",
         "website": "https://mcqueenfilms.com",
         "category": "Marketing & Content Agencies",
-        "email": "uryyb@zpdhrrasvyzf.pbz",
         "phone": "+41 44 500 98 00",
         "linkedin": "https://ch.linkedin.com/company/who%27s-mcqueen-picture-gmbh",
-        "primaryFocus": "Wir sind eine preisgekrönte und nachhaltige Filmproduktion in Zürich, die Werbespots und Film- & Fernsehmedien für Schweizer und globale Kunden produziert.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Filmproduktion Zürich",
+        "primaryFocus": "Wir sind eine preisgekrönte und nachhaltige Filmproduktion in Zürich, die Werbespots und Film- & Fernsehmedien für Schweizer und globale Kunden produziert.",
+        "email": "hello@mcqueenfilms.com",
         "emails": [
-          "uryyb@zpdhrrasvyzf.pbz",
-          "xnyyr@zpdhrrasvyzf.pbz",
-          "cuvyvcc@zpdhrrasvyzf.pbz"
+          "hello@mcqueenfilms.com",
+          "kalle@mcqueenfilms.com",
+          "philipp@mcqueenfilms.com"
         ],
         "phones": [
           "+41 44 500 98 00",
@@ -325,14 +325,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "flin",
         "website": "https://flin.agency",
         "category": "Marketing & Content Agencies",
-        "email": "flin@flin.agency",
         "linkedin": "https://www.linkedin.com/company/flin-agency/",
-        "primaryFocus": "Deine Digital Marketing Agentur in Zürich, Bern & Luzern. Content trifft Performance – SEO, Social, Google Ads & KI. Jetzt austauschen.",
         "location": "Zürich",
         "source": "serper",
+        "name": "flin",
+        "primaryFocus": "Deine Digital Marketing Agentur in Zürich, Bern & Luzern. Content trifft Performance – SEO, Social, Google Ads & KI. Jetzt austauschen.",
+        "email": "flin@flin.agency",
         "emails": [
           "flin@flin.agency",
           "nic@flin.agency",
@@ -340,13 +340,13 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Gla-united",
         "website": "https://gla-united.com",
         "category": "Marketing & Content Agencies",
-        "email": "silvan@gla-united.com",
         "linkedin": "https://www.linkedin.com/company/9489931/",
         "location": "Zug",
         "source": "serper",
+        "name": "Gla-united",
+        "email": "silvan@gla-united.com",
         "emails": [
           "silvan@gla-united.com",
           "ben@gla-united.com",
@@ -354,15 +354,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "here we are",
         "website": "https://here-we-are.ch",
         "category": "Marketing & Content Agencies",
-        "email": "hello@here-we-are.ch",
         "phone": "+41786002120",
         "linkedin": "https://www.linkedin.com/company/here-we-are-ch",
-        "primaryFocus": "Bei here we are geht es nicht nur um Design, Strategie oder Marketing alleine, sondern um das, was man damit bewirkt und auslöst.",
         "location": "Zug",
         "source": "serper",
+        "name": "here we are",
+        "primaryFocus": "Bei here we are geht es nicht nur um Design, Strategie oder Marketing alleine, sondern um das, was man damit bewirkt und auslöst.",
+        "email": "hello@here-we-are.ch",
         "emails": [
           "hello@here-we-are.ch",
           "marco@here-we-are.ch",
@@ -374,14 +374,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Home • Clou Werbeagentur Luzern",
         "website": "https://clou.ch",
         "category": "Marketing & Content Agencies",
-        "email": "hallo@clou.ch",
         "phone": "+41412405662",
         "linkedin": "https://www.linkedin.com/company/clou-werbeagentur/",
         "location": "Zug",
         "source": "serper",
+        "name": "Home • Clou Werbeagentur Luzern",
+        "email": "hallo@clou.ch",
         "emails": [
           "hallo@clou.ch"
         ],
@@ -391,14 +391,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Ihre Online Marketing Agentur aus Zürich.",
         "website": "https://warscher.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@warscher.ch",
         "phone": "+41 44 599 11 06",
         "linkedin": "https://www.linkedin.com/company/warscher/",
         "location": "Zürich",
         "source": "serper",
+        "name": "Ihre Online Marketing Agentur aus Zürich.",
+        "email": "info@warscher.ch",
         "emails": [
           "info@warscher.ch"
         ],
@@ -408,15 +408,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Ihre Online Marketing Agentur Luzern",
         "website": "https://thezone.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@thezone.ch",
         "phone": "+41415620327",
         "linkedin": "https://www.linkedin.com/in/jeremy-joel-leon/",
-        "primaryFocus": "Digitale Werbeagentur in Luzern. The Zone Marketing bringt Ihr Unternehmen mit effektivem Online Marketing noch erfolgreicher nach vorne.",
         "location": "Zug",
         "source": "serper",
+        "name": "Ihre Online Marketing Agentur Luzern",
+        "primaryFocus": "Digitale Werbeagentur in Luzern. The Zone Marketing bringt Ihr Unternehmen mit effektivem Online Marketing noch erfolgreicher nach vorne.",
+        "email": "info@thezone.ch",
         "emails": [
           "info@thezone.ch",
           "peter@parker.com"
@@ -427,14 +427,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "KEYFRAME",
         "website": "https://keyframe.ch",
         "category": "Marketing & Content Agencies",
-        "email": "hello@keyframe.ch",
         "phone": "+41525080885",
         "linkedin": "https://www.linkedin.com/company/keyframe-gmbh",
         "location": "Zürich",
         "source": "serper",
+        "name": "KEYFRAME",
+        "email": "hello@keyframe.ch",
         "emails": [
           "hello@keyframe.ch",
           "jeremy@keyframe.ch",
@@ -446,14 +446,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "KG Media Factory",
         "website": "https://kgmediafactory.com",
         "category": "Marketing & Content Agencies",
-        "email": "beratung@kgmediafactory.com",
         "linkedin": "https://de.linkedin.com/company/kgmediafactory",
-        "primaryFocus": "Film- & Videoproduktion: Produktvideo, Erklärvideo oder Imagefilm, die KG Media Factory realisiert jedes Vorhaben. Jetzt informieren!",
         "location": "Zürich",
         "source": "serper",
+        "name": "KG Media Factory",
+        "primaryFocus": "Film- & Videoproduktion: Produktvideo, Erklärvideo oder Imagefilm, die KG Media Factory realisiert jedes Vorhaben. Jetzt informieren!",
+        "email": "beratung@kgmediafactory.com",
         "emails": [
           "beratung@kgmediafactory.com",
           "phil.heimlich@kgmediafactory.com",
@@ -461,29 +461,29 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Mainfilm",
         "website": "https://mainfilm.tv",
         "category": "Marketing & Content Agencies",
-        "email": "contact@mainfilm.tv",
         "linkedin": "https://www.linkedin.com/company/mainfilm-filmproduktion/?viewAsMember=true",
-        "primaryFocus": "Mainfilm ist Ihre Filmproduktion für Eventfilm, Livestream und Videoproduktion – von der ersten Idee bis zum fertigen Film.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Mainfilm",
+        "primaryFocus": "Mainfilm ist Ihre Filmproduktion für Eventfilm, Livestream und Videoproduktion – von der ersten Idee bis zum fertigen Film.",
+        "email": "contact@mainfilm.tv",
         "emails": [
           "contact@mainfilm.tv",
           "info@mainfilm.tv"
         ]
       },
       {
-        "name": "miind",
         "website": "https://miind.ch",
         "category": "Marketing & Content Agencies",
-        "email": "dpo-google@google.com",
         "phone": "+41 22 506 04 29",
         "linkedin": "http://www.linkedin.com/company/miind",
-        "primaryFocus": "miind est l’agence de référence en stratégie de communication et création de contenus, qui privilégie des solutions de bon sens allant à l’essentiel.",
         "location": "Geneva",
         "source": "serper",
+        "name": "miind",
+        "primaryFocus": "miind est l’agence de référence en stratégie de communication et création de contenus, qui privilégie des solutions de bon sens allant à l’essentiel.",
+        "email": "dpo-google@google.com",
         "emails": [
           "dpo-google@google.com",
           "info@miind.ch"
@@ -494,15 +494,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Neue Sicht",
         "website": "https://neuesicht.ch",
         "category": "Marketing & Content Agencies",
-        "email": "simone.fluri@neuesicht.ch",
         "phone": "+41798144756",
         "linkedin": "https://www.linkedin.com/company/neue-sicht/",
-        "primaryFocus": "Neue Sicht ist eine Kreativagentur für Sinn und Gewinn. Kommunikation und Kreativität sind starke Treiber für den Wandel. NEUE SICHT leistet einen sichtbaren Beitrag zur nachhaltigen Entwicklung unserer Gesellschaft und Umwelt. Sie gibt der Message von Unternehmen, Startups, Produkten, Marken oder Projekten den visuellen Impact, um die nötige Aufmerksamkeit zu erhalten. Neue Sicht engagiert sich für die 17 SDGs die Ziele für nachhaltige Entwicklung (Sustainable Development Goals).",
         "location": "Basel",
         "source": "serper",
+        "name": "Neue Sicht",
+        "primaryFocus": "Neue Sicht ist eine Kreativagentur für Sinn und Gewinn. Kommunikation und Kreativität sind starke Treiber für den Wandel. NEUE SICHT leistet einen sichtbaren Beitrag zur nachhaltigen Entwicklung unserer Gesellschaft und Umwelt. Sie gibt der Message von Unternehmen, Startups, Produkten, Marken oder Projekten den visuellen Impact, um die nötige Aufmerksamkeit zu erhalten. Neue Sicht engagiert sich für die 17 SDGs die Ziele für nachhaltige Entwicklung (Sustainable Development Goals).",
+        "email": "simone.fluri@neuesicht.ch",
         "emails": [
           "simone.fluri@neuesicht.ch"
         ],
@@ -512,15 +512,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "ONELINE",
         "website": "https://oneline.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@oneline.ch",
         "phone": "+41417842380",
         "linkedin": "https://www.linkedin.com/company/oneline-ag/",
-        "primaryFocus": "Digital & Online Marketing und KI Agentur aus Zug und Zürich. Dein Partner für Leads und Sichtbarkeit. Digital Marketing und KI von Profis",
         "location": "Basel",
         "source": "serper",
+        "name": "ONELINE",
+        "primaryFocus": "Digital & Online Marketing und KI Agentur aus Zug und Zürich. Dein Partner für Leads und Sichtbarkeit. Digital Marketing und KI von Profis",
+        "email": "info@oneline.ch",
         "emails": [
           "info@oneline.ch"
         ],
@@ -530,15 +530,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Online Marketing AG",
         "website": "https://online-marketing.ch",
         "category": "Marketing & Content Agencies",
-        "email": "info@online-marketing.ch",
         "phone": "+41 41 510 64 47",
         "linkedin": "https://www.linkedin.com/company/online-marketing-ag/",
-        "primaryFocus": "Ihre Online Marketing Agentur in Zug für datengetriebene Strategien, Performance Marketing, SEO, SEA, Programmatic und Digital Analytics.",
         "location": "Zug",
         "source": "serper",
+        "name": "Online Marketing AG",
+        "primaryFocus": "Ihre Online Marketing Agentur in Zug für datengetriebene Strategien, Performance Marketing, SEO, SEA, Programmatic und Digital Analytics.",
+        "email": "info@online-marketing.ch",
         "emails": [
           "info@online-marketing.ch",
           "max@muster.ch",
@@ -550,15 +550,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Online Marketing Agentur",
         "website": "https://standout.ch",
         "category": "Marketing & Content Agencies",
-        "email": "noah.kaech@standout.ch",
         "phone": "+41415458217",
         "linkedin": "https://www.linkedin.com/in/martinkost/",
-        "primaryFocus": "Standout GmbH – Ihre Online Marketing Agentur seit 2012. Google Premier Partner ✓ Meta Business Partner ✓ Individuelle Angebote & kostenlose Erstberatung ✓",
         "location": "Zug",
         "source": "serper",
+        "name": "Online Marketing Agentur",
+        "primaryFocus": "Standout GmbH – Ihre Online Marketing Agentur seit 2012. Google Premier Partner ✓ Meta Business Partner ✓ Individuelle Angebote & kostenlose Erstberatung ✓",
+        "email": "noah.kaech@standout.ch",
         "emails": [
           "noah.kaech@standout.ch",
           "tiffany.zenklusen@standout.ch",
@@ -577,15 +577,15 @@ export const SEED_LISTS: SeedList[] = [
     "pitch": "Listing-content automation + market and lead-intel dashboards. Proof link: the live housing-market tracker. Offer: fixed-scope build, CHF 5–15k.",
     "leads": [
       {
-        "name": "BARNES Suisse",
         "website": "https://barnes-suisse.ch",
         "category": "Real Estate & Property",
-        "email": "info@barnes-suisse.ch",
         "phone": "+41 22 809 00 75",
         "linkedin": "https://www.linkedin.com/company/barnes-suisse-sa/",
-        "primaryFocus": "Agence Immobilière Suisse Romande, spécialisée dans l&#039;achat, vente de biens immobiliers, et la promotion de projets neufs.",
         "location": "Geneva",
         "source": "serper",
+        "name": "BARNES Suisse",
+        "primaryFocus": "Agence Immobilière Suisse Romande, spécialisée dans l'achat, vente de biens immobiliers, et la promotion de projets neufs.",
+        "email": "info@barnes-suisse.ch",
         "emails": [
           "info@barnes-suisse.ch"
         ],
@@ -594,15 +594,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Baumann Estate AG",
         "website": "https://baumann-estate.ch",
         "category": "Real Estate & Property",
-        "email": "contact@baumann-estate.ch",
         "phone": "+41 44 301 50 00",
         "linkedin": "https://www.linkedin.com/company/baumann-estate/",
-        "primaryFocus": "Immobilien und Liegenschaften kaufen und verkaufen - Ihr Makler für Wohnräume in Kilchberg, Thalwil, Rüschlikon und Zürichsee. Führendes Maklerbüro in der Region Zürich",
         "location": "Zürich",
         "source": "serper",
+        "name": "Baumann Estate AG",
+        "primaryFocus": "Immobilien und Liegenschaften kaufen und verkaufen - Ihr Makler für Wohnräume in Kilchberg, Thalwil, Rüschlikon und Zürichsee. Führendes Maklerbüro in der Region Zürich",
+        "email": "contact@baumann-estate.ch",
         "emails": [
           "contact@baumann-estate.ch",
           "ingila@baumann-estate.ch",
@@ -613,15 +613,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Gewerbe Treuhand AG",
         "website": "https://gewerbe-treuhand.ch",
         "category": "Real Estate & Property",
-        "email": "samuel.stalder@gewerbe-treuhand.ch",
         "phone": "+41 41 319 93 04",
         "linkedin": "https://www.linkedin.com/in/samuel-stalder-20987a220/",
-        "primaryFocus": "Führendes Wirtschaftsberatungsunternehmen - Gewerbe-Treuhand AG seit 1944 - über 150 Experten in 8 Niederlassungen in der Schweiz.",
         "location": "Zug",
         "source": "serper",
+        "name": "Gewerbe Treuhand AG",
+        "primaryFocus": "Führendes Wirtschaftsberatungsunternehmen - Gewerbe-Treuhand AG seit 1944 - über 150 Experten in 8 Niederlassungen in der Schweiz.",
+        "email": "samuel.stalder@gewerbe-treuhand.ch",
         "emails": [
           "samuel.stalder@gewerbe-treuhand.ch",
           "info@gewerbe-treuhand.ch"
@@ -632,17 +632,17 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Ihr persönlicher Immobilienmakler",
         "website": "https://schlatter-immobilien.ch",
         "category": "Real Estate & Property",
-        "email": "vasb@fpuynggre-vzzbovyvra.pu",
         "phone": "+41 43 542 09 23",
         "linkedin": "https://www.linkedin.com/in/muriel-schlatter-72991182",
-        "primaryFocus": "Suchen Sie einen Immobilien-Makler oder möchten Sie Ihr Haus verkaufen? Beratung von A bis Z bei Immobilienverkauf, Erstvermietung, Schätzungen & Bewertungen.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Ihr persönlicher Immobilienmakler",
+        "primaryFocus": "Suchen Sie einen Immobilien-Makler oder möchten Sie Ihr Haus verkaufen? Beratung von A bis Z bei Immobilienverkauf, Erstvermietung, Schätzungen & Bewertungen.",
+        "email": "info@schlatter-immobilien.ch",
         "emails": [
-          "vasb@fpuynggre-vzzbovyvra.pu",
+          "info@schlatter-immobilien.ch",
           "beratung@schlatter-immobilien.ch"
         ],
         "phones": [
@@ -651,14 +651,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Immo",
         "website": "https://immo-treuhand.ch",
         "category": "Real Estate & Property",
-        "email": "info@immo-treuhand.ch",
         "phone": "+41712426020",
         "linkedin": "https://www.linkedin.com/company/immo-treuhand-ag",
         "location": "Zug",
         "source": "serper",
+        "name": "Immo",
+        "email": "info@immo-treuhand.ch",
         "emails": [
           "info@immo-treuhand.ch"
         ],
@@ -668,15 +668,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "IMMOSEEKER.CH | Ihr Immobilienmakler für höchste Ansprüche",
         "website": "https://immoseeker.ch",
         "category": "Real Estate & Property",
-        "email": "info@immoseeker.ch",
         "phone": "+41 (0)31 755 66 11",
         "linkedin": "https://www.linkedin.com/company/immoseeker-ag/",
-        "primaryFocus": "IMMOSEEKER AG - Ihr zuverlässiger und kompetenter Partner rund um Immobilien in Ihrer Region. Wir beraten Sie gerne!",
         "location": "Zürich",
         "source": "serper",
+        "name": "IMMOSEEKER.CH",
+        "primaryFocus": "IMMOSEEKER AG - Ihr zuverlässiger und kompetenter Partner rund um Immobilien in Ihrer Region. Wir beraten Sie gerne!",
+        "email": "info@immoseeker.ch",
         "emails": [
           "info@immoseeker.ch"
         ],
@@ -686,15 +686,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Location et Achat immobilier en Suisse Romande",
         "website": "https://immobilier.ch",
         "category": "Real Estate & Property",
-        "email": "info@immobilier.ch",
         "phone": "+41 22 307 02 20",
         "linkedin": "https://www.linkedin.com/company/immobilier-ch-le-portail-des-professionnels-romands",
-        "primaryFocus": "&#x27A4; Rechercher les annonces immobili&#xE8;res sur immobilier.ch. &#x1F3E0; Appartements &#xE0; louer en Suisse et les derni&#xE8;res nouveaut&#xE9;s de l&#x2019;immobilier a louer en Suisse. D&#xE9;couvrez un large &#xE9;ventail de l'immobilier &#xE0; Gen&#xE8;ve, Fribourg, Neuch&#xE2;tel, Sion, avec nos annonces immobili&#xE8;res des r&#xE9;gies &#xE0; Gen&#xE8;ve et autres villes.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Location et Achat immobilier en Suisse Romande",
+        "primaryFocus": "&#x27A4; Rechercher les annonces immobili&#xE8;res sur immobilier.ch. &#x1F3E0; Appartements &#xE0; louer en Suisse et les derni&#xE8;res nouveaut&#xE9;s de l&#x2019;immobilier a louer en Suisse. D&#xE9;couvrez un large &#xE9;ventail de l'immobilier &#xE0; Gen&#xE8;ve, Fribourg, Neuch&#xE2;tel, Sion, avec nos annonces immobili&#xE8;res des r&#xE9;gies &#xE0; Gen&#xE8;ve et autres villes.",
+        "email": "info@immobilier.ch",
         "emails": [
           "info@immobilier.ch",
           "damien.grosfort@immobilier.ch",
@@ -706,15 +706,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Raiffeisen Immomakler",
         "website": "https://immo.raiffeisen.ch",
         "category": "Real Estate & Property",
-        "email": "hallo@immo.raiffeisen.ch",
         "phone": "+41582572200",
         "linkedin": "https://www.linkedin.com/company/raiffeisenimmomaklerch",
-        "primaryFocus": "Wir beraten, begleiten und unterstützen Verkäufer und Käufer von der ersten Bewertung bis zur Schlüsselübergabe.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Raiffeisen Immomakler",
+        "primaryFocus": "Wir beraten, begleiten und unterstützen Verkäufer und Käufer von der ersten Bewertung bis zur Schlüsselübergabe.",
+        "email": "hallo@immo.raiffeisen.ch",
         "emails": [
           "hallo@immo.raiffeisen.ch"
         ],
@@ -724,15 +724,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Régimo Lausanne, Location de biens immobiliers",
         "website": "https://regimo-lausanne.ch",
         "category": "Real Estate & Property",
-        "email": "christian.catota@regimo.ch",
         "phone": "+41213175858",
         "linkedin": "https://www.linkedin.com/company/r%C3%A9gimo-lausanne-sa/",
-        "primaryFocus": "Régimo Lausanne, location d&#039;appartement, achat d&#039;appartement, offre immobilière Lausanne, location de maison, achat de maison, location de local commercial",
         "location": "Geneva",
         "source": "serper",
+        "name": "Régimo Lausanne, Location de biens immobiliers",
+        "primaryFocus": "Régimo Lausanne, location d'appartement, achat d'appartement, offre immobilière Lausanne, location de maison, achat de maison, location de local commercial",
+        "email": "christian.catota@regimo.ch",
         "emails": [
           "christian.catota@regimo.ch",
           "contact@la.regimo.ch",
@@ -744,15 +744,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Regimo Zürich, Immobilienvermietung",
         "website": "https://regimo-zuerich.ch",
         "category": "Real Estate & Property",
-        "email": "kontakt@zh.regimo.ch",
         "phone": "+41444386060",
         "linkedin": "https://www.linkedin.com/company/regimo-z%C3%BCrich-ag/about/",
-        "primaryFocus": "Regimo Zürich, Wohnung mieten, Wohnung kaufen, Immobilienangebot Zürich, Haus mieten, Haus kaufen, Vermietung von Parkplätzen, Vermietung von Gewerbeflächen",
         "location": "Zürich",
         "source": "serper",
+        "name": "Regimo Zürich, Immobilienvermietung",
+        "primaryFocus": "Regimo Zürich, Wohnung mieten, Wohnung kaufen, Immobilienangebot Zürich, Haus mieten, Haus kaufen, Vermietung von Parkplätzen, Vermietung von Gewerbeflächen",
+        "email": "kontakt@zh.regimo.ch",
         "emails": [
           "kontakt@zh.regimo.ch",
           "info@dp-wired.de",
@@ -764,15 +764,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Rosset",
         "website": "https://rosset.ch",
         "category": "Real Estate & Property",
-        "email": "info@rosset.ch",
         "phone": "+41-22-339-39-39",
         "linkedin": "https://www.linkedin.com/company/rosset-immobilier/",
-        "primaryFocus": "Régie familiale indépendante depuis 1957. Gérance, courtage, copropriété, location, vente et promotion à Genève, Lausanne et Fribourg.",
         "location": "Geneva",
         "source": "serper",
+        "name": "Rosset",
+        "primaryFocus": "Régie familiale indépendante depuis 1957. Gérance, courtage, copropriété, location, vente et promotion à Genève, Lausanne et Fribourg.",
+        "email": "info@rosset.ch",
         "emails": [
           "info@rosset.ch",
           "lausanne@rosset.ch",
@@ -784,15 +784,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Startseite",
         "website": "https://zh.ch",
         "category": "Real Estate & Property",
-        "email": "kommunikation@sk.zh.ch",
         "phone": "+41 43 259 11 11",
         "linkedin": "https://www.linkedin.com/company/kantonzuerich",
-        "primaryFocus": "Offizielle Website des Kantons Zürich.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Startseite",
+        "primaryFocus": "Offizielle Website des Kantons Zürich.",
+        "email": "kommunikation@sk.zh.ch",
         "emails": [
           "kommunikation@sk.zh.ch"
         ],
@@ -802,15 +802,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Startseite",
         "website": "https://stadtzug.ch",
         "category": "Real Estate & Property",
-        "email": "info@stadtzug.ch",
         "phone": "+41587289000",
         "linkedin": "https://www.linkedin.com/company/stadt-zug",
-        "primaryFocus": "Startseite",
         "location": "Zug",
         "source": "serper",
+        "name": "Startseite",
+        "primaryFocus": "Startseite",
+        "email": "info@stadtzug.ch",
         "emails": [
           "info@stadtzug.ch",
           "stadtarchiv@stadtzug.ch",
@@ -822,14 +822,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Steinhof Immobilien Zürich",
         "website": "https://steinhof.ch",
         "category": "Real Estate & Property",
-        "email": "info@steinhof.ch",
         "phone": "+41443688060",
         "linkedin": "https://www.linkedin.com/company/steinhof-immobilien-ag/",
         "location": "Zürich",
         "source": "serper",
+        "name": "Steinhof Immobilien Zürich",
+        "email": "info@steinhof.ch",
         "emails": [
           "info@steinhof.ch",
           "dominic.beer@steinhof.ch",
@@ -841,15 +841,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Swiss Property Management AG",
         "website": "https://swiss-pm.ch",
         "category": "Real Estate & Property",
-        "email": "management@swiss-pm.ch",
         "phone": "+41415447777",
         "linkedin": "https://www.linkedin.com/company/74552234/",
-        "primaryFocus": "Swiss Property Management. Eigentümer und Betreiber eines Portfolios Schweizer Gewerbeimmobilien. Verwaltet mit eigenem Kapital und langfristiger Verantwortung.",
         "location": "Zug",
         "source": "serper",
+        "name": "Swiss Property Management AG",
+        "primaryFocus": "Swiss Property Management. Eigentümer und Betreiber eines Portfolios Schweizer Gewerbeimmobilien. Verwaltet mit eigenem Kapital und langfristiger Verantwortung.",
+        "email": "management@swiss-pm.ch",
         "emails": [
           "management@swiss-pm.ch"
         ],
@@ -859,15 +859,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Tröndle & Partner Immobilien GmbH",
         "website": "https://troendle-partner.ch",
         "category": "Real Estate & Property",
-        "email": "info@troendle-partner.ch",
         "phone": "+41 44 300 20 20",
         "linkedin": "https://www.linkedin.com/company/troendle-partner",
-        "primaryFocus": "Carmen Tröndle ist Ihre Immobilien-Expertin für Bewertung, Verkauf, Kauf und alle Fragen rund um Immobilien im Raum Zürich und Zürichsee.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Tröndle & Partner Immobilien GmbH",
+        "primaryFocus": "Carmen Tröndle ist Ihre Immobilien-Expertin für Bewertung, Verkauf, Kauf und alle Fragen rund um Immobilien im Raum Zürich und Zürichsee.",
+        "email": "info@troendle-partner.ch",
         "emails": [
           "info@troendle-partner.ch"
         ],
@@ -877,14 +877,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "AAA REM AG",
         "website": "https://aaa-zug.ch",
         "category": "Real Estate & Property",
-        "email": "info@website.com",
         "phone": "+41 (0) 4172 00 788",
-        "primaryFocus": "Ihr Ansprechpartner rund um Immobilien in Deutschland und der Deutschschweiz:\nAAA Real Estate Management AG",
         "location": "Zug",
         "source": "serper",
+        "name": "AAA REM AG",
+        "primaryFocus": "Ihr Ansprechpartner rund um Immobilien in Deutschland und der Deutschschweiz:\nAAA Real Estate Management AG",
+        "email": "info@website.com",
         "emails": [
           "info@website.com",
           "info@aaa-zug.ch"
@@ -894,14 +894,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Aplanis Real Estate",
         "website": "https://aplanis.ch",
         "category": "Real Estate & Property",
-        "email": "info@aplanis.ch",
         "phone": "+41 41 710 85 30",
-        "primaryFocus": "Aplanis More then a Asset and Property manager",
         "location": "Zug",
         "source": "serper",
+        "name": "Aplanis Real Estate",
+        "primaryFocus": "Aplanis More then a Asset and Property manager",
+        "email": "info@aplanis.ch",
         "emails": [
           "info@aplanis.ch"
         ],
@@ -910,25 +910,25 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Dein Website-Titel",
         "website": "https://phoenix-treuhand.ch",
         "category": "Real Estate & Property",
-        "email": "benutzer@domain.com",
-        "primaryFocus": "Ihr kompetenter Partner mit über 70 Jahren Erfahrung für professionelle Immobilien-Investitionen in den Regionen Zug, Zürich, Luzern und Aargau.",
         "location": "Zug",
         "source": "serper",
+        "name": "Dein Website-Titel",
+        "primaryFocus": "Ihr kompetenter Partner mit über 70 Jahren Erfahrung für professionelle Immobilien-Investitionen in den Regionen Zug, Zürich, Luzern und Aargau.",
+        "email": "benutzer@domain.com",
         "emails": [
           "benutzer@domain.com"
         ]
       },
       {
-        "name": "Home",
         "website": "https://immobilum-zug.ch",
         "category": "Real Estate & Property",
-        "email": "info@immobilum-zug.ch",
         "phone": "041 727 00 00",
         "location": "Zug",
         "source": "serper",
+        "name": "Home",
+        "email": "info@immobilum-zug.ch",
         "emails": [
           "info@immobilum-zug.ch",
           "info@werbeplaner.ch"
@@ -939,14 +939,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Immobilien Immobilienmakler Immobilienbüro",
         "website": "https://baum-immobilien.de",
         "category": "Real Estate & Property",
-        "email": "info@baum-immobilien.de",
         "phone": "+41 43 456 27 22",
-        "primaryFocus": "Finden Sie zahlreiche Immobilien beim erfahrenen Immobilienmakler mit 30 Jahren Erfahrung. Schnell und zielorientiert Immobilien kaufen, mieten oder anbieten.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Immobilien Immobilienmakler Immobilienbüro",
+        "primaryFocus": "Finden Sie zahlreiche Immobilien beim erfahrenen Immobilienmakler mit 30 Jahren Erfahrung. Schnell und zielorientiert Immobilien kaufen, mieten oder anbieten.",
+        "email": "info@baum-immobilien.de",
         "emails": [
           "info@baum-immobilien.de",
           "konstanz@baum-immobilien.de",
@@ -958,14 +958,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Immobilienbewirtschaftung",
         "website": "https://bruppacher.ch",
         "category": "Real Estate & Property",
-        "email": "verwaltung@bruppacher.ch",
         "phone": "+41442531919",
-        "primaryFocus": "Wenden Sie sich noch heute an das Team der BRUPPACHER Verwaltungs AG in Zürich und profitieren Sie von umfassenden Leistungen zur Immobilienbewirtschaftung.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Immobilienbewirtschaftung",
+        "primaryFocus": "Wenden Sie sich noch heute an das Team der BRUPPACHER Verwaltungs AG in Zürich und profitieren Sie von umfassenden Leistungen zur Immobilienbewirtschaftung.",
+        "email": "verwaltung@bruppacher.ch",
         "emails": [
           "verwaltung@bruppacher.ch",
           "e.bruppacher@bruppacher.ch",
@@ -977,14 +977,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Immoregie sarl",
         "website": "https://immoregie.ch",
         "category": "Real Estate & Property",
-        "email": "contact@immoregie.ch",
         "phone": "0216483142",
-        "primaryFocus": "Régie immobilière à Lausanne spécialisée en administration PPE, gérance locative et courtage immobilier. Actif à Lausanne, Vevey, Montreux et Nyon.",
         "location": "Geneva",
         "source": "serper",
+        "name": "Immoregie sarl",
+        "primaryFocus": "Régie immobilière à Lausanne spécialisée en administration PPE, gérance locative et courtage immobilier. Actif à Lausanne, Vevey, Montreux et Nyon.",
+        "email": "contact@immoregie.ch",
         "emails": [
           "contact@immoregie.ch"
         ],
@@ -994,14 +994,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Property-Management-Comparison",
         "website": "https://property-management.immoverwaltungsvergleich.ch",
         "category": "Real Estate & Property",
-        "email": "info@serviceproviders.ch",
         "phone": "04847445.32",
-        "primaryFocus": "At ⭐Property-Management-Comparison⭐ you&#039;ll find the best property managers in your area. Compare property management companies now - with prices and ratings!",
         "location": "Zug",
         "source": "serper",
+        "name": "Property-Management-Comparison",
+        "primaryFocus": "At ⭐Property-Management-Comparison⭐ you'll find the best property managers in your area. Compare property management companies now - with prices and ratings!",
+        "email": "info@serviceproviders.ch",
         "emails": [
           "info@serviceproviders.ch"
         ],
@@ -1011,13 +1011,13 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Régie Romande SA &#8211; Votre spécialiste de la gestion immobilière",
         "website": "https://regieromande.ch",
         "category": "Real Estate & Property",
-        "email": "info@regieromande.ch",
         "phone": "+41 21 544 14 30",
         "location": "Geneva",
         "source": "serper",
+        "name": "Régie Romande SA &#8211; Votre spécialiste de la gestion imm",
+        "email": "info@regieromande.ch",
         "emails": [
           "info@regieromande.ch"
         ],
@@ -1027,14 +1027,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "SPG",
         "website": "https://spg.ch",
         "category": "Real Estate & Property",
-        "email": "info@spg.ch",
         "phone": "+41588103000",
-        "primaryFocus": "La SPG est un groupe immobilier de référence en Suisse romande, implanté à Genève, Nyon et Lausanne. Nous offrons une expertise intégrée en vente, developments, gestion et travaux, avec un engagement fort en art et durabilité.",
         "location": "Geneva",
         "source": "serper",
+        "name": "SPG",
+        "primaryFocus": "La SPG est un groupe immobilier de référence en Suisse romande, implanté à Genève, Nyon et Lausanne. Nous offrons une expertise intégrée en vente, developments, gestion et travaux, avec un engagement fort en art et durabilité.",
+        "email": "info@spg.ch",
         "emails": [
           "info@spg.ch"
         ],
@@ -1044,14 +1044,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "staging",
         "website": "https://milleniumproperties.ch",
         "category": "Real Estate & Property",
-        "email": "hugo@milleniumproperties.ch",
         "phone": "+41223424412",
-        "primaryFocus": "Agence immobilière à Genève, Millenium Properties vous accompagne sur l’ensemble de vos projets immobiliers que ce soit pour l&#039;achat la vente, la location, l&#039;estimation ou la gestion immobilière. Nous mettons à votre disposition une équipe de professionnels compétents maitrisant parfaitement les particularités du secteur immobilier sur le canton de Genève.",
         "location": "Geneva",
         "source": "serper",
+        "name": "staging",
+        "primaryFocus": "Agence immobilière à Genève, Millenium Properties vous accompagne sur l’ensemble de vos projets immobiliers que ce soit pour l'achat la vente, la location, l'estimation ou la gestion immobilière. Nous mettons à votre disposition une équipe de professionnels compétents maitrisant parfaitement les particularités du secteur immobilier sur le canton de Genève.",
+        "email": "hugo@milleniumproperties.ch",
         "emails": [
           "hugo@milleniumproperties.ch",
           "info@milleniumproperties.ch",
@@ -1063,14 +1063,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Steuerklärung Buchhaltung Steuern",
         "website": "https://treuhand-immobilien.ch",
         "category": "Real Estate & Property",
-        "email": "info@treuhand-immobilien.ch",
         "phone": "0799222244",
-        "primaryFocus": "Zuverlässig, kompetent und preislich attraktiv. Egal ob Buchhaltung, Lohnwesen, Steuererklärung, Marketing Beratung, wir helfen Ihnen weiter!",
         "location": "Zug",
         "source": "serper",
+        "name": "Steuerklärung Buchhaltung Steuern",
+        "primaryFocus": "Zuverlässig, kompetent und preislich attraktiv. Egal ob Buchhaltung, Lohnwesen, Steuererklärung, Marketing Beratung, wir helfen Ihnen weiter!",
+        "email": "info@treuhand-immobilien.ch",
         "emails": [
           "info@treuhand-immobilien.ch"
         ],
@@ -1080,14 +1080,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Stone-Invest",
         "website": "https://stone-invest.ch",
         "category": "Real Estate & Property",
-        "email": "info@stone-invest.fr",
         "phone": "+41223424717",
-        "primaryFocus": "L&#039;agence immobilière Stone Invest propose des appartements et maisons à vendre en Suisse | Annonces de biens immobiliers à louer",
         "location": "Geneva",
         "source": "serper",
+        "name": "Stone-Invest",
+        "primaryFocus": "L'agence immobilière Stone Invest propose des appartements et maisons à vendre en Suisse | Annonces de biens immobiliers à louer",
+        "email": "info@stone-invest.fr",
         "emails": [
           "info@stone-invest.fr",
           "info@stone-invest.ch"
@@ -1098,14 +1098,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Tekton Immobilien Zürich",
         "website": "https://tekton-immobilien.ch",
         "category": "Real Estate & Property",
-        "email": "info@tekton-immobilien.ch",
         "phone": "+41 44 463 51 51",
-        "primaryFocus": "Tekton Immobilien, seit 1934 als Immobilien Treuhänder in Zürich aktiv. Kompetenz in Bewirtschaftung, Verkauf und Verwaltung von Immobilien und Liegenschaften.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Tekton Immobilien Zürich",
+        "primaryFocus": "Tekton Immobilien, seit 1934 als Immobilien Treuhänder in Zürich aktiv. Kompetenz in Bewirtschaftung, Verkauf und Verwaltung von Immobilien und Liegenschaften.",
+        "email": "info@tekton-immobilien.ch",
         "emails": [
           "info@tekton-immobilien.ch"
         ],
@@ -1122,15 +1122,15 @@ export const SEED_LISTS: SeedList[] = [
     "pitch": "Done-for-you event tech: RSVP capture, guest dashboard, native Apple/Google Wallet tickets. Proof: The Circle at Baur au Lac (live case study). Offer: fixed-scope build per event or season.",
     "leads": [
       {
-        "name": "BRANDSOUL | EVERYTHING A BRAND NEEDS.",
         "website": "https://brandsoul.ch",
         "category": "Events & Hospitality",
-        "email": "welcome@brandsoul.ch",
         "phone": "+41435437260",
         "linkedin": "https://ch.linkedin.com/company/brandsoul-ag",
-        "primaryFocus": "WE GIVEYOUR BRANDA HEARTBEATOne that you can see. One that you can feel. One that has an impact. Request a Brand Pulse ConversationNavigate to the next section In einer Welt voller Lärm setzen sich Marken nicht dadurch durch, dass sie lauter sind. Sie setzen sich dadurch durch, dass man sie spürt. Brandsoul ist eine Schweizer",
         "location": "Zürich",
         "source": "serper",
+        "name": "BRANDSOUL",
+        "primaryFocus": "WE GIVEYOUR BRANDA HEARTBEATOne that you can see. One that you can feel. One that has an impact. Request a Brand Pulse ConversationNavigate to the next section In einer Welt voller Lärm setzen sich Marken nicht dadurch durch, dass sie lauter sind. Sie setzen sich dadurch durch, dass man sie spürt. Brandsoul ist eine Schweizer",
+        "email": "welcome@brandsoul.ch",
         "emails": [
           "welcome@brandsoul.ch"
         ],
@@ -1140,15 +1140,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "CB Events Genève",
         "website": "https://cb-events.com",
         "category": "Events & Hospitality",
-        "email": "info@cb-events.com",
         "phone": "+41 78 835 94 18",
         "linkedin": "https://www.linkedin.com/in/valérie-vieille-65976027/",
-        "primaryFocus": "CB Events Genève est une agence événementielle polyvalente au service des entreprises et des associations\nCBE a créé le Cocktail des Décideurs en 2015\nCBE a créé le Salon des Voitures Vintage en 2021\nNous avons une expertise d",
         "location": "Geneva",
         "source": "serper",
+        "name": "CB Events Genève",
+        "primaryFocus": "CB Events Genève est une agence événementielle polyvalente au service des entreprises et des associations\nCBE a créé le Cocktail des Décideurs en 2015\nCBE a créé le Salon des Voitures Vintage en 2021\nNous avons une expertise d",
+        "email": "info@cb-events.com",
         "emails": [
           "info@cb-events.com"
         ],
@@ -1157,14 +1157,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "EAST END",
         "website": "https://east-end.de",
         "category": "Events & Hospitality",
-        "email": "experience-experts@east-end.de",
         "linkedin": "https://www.linkedin.com/company/5701677?trk=tyah&amp;trkInfo=clickedVertical%3Acompany%2CclickedEntityId%3A5701677%2Cidx%3A3-3-6%2CtarId%3A1467129149887%2Ctas%3Aeast%20end%20comm",
-        "primaryFocus": "TOP 3 Eventagentur in Deutschland - 25 Jahre Expertise - live, virtuelle und hybride Events - innovative Ideen & außergewöhnliche Umsetzung",
         "location": "Zürich",
         "source": "serper",
+        "name": "EAST END",
+        "primaryFocus": "TOP 3 Eventagentur in Deutschland - 25 Jahre Expertise - live, virtuelle und hybride Events - innovative Ideen & außergewöhnliche Umsetzung",
+        "email": "experience-experts@east-end.de",
         "emails": [
           "experience-experts@east-end.de",
           "experience@east-end.de",
@@ -1172,14 +1172,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Event Management Software für Organisationen",
         "website": "https://oniva.events",
         "category": "Events & Hospitality",
-        "email": "hello@oniva.events",
         "phone": "00814819 16",
         "linkedin": "https://www.linkedin.com/company/oniva-ag/",
         "location": "Zürich",
         "source": "serper",
+        "name": "Event Management Software für Organisationen",
+        "email": "hello@oniva.events",
         "emails": [
           "hello@oniva.events"
         ],
@@ -1189,15 +1189,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Eventful",
         "website": "https://eventful-agency.ch",
         "category": "Events & Hospitality",
-        "email": "info@eventful-agency.ch",
         "phone": "+41 78 881 97 05",
         "linkedin": "https://www.linkedin.com/company/eventful-agency-gmbh/?viewAsMember=true",
-        "primaryFocus": "Für Agenturen und Veranstalter ist eventful der Single Point of Contact für erstklassiges Hospitality Management.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Eventful",
+        "primaryFocus": "Für Agenturen und Veranstalter ist eventful der Single Point of Contact für erstklassiges Hospitality Management.",
+        "email": "info@eventful-agency.ch",
         "emails": [
           "info@eventful-agency.ch",
           "info@eventful-agency.chweb"
@@ -1207,15 +1207,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "eventorganisation.ch",
         "website": "https://eventorganisation.ch",
         "category": "Events & Hospitality",
-        "email": "info@eventorganisation.ch",
         "phone": "044 956 58 41",
         "linkedin": "https://ch.linkedin.com/company/eventfaszination",
-        "primaryFocus": "Wir sind eine der führenden Eventagenturen in der Schweiz mit Sitz im Grossraum Zürich und haben über 40 Vollzeitmitarbeiter.",
         "location": "Zürich",
         "source": "serper",
+        "name": "eventorganisation.ch",
+        "primaryFocus": "Wir sind eine der führenden Eventagenturen in der Schweiz mit Sitz im Grossraum Zürich und haben über 40 Vollzeitmitarbeiter.",
+        "email": "info@eventorganisation.ch",
         "emails": [
           "info@eventorganisation.ch",
           "dani@eventorganisation.ch",
@@ -1227,15 +1227,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Expat Expo",
         "website": "https://expat-expo.com",
         "category": "Events & Hospitality",
-        "email": "office@expat-expo.com",
         "phone": "+41445520440",
         "linkedin": "https://www.linkedin.com/company/expat-expo/",
-        "primaryFocus": "Expat Expo - GmbH",
         "location": "Geneva",
         "source": "serper",
+        "name": "Expat Expo",
+        "primaryFocus": "Expat Expo - GmbH",
+        "email": "office@expat-expo.com",
         "emails": [
           "office@expat-expo.com",
           "john@doe.com",
@@ -1247,13 +1247,13 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Fête Accomplie",
         "website": "https://feteaccomplie.com",
         "category": "Events & Hospitality",
-        "email": "andreas.pettenhofer@feteaccomplie.com",
         "linkedin": "https://www.linkedin.com/in/andreas-pettenhofer-2ab1221aa/",
         "location": "Zürich",
         "source": "serper",
+        "name": "Fête Accomplie",
+        "email": "andreas.pettenhofer@feteaccomplie.com",
         "emails": [
           "andreas.pettenhofer@feteaccomplie.com",
           "edith.hollenstein@feteaccomplie.com",
@@ -1261,15 +1261,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Gruber Ianeselli",
         "website": "https://gruberianeselli.ch",
         "category": "Events & Hospitality",
-        "email": "ai@gruberianeselli.ch",
         "phone": "+41 44 386 40 50",
         "linkedin": "https://www.linkedin.com/company/37197729/",
-        "primaryFocus": "Ihre Eventagentur in Zürich für Corporate Events, Galas, Kick-offs & Live-Kommunikation. Partner von ZKB, Sunrise, Helsana & Co. Jetzt anfragen.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Gruber Ianeselli",
+        "primaryFocus": "Ihre Eventagentur in Zürich für Corporate Events, Galas, Kick-offs & Live-Kommunikation. Partner von ZKB, Sunrise, Helsana & Co. Jetzt anfragen.",
+        "email": "ai@gruberianeselli.ch",
         "emails": [
           "ai@gruberianeselli.ch",
           "fvm@gruberianeselli.ch",
@@ -1281,15 +1281,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Hroki | Agence événementielle durable à Genève",
         "website": "https://hroki.ch",
         "category": "Events & Hospitality",
-        "email": "contact@hroki.ch",
         "phone": "+41799378067",
         "linkedin": "https://www.linkedin.com/in/anthony-disner/",
-        "primaryFocus": "Découvrez Hroki, votre agence événementielle à Genève. Nous nous engageons à créer des événements écoresponsables.",
         "location": "Geneva",
         "source": "serper",
+        "name": "Hroki",
+        "primaryFocus": "Découvrez Hroki, votre agence événementielle à Genève. Nous nous engageons à créer des événements écoresponsables.",
+        "email": "contact@hroki.ch",
         "emails": [
           "contact@hroki.ch"
         ],
@@ -1299,15 +1299,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Kanton Basel-Stadt",
         "website": "https://bs.ch",
         "category": "Events & Hospitality",
-        "email": "info@bs.ch",
         "phone": "+41-61-267-81-81",
         "linkedin": "https://www.linkedin.com/company/kanton-basel-stadt/",
-        "primaryFocus": "Offizielle Website des Kantons: Informationen zu Behörden, Verwaltung, Online-Dienstleistungen, Politik, Wohnen, Arbeit und Leben auf einen Blick.",
         "location": "Geneva",
         "source": "serper",
+        "name": "Kanton Basel-Stadt",
+        "primaryFocus": "Offizielle Website des Kantons: Informationen zu Behörden, Verwaltung, Online-Dienstleistungen, Politik, Wohnen, Arbeit und Leben auf einen Blick.",
+        "email": "info@bs.ch",
         "emails": [
           "info@bs.ch",
           "redaktion@bs.ch"
@@ -1318,15 +1318,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Live-Marketing & Eventagentur Zürich",
         "website": "https://pointbreak.live",
         "category": "Events & Hospitality",
-        "email": "benutzer@domain.com",
         "phone": "044 500 96 60",
         "linkedin": "https://ch.linkedin.com/company/pointbreak-group",
-        "primaryFocus": "Die Live-Marketing und Eventagentur aus Zürich für das Kreieren einzigartiger Marketingstrategien, Designs, Veranstaltungen und mehr.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Live-Marketing & Eventagentur Zürich",
+        "primaryFocus": "Die Live-Marketing und Eventagentur aus Zürich für das Kreieren einzigartiger Marketingstrategien, Designs, Veranstaltungen und mehr.",
+        "email": "benutzer@domain.com",
         "emails": [
           "benutzer@domain.com",
           "hello@pointbreakevents.ch",
@@ -1338,15 +1338,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "NEPSA",
         "website": "https://nepsa.ch",
         "category": "Events & Hospitality",
-        "email": "info@nepsa.ch",
         "phone": "022 939 13 30",
         "linkedin": "https://www.linkedin.com/company/nepsa/",
-        "primaryFocus": "NEPSA conçoit et produit des événements d’envergure à Genève depuis 25 ans : production, scénographie et coordination complète.",
         "location": "Geneva",
         "source": "serper",
+        "name": "NEPSA",
+        "primaryFocus": "NEPSA conçoit et produit des événements d’envergure à Genève depuis 25 ans : production, scénographie et coordination complète.",
+        "email": "info@nepsa.ch",
         "emails": [
           "info@nepsa.ch"
         ],
@@ -1355,15 +1355,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "RUSHHOUR",
         "website": "https://rushhour.ch",
         "category": "Events & Hospitality",
-        "email": "benutzer@domain.com",
         "phone": "+41792296526",
         "linkedin": "http://linkedin.com/company/rushhour-gmbh",
-        "primaryFocus": "RushHour ist Deine Eventagentur in Zürich für Firmenanlässe, private Feiern und kreative Events. Full-Service Produktion, Beratung & Support – jetzt starten!",
         "location": "Zürich",
         "source": "serper",
+        "name": "RUSHHOUR",
+        "primaryFocus": "RushHour ist Deine Eventagentur in Zürich für Firmenanlässe, private Feiern und kreative Events. Full-Service Produktion, Beratung & Support – jetzt starten!",
+        "email": "benutzer@domain.com",
         "emails": [
           "benutzer@domain.com",
           "hello@rushhour.ch"
@@ -1374,15 +1374,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Urban Agency Events AG",
         "website": "https://urbanagency.ch",
         "category": "Events & Hospitality",
-        "email": "info@urex.ch",
         "phone": "+41797210861",
         "linkedin": "https://www.linkedin.com/company/12990325/",
-        "primaryFocus": "Wir sind deine Event-Agentur, wenn es darum geht, unvergessliche Erlebnisse und persönliche Verbindungen zu schaffen.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Urban Agency Events AG",
+        "primaryFocus": "Wir sind deine Event-Agentur, wenn es darum geht, unvergessliche Erlebnisse und persönliche Verbindungen zu schaffen.",
+        "email": "info@urex.ch",
         "emails": [
           "info@urex.ch",
           "info@urbanagency.ch"
@@ -1393,15 +1393,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Westhive",
         "website": "https://westhive.com",
         "category": "Events & Hospitality",
-        "email": "privacyquestions@cloudflare.com",
         "phone": "+41434446800",
         "linkedin": "https://www.linkedin.com/company/westhive/",
-        "primaryFocus": "Wunderschöne Coworking Spaces in Zürich, Basel, Zug & Genf: Flexible Teambüros, grossartige Eventlocations & leckere Restaurants. Erstklassiger Service inklusive.",
         "location": "Geneva",
         "source": "serper",
+        "name": "Westhive",
+        "primaryFocus": "Wunderschöne Coworking Spaces in Zürich, Basel, Zug & Genf: Flexible Teambüros, grossartige Eventlocations & leckere Restaurants. Erstklassiger Service inklusive.",
+        "email": "privacyquestions@cloudflare.com",
         "emails": [
           "privacyquestions@cloudflare.com",
           "dpo-google@google.com",
@@ -1413,15 +1413,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Gaea",
         "website": "https://gaea-design.com",
         "category": "Events & Hospitality",
-        "email": "hello@gaea-design.com",
         "phone": "+41 79 729 13 64",
         "linkedin": "https://www.linkedin.com/company/gaea-design",
-        "primaryFocus": "Discover GAEA.DESIGN, the top luxury wedding planner in Switzerland and Portugal. Exclusive floral designs and bespoke events for unforgettable moments.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Gaea",
+        "primaryFocus": "Discover GAEA.DESIGN, the top luxury wedding planner in Switzerland and Portugal. Exclusive floral designs and bespoke events for unforgettable moments.",
+        "email": "hello@gaea-design.com",
         "emails": [
           "hello@gaea-design.com"
         ],
@@ -1430,15 +1430,15 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Howard & Co",
         "website": "https://howardandco.ch",
         "category": "Events & Hospitality",
-        "email": "info@howardandco.ch",
         "phone": "+41 (0)76 334 0337",
         "linkedin": "https://www.linkedin.com/company/howardandcoch",
-        "primaryFocus": "Howard&Co is a luxury events agency based in Switzerland, creating exceptional experiences for corporate and private clients across Europe and beyond.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Howard & Co",
+        "primaryFocus": "Howard&Co is a luxury events agency based in Switzerland, creating exceptional experiences for corporate and private clients across Europe and beyond.",
+        "email": "info@howardandco.ch",
         "emails": [
           "info@howardandco.ch"
         ],
@@ -1448,14 +1448,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "events-geneve.ch",
         "website": "https://events-geneve.ch",
         "category": "Events & Hospitality",
-        "email": "contact@events-geneve.ch",
         "phone": "076 818 38 81",
-        "primaryFocus": "Vous recherchez une Société Organisation Événement à Genève ? Nous sommes les N° 1 dans le domaine - Contactez-nous pour recevoir un devis !",
         "location": "Geneva",
         "source": "serper",
+        "name": "events-geneve.ch",
+        "primaryFocus": "Vous recherchez une Société Organisation Événement à Genève ? Nous sommes les N° 1 dans le domaine - Contactez-nous pour recevoir un devis !",
+        "email": "contact@events-geneve.ch",
         "emails": [
           "contact@events-geneve.ch"
         ],
@@ -1465,14 +1465,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "The Official Zurich City Guide",
         "website": "https://zuerich.com",
         "category": "Events & Hospitality",
-        "email": "info@zuerich.com",
         "phone": "+41442154000",
-        "primaryFocus": "Discover the best day trips, as well as tips on cultural highlights, sightseeing attractions and things to do in the city of Zurich and surrounding region.",
         "location": "Zürich",
         "source": "serper",
+        "name": "The Official Zurich City Guide",
+        "primaryFocus": "Discover the best day trips, as well as tips on cultural highlights, sightseeing attractions and things to do in the city of Zurich and surrounding region.",
+        "email": "info@zuerich.com",
         "emails": [
           "info@zuerich.com",
           "michael.mueller@zuerich.com"
@@ -1483,14 +1483,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Tout pour votre événement !",
         "website": "https://suissevents.ch",
         "category": "Events & Hospitality",
-        "email": "info@suissevents.ch",
         "phone": "+41 79 570 90 90",
-        "primaryFocus": "Votre organisateur de mariage décore vos événements : mariages, soirées d’entreprise, thèmes sur mesure. Service professionnel.",
         "location": "Geneva",
         "source": "serper",
+        "name": "Tout pour votre événement !",
+        "primaryFocus": "Votre organisateur de mariage décore vos événements : mariages, soirées d’entreprise, thèmes sur mesure. Service professionnel.",
+        "email": "info@suissevents.ch",
         "emails": [
           "info@suissevents.ch"
         ],
@@ -1500,14 +1500,14 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "CM weddings",
         "website": "https://cmweddings.ch",
         "category": "Events & Hospitality",
-        "email": "mail@cmweddings.ch",
         "phone": "+41 79 678 04 43.",
-        "primaryFocus": "Luxury Wedding Planner Switzerland",
         "location": "Zürich",
         "source": "serper",
+        "name": "CM weddings",
+        "primaryFocus": "Luxury Wedding Planner Switzerland",
+        "email": "mail@cmweddings.ch",
         "emails": [
           "mail@cmweddings.ch"
         ],
@@ -1516,68 +1516,68 @@ export const SEED_LISTS: SeedList[] = [
         ]
       },
       {
-        "name": "Wonder Events",
         "website": "https://wonderevents.ch",
         "category": "Events & Hospitality",
-        "email": "user@domain.com",
-        "primaryFocus": "Luxury wedding planner based in Switzerland, designing bespoke celebrations across Lake Como, Tuscany, Sardinia, and Europe. Wonder Events offers full-service planning, expert coordination, and refined styling for unforgettable destination weddings in Italy and beyond.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Wonder Events",
+        "primaryFocus": "Luxury wedding planner based in Switzerland, designing bespoke celebrations across Lake Como, Tuscany, Sardinia, and Europe. Wonder Events offers full-service planning, expert coordination, and refined styling for unforgettable destination weddings in Italy and beyond.",
+        "email": "user@domain.com",
         "emails": [
           "user@domain.com",
           "alice@wonderevents.ch"
         ]
       },
       {
-        "name": "Pint of Science Switzerland",
         "website": "https://pintofscience.ch",
         "category": "Events & Hospitality",
         "linkedin": "https://www.linkedin.com/company/pint-of-science-switzerland/",
-        "primaryFocus": "Bringing researchers to your local bar to share the latest happenings in the world of science.",
         "location": "Geneva",
-        "source": "serper"
+        "source": "serper",
+        "name": "Pint of Science Switzerland",
+        "primaryFocus": "Bringing researchers to your local bar to share the latest happenings in the world of science."
       },
       {
-        "name": "We like",
         "website": "https://welikeit.ch",
         "category": "Events & Hospitality",
         "linkedin": "https://www.linkedin.com/in/kai-rauber-27b15859/",
-        "primaryFocus": "We like emotions! We like to plan  and execute your event. Event Agency in Zurich, Switzerland.",
         "location": "Zürich",
-        "source": "serper"
+        "source": "serper",
+        "name": "We like",
+        "primaryFocus": "We like emotions! We like to plan  and execute your event. Event Agency in Zurich, Switzerland."
       },
       {
-        "name": "agence événementielle",
         "website": "https://weareevents.ch",
         "category": "Events & Hospitality",
         "phone": "+41(0)22 506 85 86",
-        "primaryFocus": "Organisation d’événements d’entreprise à Genève, Lausanne et en Suisse. Séminaires, soirées, team building, événements sur-mesure avec WeAreEvents.",
         "location": "Geneva",
         "source": "serper",
+        "name": "agence événementielle",
+        "primaryFocus": "Organisation d’événements d’entreprise à Genève, Lausanne et en Suisse. Séminaires, soirées, team building, événements sur-mesure avec WeAreEvents.",
         "phones": [
           "+41(0)22 506 85 86"
         ]
       },
       {
-        "name": "Betreat",
         "website": "https://betreat.ch",
         "category": "Events & Hospitality",
         "phone": "+41 76 213 4161",
-        "primaryFocus": "Betreat: event agency in Zurich since 2019, we specialize in sustainable incentive trips, corporate retreats, conferences, and team-building events. Discover unforgettable experiences worldwide, prioritizing environmental impact and social responsibility.",
         "location": "Zürich",
         "source": "serper",
+        "name": "Betreat",
+        "primaryFocus": "Betreat: event agency in Zurich since 2019, we specialize in sustainable incentive trips, corporate retreats, conferences, and team-building events. Discover unforgettable experiences worldwide, prioritizing environmental impact and social responsibility.",
         "phones": [
           "+41 76 213 4161"
         ]
       },
       {
-        "name": "ThomasevenT",
         "website": "https://thomasevent.ch",
         "category": "Events & Hospitality",
         "phone": "+41797846667",
-        "primaryFocus": "Basée à Genève, ThomasevenT est une agence active dans la coordination d",
         "location": "Geneva",
         "source": "serper",
+        "name": "ThomasevenT",
+        "primaryFocus": "Basée à Genève, ThomasevenT est une agence active dans la coordination d",
         "phones": [
           "+41797846667"
         ]
