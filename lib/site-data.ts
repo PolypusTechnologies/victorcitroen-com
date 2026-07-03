@@ -9,6 +9,8 @@ export type System = {
   img: string;
   video?: string;
   featured?: boolean;
+  teaser: string;
+  demo?: string;
 };
 export type Stat = { n: string; l: string };
 export type Job = { role: string; org: string; meta: string };
@@ -17,6 +19,7 @@ export type Job = { role: string; org: string; meta: string };
 export const systems: System[] = [
   {
     code: "PYTHIA",
+    teaser: "Three desks, one AI decision gate, zero human clicks. What it found out is the interesting part.",
     video: "/assets/sys-video/pythia.mp4",
     name: "Autonomous Trading Research",
     featured: true,
@@ -28,6 +31,7 @@ export const systems: System[] = [
   },
   {
     code: "SAGA",
+    teaser: "A script goes in, a finished episode comes out. The middle is the secret.",
     video: "/assets/sys-video/saga.mp4",
     name: "AI Story-Video Engine",
     featured: true,
@@ -39,6 +43,7 @@ export const systems: System[] = [
   },
   {
     code: "SENTINEL",
+    teaser: "An AI that lives on my own machine and answers my messages. Ask me how it's caged.",
     video: "/assets/sys-video/sentinel.mp4",
     name: "Self-Hosted AI Agent",
     img: "/assets/ai-sentinel.jpg",
@@ -49,6 +54,7 @@ export const systems: System[] = [
   },
   {
     code: "HERMES",
+    teaser: "Every domain, one inbox, no mail server owned. There's a trick to it.",
     video: "/assets/sys-video/hermes.mp4",
     name: "Multi-Domain Mail Platform",
     img: "/assets/sys-hermes.jpg",
@@ -59,6 +65,8 @@ export const systems: System[] = [
   },
   {
     code: "BEACON",
+    teaser: "From first visit to signed quote on one surface. The concierge handles the night shift.",
+    demo: "https://swads-version-3.vercel.app",
     video: "/assets/sys-video/beacon.mp4",
     name: "Marketing Site + AI CRM",
     img: "/assets/sys-beacon.jpg",
@@ -69,6 +77,8 @@ export const systems: System[] = [
   },
   {
     code: "ATRIUM",
+    teaser: "RSVP to wallet ticket in one flow. The door is the demo.",
+    demo: "https://thecirclezurich.ch",
     video: "/assets/sys-video/atrium.mp4",
     name: "Event Guest & Ticketing System",
     img: "/assets/sys-atrium.jpg",
@@ -79,6 +89,8 @@ export const systems: System[] = [
   },
   {
     code: "PULSE",
+    teaser: "Seven regions, one academic baseline, live market numbers. Watch it move.",
+    demo: "https://ve-housing-tracker.vercel.app",
     video: "/assets/sys-video/pulse.mp4",
     name: "Housing-Market Tracker",
     img: "/assets/sys-pulse.jpg",
@@ -89,6 +101,8 @@ export const systems: System[] = [
   },
   {
     code: "QUARRY",
+    teaser: "Point it at a question, get back a clean dataset.",
+    demo: "https://scrapper369.vercel.app",
     video: "/assets/sys-video/quarry.mp4",
     name: "AI Data Collector",
     img: "/assets/ai-quarry.jpg",
@@ -99,6 +113,8 @@ export const systems: System[] = [
   },
   {
     code: "ATELIER",
+    teaser: "The catalogue writes itself. The taste doesn't.",
+    demo: "https://soruel.com",
     video: "/assets/sys-video/atelier.mp4",
     name: "AI Commerce Engine",
     featured: true,
@@ -110,6 +126,7 @@ export const systems: System[] = [
   },
   {
     code: "TICKER",
+    teaser: "Signals in, history forever. Boring by design — that's why it survives.",
     video: "/assets/sys-video/ticker.mp4",
     name: "Market-Signal Pipeline",
     featured: true,
@@ -164,7 +181,7 @@ export const stackEng: string[] = [
 export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
 export const work: WorkItem[] = [
   { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Zürich, Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
-  { img: "/assets/soruel.jpg", title: "Soruel", loc: "Zürich, Switzerland", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
+  { img: "/assets/soruel.jpg", title: "Soruel", loc: "Miami, USA", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
   { img: "/assets/hanaboua.jpg", title: "Hana Boua", loc: "Zürich ↔ Marrakech", ct: "Personal brand · skincare & events", href: "https://hanaboua.com" },
   { img: "/assets/servicexpress.jpg", title: "VW Service Xpress", loc: "Mexico", ct: "Service-ops · 200+ dealerships" },
   { img: "/assets/uptime.jpg", title: "International Trucks — Uptime", loc: "Mexico", ct: "Workforce compliance" },
