@@ -1,20 +1,16 @@
 "use client";
 
-// The AI / automation stack — real tools from the CV. Pure-CSS infinite marquee.
-const TOOLS = [
-  "Claude", "ChatGPT", "Gemini", "n8n", "Make", "Zapier",
-  "Python", "Docker", "Supabase", "Hugging Face", "Microsoft Azure", "Pinecone",
-];
+import { stack } from "@/lib/site-data";
 
 export function LogoMarquee() {
-  const items = [...TOOLS, ...TOOLS];
+  const items = [...stack, ...stack];
   return (
     <div className="vc-marquee vc-fade group relative w-full overflow-hidden py-2">
       <div className="vc-marquee-track flex w-max items-center gap-3">
         {items.map((t, i) => (
           <span
             key={i}
-            className="whitespace-nowrap rounded-full border border-line bg-paper2 px-4 py-2 text-[13px] font-medium text-muted"
+            className="font-tele whitespace-nowrap rounded-md border border-line bg-panel px-4 py-2 text-[12px] uppercase text-slate"
           >
             {t}
           </span>

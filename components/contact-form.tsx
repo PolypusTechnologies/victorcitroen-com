@@ -5,7 +5,7 @@ import { useState } from "react";
 const ENDPOINT = "https://formsubmit.co/ajax/e2d4ca177d326de55c253ed9ade8f209";
 
 const inputCls =
-  "w-full rounded-xl border border-line bg-paper2 px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent";
+  "w-full rounded-md border border-line bg-panel px-4 py-3 text-[15px] text-ice outline-none transition-colors placeholder:text-slate focus:border-signal";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -31,9 +31,9 @@ export function ContactForm() {
 
   if (status === "done") {
     return (
-      <div className="mx-auto max-w-[640px] rounded-2xl border border-line bg-paper2 p-8 text-center">
-        <p className="text-[20px] font-semibold tracking-tight">Thanks — message sent.</p>
-        <p className="mt-2 text-[15px] text-muted">I&apos;ll get back to you shortly at the email you provided.</p>
+      <div className="mx-auto max-w-[640px] rounded-lg border border-line bg-panel p-8 text-center">
+        <p className="text-[19px] font-semibold text-ice">Message sent.</p>
+        <p className="mt-2 text-[15px] text-slate">I&apos;ll reply at the email you provided.</p>
       </div>
     );
   }
@@ -44,10 +44,10 @@ export function ContactForm() {
         <input name="name" required placeholder="Your name" autoComplete="name" className={inputCls} />
         <input name="email" type="email" required placeholder="Email" autoComplete="email" className={inputCls} />
         <input name="company" placeholder="Company (optional)" className={inputCls} />
-        <select name="enquiry" defaultValue="Consulting engagement" className={inputCls} aria-label="Type of enquiry">
+        <select name="enquiry" defaultValue="Build a system" className={inputCls} aria-label="Type of enquiry">
+          <option>Build a system</option>
           <option>Consulting engagement</option>
           <option>In-house / role</option>
-          <option>Foundry / AIP project</option>
           <option>Something else</option>
         </select>
       </div>
@@ -55,19 +55,19 @@ export function ContactForm() {
         name="message"
         required
         rows={4}
-        placeholder="What would you like to build, ship or solve?"
+        placeholder="What should exist that doesn't yet?"
         className={`${inputCls} mt-4 resize-y`}
       />
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+          className="rounded-md bg-signal px-6 py-3 text-[15px] font-medium text-void transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
         {status === "error" && (
-          <span className="text-[14px] text-[#c0392b]">
+          <span className="text-[14px] text-brass">
             Couldn&apos;t send — email{" "}
             <a className="underline" href="mailto:hello@victorcitroen.com">hello@victorcitroen.com</a> instead.
           </span>

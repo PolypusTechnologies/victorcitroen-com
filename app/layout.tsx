@@ -1,25 +1,39 @@
 import type { Metadata, Viewport } from "next";
+import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteNav } from "@/components/site-nav";
 import { jsonLd } from "@/lib/jsonld";
 
-const TITLE = "Victor Citroën — AI Deployment Manager & GenAI Delivery Strategist · Zürich";
+const display = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-display",
+});
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+});
+const body = Inter({
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+
+const TITLE = "Victor Citroën — AI Systems Builder & Founder · Zürich";
 const DESC =
-  "AI Deployment Manager, GenAI Delivery & Deployment Strategist and AI Product / Engagement Lead in Zürich. I take enterprise AI from first conversation to live, GDPR-compliant deployment — specialising in Palantir Foundry & AIP, with 30+ products delivered across three continents.";
+  "AI Systems Builder & Founder in Zürich. A fleet of AI systems — agents, automation, media engines, data products, trading research — built, shipped and operated end to end. 30+ products delivered across three continents.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://victorcitroen.com"),
   title: TITLE,
   description: DESC,
   keywords: [
-    "AI consultant Zürich", "AI specialist Zürich", "AI consultant Switzerland",
-    "AI product lead", "AI delivery lead", "Palantir Foundry consultant", "Palantir AIP",
-    "GenAI consultant", "LLM integration", "RAG", "GDPR-compliant AI deployment", "AI strategy",
-    "workflow automation", "fractional AI lead", "enterprise AI", "AI for automotive",
-    "AI in healthcare", "AI for fintech", "AI for logistics", "AI for public sector",
-    "AI for HR", "AI for recruitment", "AI Deployment Manager", "GenAI Delivery Strategist",
-    "AI Engagement Lead", "AI Product Lead",
+    "AI systems builder", "AI consultant Zürich", "AI specialist Zürich", "AI consultant Switzerland",
+    "AI product lead", "AI delivery lead", "AI agents", "agentic systems", "Palantir Foundry consultant",
+    "Palantir AIP", "GenAI consultant", "LLM integration", "RAG", "GDPR-compliant AI deployment",
+    "AI strategy", "workflow automation", "fractional AI lead", "enterprise AI",
+    "AI Deployment Manager", "GenAI Delivery Strategist", "AI Engagement Lead", "AI Product Lead",
   ],
   authors: [{ name: "Victor Citroën" }],
   alternates: { canonical: "/" },
@@ -41,17 +55,17 @@ export const metadata: Metadata = {
     locale: "en",
     siteName: "Victor Citroën",
     url: "https://victorcitroen.com/",
-    title: "Victor Citroën — AI Deployment Manager & GenAI Delivery Strategist",
+    title: TITLE,
     description:
-      "From discovery to live, GDPR-compliant deployment. Specialising in Palantir Foundry & AIP. 30+ products across three continents. Based in Zürich.",
+      "A fleet of AI systems built, shipped and operated end to end — and the lesson each one taught. Based in Zürich.",
     images: [
-      { url: "/assets/og.jpg", width: 1200, height: 630, alt: "Victor Citroën — Enterprise AI, delivered. AI consultancy in Zürich." },
+      { url: "/assets/og.jpg", width: 1200, height: 630, alt: "Victor Citroën — AI Systems Builder & Founder, Zürich." },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Victor Citroën — AI Deployment Manager & GenAI Delivery Strategist",
-    description: "Discovery to deployment. Specialising in Palantir Foundry & AIP. AI consultant in Zürich.",
+    title: TITLE,
+    description: "A fleet of AI systems, built and operated end to end. Zürich.",
     images: ["/assets/og.jpg"],
   },
   other: {
@@ -61,15 +75,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f7",
-  colorScheme: "light",
+  themeColor: "#090d15",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`h-full antialiased ${display.variable} ${mono.variable} ${body.variable}`}
+    >
       <body className="min-h-full">
         <script
           type="application/ld+json"

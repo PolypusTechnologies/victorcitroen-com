@@ -3,12 +3,10 @@
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "#services", label: "Services" },
+  { href: "#systems", label: "Systems" },
+  { href: "#proof", label: "Proof" },
   { href: "#about", label: "About" },
-  { href: "#ailab", label: "AI Lab" },
-  { href: "#work", label: "Work" },
-  { href: "#industries", label: "Industries" },
-  { href: "#experience", label: "Experience" },
+  { href: "#record", label: "Record" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -24,19 +22,19 @@ export function SiteNav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "border-b border-line/70 bg-paper/80 backdrop-blur-xl" : "bg-transparent"
+        scrolled ? "border-b border-line bg-[rgba(9,13,21,0.82)] backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-6">
-        <a href="#top" className="text-[17px] font-semibold tracking-tight">
-          Victor Citroën<span className="text-accent">.</span>
+      <nav className="mx-auto flex h-13 max-w-[1100px] items-center justify-between px-6 py-3">
+        <a href="#top" className="font-tele text-[14px] font-medium uppercase text-ice">
+          VC<span className="text-signal">/</span>ZH
         </a>
         <div className="hidden items-center gap-7 md:flex">
           {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-[12.5px] text-muted transition-colors hover:text-ink"
+              className="text-[13px] text-slate transition-colors hover:text-ice"
             >
               {l.label}
             </a>
@@ -44,7 +42,7 @@ export function SiteNav() {
         </div>
         <a
           href="/cv.pdf"
-          className="rounded-full bg-accent px-4 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+          className="rounded-md border border-line px-4 py-1.5 text-[12.5px] font-medium text-ice transition-colors hover:border-signal hover:text-signal"
         >
           CV
         </a>
