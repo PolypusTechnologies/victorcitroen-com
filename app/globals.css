@@ -95,6 +95,10 @@ html.lenis, html.lenis body { height: auto; }
   .vc-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }
 }
 
+/* Horizontal work gallery — hide scrollbar, keep it scrollable */
+.vc-gallery { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.vc-gallery::-webkit-scrollbar { display: none; }
+
 /* Visible focus */
 a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {

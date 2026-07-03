@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 const LINKS = [
   { href: "#systems", label: "Systems" },
+  { href: "#work", label: "Work" },
   { href: "#proof", label: "Proof" },
   { href: "#about", label: "About" },
   { href: "#record", label: "Record" },

@@ -5,6 +5,8 @@ export type System = {
   status: SystemStatus;
   desc: string;
   lesson: string;
+  img: string;
+  featured?: boolean;
 };
 export type Stat = { n: string; l: string };
 export type Job = { role: string; org: string; meta: string };
@@ -13,6 +15,8 @@ export type Job = { role: string; org: string; meta: string };
 export const systems: System[] = [
   {
     code: "PYTHIA",
+    featured: true,
+    img: "/assets/ai-pythia.jpg",
     cat: "Trading research",
     status: "RESEARCH",
     desc: "An autonomous trading-research firm — three execution desks, an AI decision gate, self-improvement loops, a weekly investor letter it writes itself.",
@@ -20,6 +24,8 @@ export const systems: System[] = [
   },
   {
     code: "SAGA",
+    featured: true,
+    img: "/assets/sys-saga.jpg",
     cat: "Media engine",
     status: "LIVE",
     desc: "An animated story-video engine — script to beats to bespoke frames to motion, assembled voice-locked, episode by episode.",
@@ -27,6 +33,7 @@ export const systems: System[] = [
   },
   {
     code: "SENTINEL",
+    img: "/assets/ai-sentinel.jpg",
     cat: "Agents",
     status: "LIVE",
     desc: "A self-hosted autonomous agent on private infrastructure, behind a hardened loopback gateway, reachable from a chat app.",
@@ -34,6 +41,7 @@ export const systems: System[] = [
   },
   {
     code: "HERMES",
+    img: "/assets/sys-hermes.jpg",
     cat: "Infrastructure",
     status: "LIVE",
     desc: "A multi-domain mail platform — inbound routing, relay sending, one inbox for every property. No mail server owned.",
@@ -41,6 +49,7 @@ export const systems: System[] = [
   },
   {
     code: "BEACON",
+    img: "/assets/sys-beacon.jpg",
     cat: "Commerce systems",
     status: "LIVE",
     desc: "Marketing site, embedded CRM and an AI concierge for a Zürich wearable-media startup — one surface from first visit to signed quote.",
@@ -48,6 +57,7 @@ export const systems: System[] = [
   },
   {
     code: "ATRIUM",
+    img: "/assets/sys-atrium.jpg",
     cat: "Events",
     status: "LIVE",
     desc: "A luxury-event guest system — live RSVP, an organiser dashboard, native Apple & Google Wallet tickets at the door.",
@@ -55,6 +65,7 @@ export const systems: System[] = [
   },
   {
     code: "PULSE",
+    img: "/assets/sys-pulse.jpg",
     cat: "Data products",
     status: "LIVE",
     desc: "A bilingual housing-market tracker — an academic pre-event baseline against a live scrape, across seven regions.",
@@ -62,6 +73,7 @@ export const systems: System[] = [
   },
   {
     code: "QUARRY",
+    img: "/assets/ai-quarry.jpg",
     cat: "Data tooling",
     status: "LIVE",
     desc: "AI data collection and enrichment across multiple APIs, with clean CSV and PDF exports.",
@@ -69,6 +81,8 @@ export const systems: System[] = [
   },
   {
     code: "ATELIER",
+    featured: true,
+    img: "/assets/ai-atelier.jpg",
     cat: "Commerce systems",
     status: "LIVE",
     desc: "An AI commerce engine — catalogue, listing copy and storefront flows generated and orchestrated end to end.",
@@ -76,6 +90,8 @@ export const systems: System[] = [
   },
   {
     code: "TICKER",
+    featured: true,
+    img: "/assets/ai-ticker.jpg",
     cat: "Pipelines",
     status: "LIVE",
     desc: "A real-time market-signal pipeline — webhooks into a permanent, queryable log.",
@@ -116,4 +132,28 @@ export const experience: Job[] = [
 export const stack: string[] = [
   "Claude", "Python", "Next.js", "n8n", "Docker", "Supabase",
   "Vercel", "Cloudflare", "ffmpeg", "Telegram bots", "REST / webhooks", "Hugging Face",
+];
+
+export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
+export const work: WorkItem[] = [
+  { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
+  { img: "/assets/servicexpress.jpg", title: "VW Service Xpress", loc: "Mexico", ct: "Service-ops · 200+ dealerships" },
+  { img: "/assets/uptime.jpg", title: "International Trucks — Uptime", loc: "Mexico", ct: "Workforce compliance" },
+  { img: "/assets/varkalai.jpg", title: "Varkalai — Cradle of Fate", loc: "USD 500K-funded", ct: "PC game · COO / Product Owner" },
+  { img: "/assets/sheldon.jpg", title: "Sheldon", loc: "Argentina", ct: "AI commercial assistant" },
+  { img: "/assets/tripsafety.jpg", title: "Trip Safety", loc: "United States", ct: "Student-safety platform" },
+  { img: "/assets/goeducational.jpg", title: "GO Educational Tours", loc: "United States", ct: "Travel + trip builder" },
+  { img: "/assets/zanarplus.jpg", title: "ZanarPlus", loc: "Colombia", ct: "Healthcare platform" },
+  { img: "/assets/condesalud.jpg", title: "CondeSalud", loc: "Venezuela", ct: "Home healthcare" },
+  { img: "/assets/home24.jpg", title: "Home24", loc: "Venezuela", ct: "Real-estate platform" },
+  { img: "/assets/grau.jpg", title: "GRAÜ Inmobiliaria", loc: "Venezuela", ct: "Real-estate platform" },
+  { img: "/assets/luxuryve.jpg", title: "Luxury Venezuela", loc: "Venezuela", ct: "Luxury real estate" },
+  { img: "/assets/tradigi.jpg", title: "Tradigi", loc: "Venezuela", ct: "Crypto trading" },
+  { img: "/assets/binnopay.jpg", title: "Binnopay", loc: "Venezuela", ct: "Crypto wallet & payments" },
+  { img: "/assets/walletonia.jpg", title: "Walletonia", loc: "Venezuela", ct: "Gaming & crypto marketplace" },
+  { img: "/assets/uven.jpg", title: "U-Ven", loc: "Venezuela", ct: "Rideshare app" },
+  { img: "/assets/lecheria.jpg", title: "Lechería", loc: "Venezuela", ct: "Municipal / gov platform" },
+  { img: "/assets/tomasreyna.jpg", title: "Dr. Tomás Reyna", loc: "Venezuela", ct: "Dental practice platform" },
+  { img: "/assets/petitebreak.jpg", title: "PetiteBreak", loc: "Venezuela", ct: "Jewelry e-commerce" },
+  { img: "/assets/twohi.jpg", title: "TWOHI", loc: "Venezuela", ct: "Multi-brand e-commerce" },
 ];
