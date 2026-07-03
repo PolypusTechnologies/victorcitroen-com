@@ -101,10 +101,10 @@ export const systems: System[] = [
   },
   {
     code: "QUARRY",
-    teaser: "Point it at a question, get back a clean dataset.",
-    demo: "https://scrapper369.vercel.app",
+    teaser: "Point it at a question, get back a clean dataset. It just mapped every business worth contacting across Switzerland.",
+    demo: "https://scrapper-engine-ruddy.vercel.app",
     video: "/assets/sys-video/quarry.mp4",
-    name: "AI Data Collector",
+    name: "Scrapper Engine",
     img: "/assets/ai-quarry.jpg",
     cat: "Data tooling",
     status: "LIVE",
