@@ -52,10 +52,10 @@ function Card({ s, i }: { s: System; i: number }) {
         </div>
         <div className="flex flex-1 flex-col p-6 sm:p-7">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="font-tele text-[14.5px] font-semibold uppercase tracking-wide text-ink">
-              {s.code}
+            <span className="text-[18px] font-semibold tracking-tight text-ink">
+              {s.name}
             </span>
-            <span className="text-[12px] text-muted">{s.cat}</span>
+            <span className="font-tele text-[10.5px] uppercase tracking-wide text-muted">{s.code}</span>
           </div>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{s.desc}</p>
           <p className="mt-auto border-t border-line pt-4 text-[14px] leading-relaxed">

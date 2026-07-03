@@ -1,6 +1,7 @@
 export type SystemStatus = "LIVE" | "RESEARCH" | "SHIPPED";
 export type System = {
   code: string;
+  name: string;
   cat: string;
   status: SystemStatus;
   desc: string;
@@ -15,6 +16,7 @@ export type Job = { role: string; org: string; meta: string };
 export const systems: System[] = [
   {
     code: "PYTHIA",
+    name: "Autonomous Trading Research",
     featured: true,
     img: "/assets/ai-pythia.jpg",
     cat: "Trading research",
@@ -24,6 +26,7 @@ export const systems: System[] = [
   },
   {
     code: "SAGA",
+    name: "AI Story-Video Engine",
     featured: true,
     img: "/assets/sys-saga.jpg",
     cat: "Media engine",
@@ -33,6 +36,7 @@ export const systems: System[] = [
   },
   {
     code: "SENTINEL",
+    name: "Self-Hosted AI Agent",
     img: "/assets/ai-sentinel.jpg",
     cat: "Agents",
     status: "LIVE",
@@ -41,6 +45,7 @@ export const systems: System[] = [
   },
   {
     code: "HERMES",
+    name: "Multi-Domain Mail Platform",
     img: "/assets/sys-hermes.jpg",
     cat: "Infrastructure",
     status: "LIVE",
@@ -49,6 +54,7 @@ export const systems: System[] = [
   },
   {
     code: "BEACON",
+    name: "Marketing Site + AI CRM",
     img: "/assets/sys-beacon.jpg",
     cat: "Commerce systems",
     status: "LIVE",
@@ -57,6 +63,7 @@ export const systems: System[] = [
   },
   {
     code: "ATRIUM",
+    name: "Event Guest & Ticketing System",
     img: "/assets/sys-atrium.jpg",
     cat: "Events",
     status: "LIVE",
@@ -65,6 +72,7 @@ export const systems: System[] = [
   },
   {
     code: "PULSE",
+    name: "Housing-Market Tracker",
     img: "/assets/sys-pulse.jpg",
     cat: "Data products",
     status: "LIVE",
@@ -73,6 +81,7 @@ export const systems: System[] = [
   },
   {
     code: "QUARRY",
+    name: "AI Data Collector",
     img: "/assets/ai-quarry.jpg",
     cat: "Data tooling",
     status: "LIVE",
@@ -81,6 +90,7 @@ export const systems: System[] = [
   },
   {
     code: "ATELIER",
+    name: "AI Commerce Engine",
     featured: true,
     img: "/assets/ai-atelier.jpg",
     cat: "Commerce systems",
@@ -90,6 +100,7 @@ export const systems: System[] = [
   },
   {
     code: "TICKER",
+    name: "Market-Signal Pipeline",
     featured: true,
     img: "/assets/ai-ticker.jpg",
     cat: "Pipelines",

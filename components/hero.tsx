@@ -18,7 +18,7 @@ function Telemetry() {
   const s = systems[i];
   return (
     <p className="font-tele text-[12px] uppercase text-muted" aria-hidden>
-      <span className="text-accent">▸</span> {s.code} — {s.cat} · {s.status}
+      <span className="text-accent">▸</span> {s.code} — {s.name} · {s.status}
     </p>
   );
 }
