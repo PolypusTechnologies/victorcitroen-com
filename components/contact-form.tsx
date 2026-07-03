@@ -5,7 +5,7 @@ import { useState } from "react";
 const ENDPOINT = "https://formsubmit.co/ajax/e2d4ca177d326de55c253ed9ade8f209";
 
 const inputCls =
-  "w-full rounded-md border border-line bg-panel px-4 py-3 text-[15px] text-ice outline-none transition-colors placeholder:text-slate focus:border-signal";
+  "w-full rounded-xl border border-line bg-paper2 px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -31,9 +31,9 @@ export function ContactForm() {
 
   if (status === "done") {
     return (
-      <div className="mx-auto max-w-[640px] rounded-lg border border-line bg-panel p-8 text-center">
-        <p className="text-[19px] font-semibold text-ice">Message sent.</p>
-        <p className="mt-2 text-[15px] text-slate">I&apos;ll reply at the email you provided.</p>
+      <div className="mx-auto max-w-[640px] rounded-2xl border border-line bg-paper2 p-8 text-center">
+        <p className="text-[20px] font-semibold tracking-tight">Message sent.</p>
+        <p className="mt-2 text-[15px] text-muted">I&apos;ll reply at the email you provided.</p>
       </div>
     );
   }
@@ -62,12 +62,12 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-md bg-signal px-6 py-3 text-[15px] font-medium text-void transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
         {status === "error" && (
-          <span className="text-[14px] text-brass">
+          <span className="text-[14px] text-[#c0392b]">
             Couldn&apos;t send — email{" "}
             <a className="underline" href="mailto:hello@victorcitroen.com">hello@victorcitroen.com</a> instead.
           </span>

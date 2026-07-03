@@ -1,24 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteNav } from "@/components/site-nav";
 import { jsonLd } from "@/lib/jsonld";
-
-const display = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-display",
-});
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-});
-const body = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-});
 
 const TITLE = "Victor Citroën — AI Systems Builder & Founder · Zürich";
 const DESC =
@@ -75,18 +59,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090d15",
-  colorScheme: "dark",
+  themeColor: "#f5f5f7",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`h-full antialiased ${display.variable} ${mono.variable} ${body.variable}`}
-    >
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-full">
         <script
           type="application/ld+json"

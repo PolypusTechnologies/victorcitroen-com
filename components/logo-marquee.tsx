@@ -10,7 +10,7 @@ export function LogoMarquee() {
         {items.map((t, i) => (
           <span
             key={i}
-            className="font-tele whitespace-nowrap rounded-md border border-line bg-panel px-4 py-2 text-[12px] uppercase text-slate"
+            className="whitespace-nowrap rounded-full border border-line bg-paper2 px-4 py-2 text-[13px] font-medium text-muted"
           >
             {t}
           </span>

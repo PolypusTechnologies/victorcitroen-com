@@ -10,10 +10,10 @@ function StatusMark({ status }: { status: System["status"] }) {
   return (
     <span className="inline-flex items-center gap-2">
       <span
-        className={`h-[7px] w-[7px] rounded-full ${live ? "vc-dot bg-signal" : "bg-slate"}`}
+        className={`h-[7px] w-[7px] rounded-full ${live ? "vc-dot bg-accent" : "bg-[#a1a1a6]"}`}
         aria-hidden
       />
-      <span className={`font-tele text-[11px] uppercase ${live ? "text-signal" : "text-slate"}`}>
+      <span className={`font-tele text-[11px] uppercase ${live ? "text-accent" : "text-muted"}`}>
         {status}
       </span>
     </span>
@@ -31,30 +31,22 @@ function Row({ s, i }: { s: System; i: number }) {
   };
 
   return (
-    <motion.li
-      {...anim}
-      className="group border-b border-line transition-colors hover:bg-panel"
-    >
-      <div className="grid grid-cols-1 gap-x-8 gap-y-3 px-4 py-7 sm:grid-cols-[180px_1fr] sm:px-6">
-        <div className="flex items-start justify-between gap-4 sm:flex-col sm:justify-start sm:gap-3">
+    <motion.li {...anim} className="group h-full">
+      <div className="flex h-full flex-col rounded-3xl border border-line bg-paper2 p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.22)]">
+        <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="font-tele text-[16px] font-medium uppercase text-ice transition-colors group-hover:text-signal">
+            <div className="font-tele text-[15px] font-semibold uppercase tracking-wide text-ink">
               {s.code}
             </div>
-            <div className="mt-1 text-[12.5px] text-slate">{s.cat}</div>
+            <div className="mt-1 text-[12.5px] text-muted">{s.cat}</div>
           </div>
           <StatusMark status={s.status} />
         </div>
-        <div>
-          <p className="max-w-[640px] text-[15.5px] leading-relaxed text-slate">
-            <span className="text-ice">{s.desc.split(" — ")[0]}</span>
-            {s.desc.includes(" — ") ? ` — ${s.desc.split(" — ").slice(1).join(" — ")}` : ""}
-          </p>
-          <p className="mt-3 max-w-[640px] text-[15px] leading-relaxed">
-            <span className="font-tele mr-2 text-[11px] uppercase text-brass">Learned</span>
-            <span className="italic text-brass">{s.lesson}</span>
-          </p>
-        </div>
+        <p className="mt-4 text-[15px] leading-relaxed text-muted">{s.desc}</p>
+        <p className="mt-4 border-t border-line pt-4 text-[14.5px] leading-relaxed">
+          <span className="font-tele mr-2 text-[10.5px] uppercase text-bronze">Learned</span>
+          <span className="italic text-bronze">{s.lesson}</span>
+        </p>
       </div>
     </motion.li>
   );
@@ -62,7 +54,7 @@ function Row({ s, i }: { s: System; i: number }) {
 
 export function SystemsBoard({ items }: { items: System[] }) {
   return (
-    <ul className="mt-12 list-none border-t border-line">
+    <ul className="mt-12 grid list-none grid-cols-1 gap-5 sm:grid-cols-2">
       {items.map((s, i) => (
         <Row key={s.code} s={s} i={i} />
       ))}

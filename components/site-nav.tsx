@@ -22,19 +22,19 @@ export function SiteNav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "border-b border-line bg-[rgba(9,13,21,0.82)] backdrop-blur-xl" : "bg-transparent"
+        scrolled ? "border-b border-line/70 bg-paper/80 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-13 max-w-[1100px] items-center justify-between px-6 py-3">
-        <a href="#top" className="font-tele text-[14px] font-medium uppercase text-ice">
-          VC<span className="text-signal">/</span>ZH
+      <nav className="mx-auto flex h-12 max-w-[1120px] items-center justify-between px-6">
+        <a href="#top" className="text-[17px] font-semibold tracking-tight">
+          Victor Citroën<span className="text-accent">.</span>
         </a>
         <div className="hidden items-center gap-7 md:flex">
           {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-[13px] text-slate transition-colors hover:text-ice"
+              className="text-[12.5px] text-muted transition-colors hover:text-ink"
             >
               {l.label}
             </a>
@@ -42,7 +42,7 @@ export function SiteNav() {
         </div>
         <a
           href="/cv.pdf"
-          className="rounded-md border border-line px-4 py-1.5 text-[12.5px] font-medium text-ice transition-colors hover:border-signal hover:text-signal"
+          className="rounded-full bg-accent px-4 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
         >
           CV
         </a>
