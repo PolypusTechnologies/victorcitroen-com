@@ -19,6 +19,7 @@ import {
   exportPipelineCsv,
   toDomain,
 } from "@/lib/studio";
+import { SEED_LISTS, SEED_LISTS_META } from "@/lib/seed-leads";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -44,7 +45,7 @@ const CITIES = [
   "St. Gallen",
 ] as const;
 
-type Tab = "hunt" | "pipeline" | "enrich";
+type Tab = "hunt" | "lists" | "pipeline" | "enrich";
 
 /* ============================ Root ============================ */
 export function Studio({ onLock }: { onLock: () => void }) {
@@ -99,6 +100,7 @@ export function Studio({ onLock }: { onLock: () => void }) {
           {(
             [
               ["hunt", "Hunt"],
+              ["lists", `Target Lists · ${SEED_LISTS.reduce((n, l) => n + l.leads.length, 0)}`],
               ["pipeline", `Pipeline${pipeline.length ? ` · ${pipeline.length}` : ""}`],
               ["enrich", "Enrich"],
             ] as [Tab, string][]
@@ -128,6 +130,9 @@ export function Studio({ onLock }: { onLock: () => void }) {
             >
               {tab === "hunt" && (
                 <HuntPanel savedIds={savedIds} onSave={saveProspect} />
+              )}
+              {tab === "lists" && (
+                <TargetListsPanel savedIds={savedIds} onSave={saveProspect} />
               )}
               {tab === "pipeline" && (
                 <PipelinePanel
@@ -542,6 +547,94 @@ function ResultCard({
         </a>
       </div>
     </motion.div>
+  );
+}
+
+/* ============================ Target Lists ============================ */
+function TargetListsPanel({
+  savedIds,
+  onSave,
+}: {
+  savedIds: Set<string>;
+  onSave: (row: EngineRow) => void;
+}) {
+  const [activeList, setActiveList] = useState<string | null>(null);
+
+  const lists = activeList
+    ? SEED_LISTS.filter((l) => l.id === activeList)
+    : SEED_LISTS;
+
+  return (
+    <div>
+      <div className="rounded-3xl border border-line bg-paper2 p-6 sm:p-8">
+        <SectionLabel>Target Lists</SectionLabel>
+        <h2 className="mt-1 text-[22px] font-semibold tracking-tight">
+          {SEED_LISTS_META.title}
+        </h2>
+        <p className="mt-1.5 max-w-[640px] text-[14px] text-muted">
+          {SEED_LISTS_META.blurb}
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Chip active={activeList === null} onClick={() => setActiveList(null)}>
+            All · {SEED_LISTS.reduce((n, l) => n + l.leads.length, 0)}
+          </Chip>
+          {SEED_LISTS.map((l) => (
+            <Chip
+              key={l.id}
+              active={activeList === l.id}
+              onClick={() => setActiveList((cur) => (cur === l.id ? null : l.id))}
+            >
+              {l.title} · {l.leads.length}
+            </Chip>
+          ))}
+        </div>
+      </div>
+
+      {lists.map((list) => {
+        const unsaved = list.leads.filter((r) => !savedIds.has(rowId(r)));
+        return (
+          <section key={list.id} className="mt-8">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h3 className="text-[18px] font-semibold tracking-tight">
+                  {list.title}
+                </h3>
+                <p className="mt-0.5 max-w-[560px] text-[13.5px] text-muted">
+                  {list.pitch}
+                </p>
+              </div>
+              <button
+                onClick={() => unsaved.forEach(onSave)}
+                disabled={unsaved.length === 0}
+                className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
+                  unsaved.length === 0
+                    ? "border border-line text-muted"
+                    : "bg-ink text-white hover:opacity-90"
+                }`}
+              >
+                {unsaved.length === 0
+                  ? "All in pipeline ✓"
+                  : `Save all ${unsaved.length} to pipeline`}
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {list.leads.map((row, i) => {
+                const id = rowId(row);
+                return (
+                  <ResultCard
+                    key={`${id}-${i}`}
+                    row={row}
+                    saved={savedIds.has(id)}
+                    onSave={() => onSave(row)}
+                  />
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
