@@ -142,7 +142,7 @@ export const clients: string[] = [
 ];
 
 export const experience: Job[] = [
-  { role: "Senior AI Technical Product Owner & CSM", org: "SF-ICT B.V. · Den Dungen, NL (remote)", meta: "May — June 2026" },
+  { role: "Senior AI Technical Product Owner & CSM", org: "SF-ICT B.V. · Den Dungen, NL (remote)", meta: "May 2026 — present" },
   { role: "Founder & Principal", org: "Polypus Technologies · Zürich", meta: "Apr 2025 — present" },
   { role: "Co-Founder, IT Business Development & Head of Talent Acquisition", org: "369 Media · The Hague", meta: "Feb 2024 — Apr 2025" },
   { role: "Senior Technology Recruitment Consultant", org: "FRG Technology Consulting & Amoria Bond · Amsterdam", meta: "Feb 2023 — Jan 2024" },
