@@ -163,7 +163,7 @@ export const stackEng: string[] = [
 
 export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
 export const work: WorkItem[] = [
-  { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
+  { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Zürich, Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
   { img: "/assets/soruel.jpg", title: "Soruel", loc: "Zürich, Switzerland", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
   { img: "/assets/hanaboua.jpg", title: "Hana Boua", loc: "Zürich ↔ Marrakech", ct: "Personal brand · skincare & events", href: "https://hanaboua.com" },
   { img: "/assets/servicexpress.jpg", title: "VW Service Xpress", loc: "Mexico", ct: "Service-ops · 200+ dealerships" },
