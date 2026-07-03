@@ -22,7 +22,7 @@ export const systems: System[] = [
     featured: true,
     img: "/assets/ai-pythia.jpg",
     cat: "Trading research",
-    status: "RESEARCH",
+    status: "LIVE",
     desc: "An autonomous trading-research firm — three execution desks, an AI decision gate, self-improvement loops, a weekly investor letter it writes itself.",
     lesson: "74 strategies and 250,000 trades proved the charts held no edge. A rigorous no is worth more than a lucky yes.",
   },
