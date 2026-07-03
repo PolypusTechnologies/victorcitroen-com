@@ -3,7 +3,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 import { SystemsBoard } from "@/components/systems-board";
 import { WorkGallery } from "@/components/work-gallery";
 import { ContactForm } from "@/components/contact-form";
-import { LogoMarquee } from "@/components/logo-marquee";
+import { TechMarquee } from "@/components/logo-marquee";
 import { systems, stats, clients, experience, events } from "@/lib/site-data";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -18,6 +18,18 @@ export default function Home() {
   return (
     <main id="top">
       <Hero />
+
+      {/* ===== The stack — everything I build with ===== */}
+      <section aria-label="Technology stack" className="px-6 pb-20">
+        <div className="mx-auto max-w-[1120px]">
+          <Reveal>
+            <p className="mb-5 text-center text-[12px] uppercase tracking-[0.16em] text-muted">
+              The stack — AI · engineering · security
+            </p>
+            <TechMarquee />
+          </Reveal>
+        </div>
+      </section>
 
       {/* ===== Systems — the fleet ===== */}
       <section id="systems" className="border-t border-line px-6 py-24 sm:py-32">
@@ -84,12 +96,6 @@ export default function Home() {
               GDPR-compliant AI support system delivered in the Netherlands, and a luxury event
               ticketed end to end at Baur au Lac, Zürich.
             </p>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <div className="mt-10">
-              <p className="mb-4 text-[12px] uppercase tracking-[0.16em] text-[#a1a1a6]">The stack I build with</p>
-              <LogoMarquee dark />
-            </div>
           </Reveal>
         </div>
       </section>

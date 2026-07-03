@@ -151,15 +151,21 @@ export const experience: Job[] = [
   { role: "Fintech Business Development Executive", org: "DataSpartan Technologies · London", meta: "Aug 2017 — Jul 2018" },
 ];
 
-export const stack: string[] = [
-  "Claude", "Python", "Next.js", "n8n", "Docker", "Supabase",
-  "Vercel", "Cloudflare", "ffmpeg", "Telegram bots", "REST / webhooks", "Hugging Face",
+export const stackAI: string[] = [
+  "Claude", "Claude Code", "ChatGPT", "Gemini", "Antigravity", "Higgsfield",
+  "ElevenLabs", "Hugging Face", "Whisper", "Ollama", "RAG pipelines", "Agentic workflows",
+];
+export const stackEng: string[] = [
+  "Python", "TypeScript", "Next.js", "React", "Node.js", "Docker", "Linux / VPS",
+  "n8n", "Supabase", "PostgreSQL", "Vercel", "Cloudflare", "ffmpeg", "Playwright",
+  "Shopify", "REST / webhooks", "DNS · DKIM · SPF", "RLS & WAF", "age encryption", "GDPR by design",
 ];
 
 export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
 export const work: WorkItem[] = [
   { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
   { img: "/assets/soruel.jpg", title: "Soruel", loc: "Zürich, Switzerland", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
+  { img: "/assets/hanaboua.jpg", title: "Hana Boua", loc: "Zürich ↔ Marrakech", ct: "Personal brand · skincare & events", href: "https://hanaboua.com" },
   { img: "/assets/servicexpress.jpg", title: "VW Service Xpress", loc: "Mexico", ct: "Service-ops · 200+ dealerships" },
   { img: "/assets/uptime.jpg", title: "International Trucks — Uptime", loc: "Mexico", ct: "Workforce compliance" },
   { img: "/assets/varkalai.jpg", title: "Varkalai — Cradle of Fate", loc: "USD 500K-funded", ct: "PC game · COO / Product Owner" },

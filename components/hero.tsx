@@ -63,7 +63,7 @@ export function Hero() {
       <div
         className="pointer-events-none absolute inset-0 -z-20 bg-cover bg-center opacity-90"
         style={{
-          backgroundImage: "url(/assets/hero.jpg)",
+          backgroundImage: "url(/assets/hero-tech.jpg)",
           maskImage: "radial-gradient(140% 95% at 50% 18%, #000 10%, transparent 80%)",
           WebkitMaskImage: "radial-gradient(140% 95% at 50% 18%, #000 10%, transparent 80%)",
         }}
