@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { System } from "@/lib/site-data";
 
@@ -20,6 +21,51 @@ function StatusMark({ status }: { status: System["status"] }) {
   );
 }
 
+/* Still by default; on devices with real hover (and motion allowed) the render
+   comes alive as a muted 3s loop while hovered. Mobile stays lightweight stills. */
+function CardMedia({ s }: { s: System }) {
+  const reduce = useReducedMotion();
+  const [canHover, setCanHover] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  useEffect(() => {
+    setCanHover(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }, []);
+  const showVideo = Boolean(s.video) && canHover && !reduce && hovered;
+
+  return (
+    <div
+      className="relative overflow-hidden bg-paper"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={s.img}
+        alt={`${s.name} (${s.code})`}
+        loading="lazy"
+        className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
+          s.featured ? "aspect-[16/9]" : "aspect-[16/10]"
+        }`}
+      />
+      {showVideo && (
+        <video
+          src={s.video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+      <div className="absolute right-4 top-4">
+        <StatusMark status={s.status} />
+      </div>
+    </div>
+  );
+}
+
 function Card({ s, i }: { s: System; i: number }) {
   const reduce = useReducedMotion();
   /* Same tree under reduced motion (see reveal.tsx) — zero duration, no offset. */
@@ -36,20 +82,7 @@ function Card({ s, i }: { s: System; i: number }) {
       className={`group h-full ${s.featured ? "sm:col-span-3" : "sm:col-span-2"}`}
     >
       <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-paper2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_64px_-30px_rgba(0,0,0,0.25)]">
-        <div className="relative overflow-hidden bg-paper">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={s.img}
-            alt={`${s.code} — ${s.cat}`}
-            loading="lazy"
-            className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-              s.featured ? "aspect-[16/9]" : "aspect-[16/10]"
-            }`}
-          />
-          <div className="absolute right-4 top-4">
-            <StatusMark status={s.status} />
-          </div>
-        </div>
+        <CardMedia s={s} />
         <div className="flex flex-1 flex-col p-6 sm:p-7">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-[18px] font-semibold tracking-tight text-ink">
@@ -68,7 +101,7 @@ function Card({ s, i }: { s: System; i: number }) {
   );
 }
 
-/* Apple-style bento: two featured half-width cards, the rest in thirds. */
+/* Apple-style bento: featured half-width cards top and bottom, the rest in thirds. */
 export function SystemsBoard({ items }: { items: System[] }) {
   return (
     <ul className="mt-12 grid list-none grid-cols-1 gap-5 sm:grid-cols-6">

@@ -7,6 +7,7 @@ export type System = {
   desc: string;
   lesson: string;
   img: string;
+  video?: string;
   featured?: boolean;
 };
 export type Stat = { n: string; l: string };
@@ -16,6 +17,7 @@ export type Job = { role: string; org: string; meta: string };
 export const systems: System[] = [
   {
     code: "PYTHIA",
+    video: "/assets/sys-video/pythia.mp4",
     name: "Autonomous Trading Research",
     featured: true,
     img: "/assets/ai-pythia.jpg",
@@ -26,6 +28,7 @@ export const systems: System[] = [
   },
   {
     code: "SAGA",
+    video: "/assets/sys-video/saga.mp4",
     name: "AI Story-Video Engine",
     featured: true,
     img: "/assets/sys-saga.jpg",
@@ -36,6 +39,7 @@ export const systems: System[] = [
   },
   {
     code: "SENTINEL",
+    video: "/assets/sys-video/sentinel.mp4",
     name: "Self-Hosted AI Agent",
     img: "/assets/ai-sentinel.jpg",
     cat: "Agents",
@@ -45,6 +49,7 @@ export const systems: System[] = [
   },
   {
     code: "HERMES",
+    video: "/assets/sys-video/hermes.mp4",
     name: "Multi-Domain Mail Platform",
     img: "/assets/sys-hermes.jpg",
     cat: "Infrastructure",
@@ -54,6 +59,7 @@ export const systems: System[] = [
   },
   {
     code: "BEACON",
+    video: "/assets/sys-video/beacon.mp4",
     name: "Marketing Site + AI CRM",
     img: "/assets/sys-beacon.jpg",
     cat: "Commerce systems",
@@ -63,6 +69,7 @@ export const systems: System[] = [
   },
   {
     code: "ATRIUM",
+    video: "/assets/sys-video/atrium.mp4",
     name: "Event Guest & Ticketing System",
     img: "/assets/sys-atrium.jpg",
     cat: "Events",
@@ -72,6 +79,7 @@ export const systems: System[] = [
   },
   {
     code: "PULSE",
+    video: "/assets/sys-video/pulse.mp4",
     name: "Housing-Market Tracker",
     img: "/assets/sys-pulse.jpg",
     cat: "Data products",
@@ -81,6 +89,7 @@ export const systems: System[] = [
   },
   {
     code: "QUARRY",
+    video: "/assets/sys-video/quarry.mp4",
     name: "AI Data Collector",
     img: "/assets/ai-quarry.jpg",
     cat: "Data tooling",
@@ -90,6 +99,7 @@ export const systems: System[] = [
   },
   {
     code: "ATELIER",
+    video: "/assets/sys-video/atelier.mp4",
     name: "AI Commerce Engine",
     featured: true,
     img: "/assets/ai-atelier.jpg",
@@ -100,6 +110,7 @@ export const systems: System[] = [
   },
   {
     code: "TICKER",
+    video: "/assets/sys-video/ticker.mp4",
     name: "Market-Signal Pipeline",
     featured: true,
     img: "/assets/ai-ticker.jpg",
