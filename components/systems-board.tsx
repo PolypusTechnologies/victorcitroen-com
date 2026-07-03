@@ -122,10 +122,97 @@ function Card({
   );
 }
 
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/e2d4ca177d326de55c253ed9ade8f209";
+
+const inputCls =
+  "w-full rounded-xl border border-line bg-paper px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-muted focus:border-accent";
+
+/* "Try it live" doesn't navigate anywhere — it asks who's knocking.
+   The request lands in the inbox with the system name attached. */
+function DemoRequestForm({ s, onBack }: { s: System; onBack: () => void }) {
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const payload = Object.fromEntries(new FormData(e.currentTarget).entries());
+    setStatus("sending");
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...payload,
+          system: `${s.name} (${s.code})`,
+          _subject: `Demo request — ${s.name} [${s.code}]`,
+        }),
+      });
+      if (!res.ok) throw new Error("bad status");
+      setStatus("done");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "done") {
+    return (
+      <div className="py-4 text-center">
+        <p className="text-[20px] font-semibold tracking-tight">Request sent.</p>
+        <p className="mx-auto mt-2 max-w-[380px] text-[15px] text-muted">
+          I&apos;ll personally set you up with {s.name} shortly — watch your inbox.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit}>
+      <p className="text-[14.5px] leading-relaxed text-muted">
+        Leave your details and I&apos;ll open the doors to{" "}
+        <span className="font-semibold text-ink">{s.name}</span> for you.
+      </p>
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <input name="name" required placeholder="Your name" autoComplete="name" className={inputCls} />
+        <input name="email" type="email" required placeholder="Email" autoComplete="email" className={inputCls} />
+        <input name="company" placeholder="Company (optional)" className={inputCls} />
+        <input name="phone" type="tel" placeholder="Phone (optional)" autoComplete="tel" className={inputCls} />
+      </div>
+      <textarea
+        name="message"
+        rows={3}
+        placeholder="What would you use it for? (optional)"
+        className={`${inputCls} mt-3 resize-y`}
+      />
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+        >
+          {status === "sending" ? "Sending…" : "Request access"}
+        </button>
+        <button
+          type="button"
+          onClick={onBack}
+          className="rounded-full border border-line px-6 py-3 text-[15px] font-medium text-muted transition-colors hover:text-ink"
+        >
+          Back
+        </button>
+        {status === "error" && (
+          <span className="text-[13.5px] text-[#c0392b]">
+            Couldn&apos;t send — email{" "}
+            <a className="underline" href="mailto:hello@victorcitroen.com">hello@victorcitroen.com</a>
+          </span>
+        )}
+      </div>
+    </form>
+  );
+}
+
 /* Click-through modal: the system's film, a teaser that doesn't tell everything,
    and one clear next step. */
 function SystemModal({ s, onClose }: { s: System; onClose: () => void }) {
   const reduce = useReducedMotion();
+  const [view, setView] = useState<"teaser" | "form">("teaser");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -192,26 +279,30 @@ function SystemModal({ s, onClose }: { s: System; onClose: () => void }) {
             <h3 className="text-[24px] font-semibold tracking-tight">{s.name}</h3>
             <span className="font-tele text-[11px] uppercase tracking-wide text-muted">{s.code}</span>
           </div>
-          <p className="mt-3 text-[16px] leading-relaxed text-muted">{s.teaser}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            {s.demo && (
-              <a
-                href={s.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
-              >
-                Try it live <span aria-hidden>↗</span>
-              </a>
-            )}
-            <a
-              href="#contact"
-              onClick={onClose}
-              className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[15px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
-            >
-              {s.demo ? "Ask me about it" : "Learn more — ask me"}
-            </a>
-          </div>
+          {view === "teaser" ? (
+            <>
+              <p className="mt-3 text-[16px] leading-relaxed text-muted">{s.teaser}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <button
+                  onClick={() => setView("form")}
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+                >
+                  Try it live <span aria-hidden>→</span>
+                </button>
+                <a
+                  href="#contact"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[15px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+                >
+                  Ask me about it
+                </a>
+              </div>
+            </>
+          ) : (
+            <div className="mt-4">
+              <DemoRequestForm s={s} onBack={() => setView("teaser")} />
+            </div>
+          )}
         </div>
       </motion.div>
     </motion.div>
