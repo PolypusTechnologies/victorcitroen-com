@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "#systems", label: "Systems" },
@@ -14,12 +15,17 @@ const LINKS = [
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // The public nav is hidden inside the private /studio cockpit,
+  // which supplies its own bespoke chrome.
+  if (pathname?.startsWith("/studio")) return null;
 
   return (
     <header
