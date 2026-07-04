@@ -651,11 +651,39 @@ const PRIORITY_STYLE: Record<StudioEvent["priority"], string> = {
   optional: "bg-paper text-muted",
 };
 
+type EventKind = "all" | StudioEvent["kind"];
+type EventSort = "date" | "distance";
+
 function EventsPanel() {
-  const confirmed = SEED_EVENTS.filter((e) => e.dateConfirmed).sort((a, b) =>
-    (a.date || "").localeCompare(b.date || "")
+  const [kind, setKind] = useState<EventKind>("all");
+  const [city, setCity] = useState<string | null>(null);
+  const [sort, setSort] = useState<EventSort>("date");
+
+  // City chips ordered by distance from Zürich, derived from the data.
+  const cities = useMemo(() => {
+    const seen = new Map<string, number>();
+    for (const e of SEED_EVENTS) {
+      const cur = seen.get(e.cityKey);
+      if (cur === undefined || e.distanceKm < cur) seen.set(e.cityKey, e.distanceKm);
+    }
+    return [...seen.entries()].sort((a, b) => a[1] - b[1]).map(([c]) => c);
+  }, []);
+
+  const filtered = SEED_EVENTS.filter(
+    (e) => (kind === "all" || e.kind === kind) && (!city || e.cityKey === city)
   );
-  const tbc = SEED_EVENTS.filter((e) => !e.dateConfirmed);
+
+  const byDate = (a: StudioEvent, b: StudioEvent) =>
+    (a.date || "9999").localeCompare(b.date || "9999");
+  const byDistance = (a: StudioEvent, b: StudioEvent) =>
+    a.distanceKm - b.distanceKm || byDate(a, b);
+  const cmp = sort === "distance" ? byDistance : byDate;
+
+  const confirmed = filtered.filter((e) => e.dateConfirmed).sort(cmp);
+  const tbc = filtered.filter((e) => !e.dateConfirmed).sort(cmp);
+
+  const counts = (k: EventKind) =>
+    k === "all" ? SEED_EVENTS.length : SEED_EVENTS.filter((e) => e.kind === k).length;
 
   return (
     <div>
@@ -667,7 +695,67 @@ function EventsPanel() {
         <p className="mt-1.5 max-w-[640px] text-[14px] text-muted">
           {SEED_EVENTS_META.blurb}
         </p>
+
+        {/* Type filter */}
+        <div className="mt-5">
+          <p className="mb-2 text-[12px] uppercase tracking-wider text-muted">Type</p>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["all", "All"],
+                ["hackathon", "Hackathons"],
+                ["conference", "Conferences"],
+                ["festival", "Festivals"],
+              ] as [EventKind, string][]
+            ).map(([k, label]) => (
+              <Chip key={k} active={kind === k} onClick={() => setKind(k)}>
+                {label} · {counts(k)}
+              </Chip>
+            ))}
+          </div>
+        </div>
+
+        {/* City filter */}
+        <div className="mt-4">
+          <p className="mb-2 text-[12px] uppercase tracking-wider text-muted">
+            City <span className="normal-case">(ordered by distance from Zürich)</span>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Chip active={city === null} onClick={() => setCity(null)}>
+              Anywhere
+            </Chip>
+            {cities.map((c) => (
+              <Chip
+                key={c}
+                active={city === c}
+                onClick={() => setCity((cur) => (cur === c ? null : c))}
+              >
+                {c}
+              </Chip>
+            ))}
+          </div>
+        </div>
+
+        {/* Sort */}
+        <div className="mt-4">
+          <p className="mb-2 text-[12px] uppercase tracking-wider text-muted">Sort</p>
+          <div className="flex flex-wrap gap-2">
+            <Chip active={sort === "date"} onClick={() => setSort("date")}>
+              By date
+            </Chip>
+            <Chip active={sort === "distance"} onClick={() => setSort("distance")}>
+              Nearest first
+            </Chip>
+          </div>
+        </div>
       </div>
+
+      {filtered.length === 0 && (
+        <div className="mt-8 rounded-3xl border border-dashed border-line bg-paper2 p-10 text-center">
+          <p className="text-[15px] font-medium">Nothing matches those filters.</p>
+          <p className="mt-1 text-[13.5px] text-muted">Try another type or city.</p>
+        </div>
+      )}
 
       <EventSection title="Confirmed — next up" events={confirmed} />
       <EventSection title="Date TBC — verify before planning" events={tbc} />
@@ -712,8 +800,16 @@ function EventSection({
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
               <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] uppercase tracking-wider text-muted">
+                {ev.kind}
+              </span>
+              <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] uppercase tracking-wider text-muted">
                 {ev.category}
               </span>
+              {ev.distanceKm > 0 && (
+                <span className="text-[12px] text-muted">
+                  ~{ev.distanceKm} km from ZH
+                </span>
+              )}
               {ev.url && (
                 <a
                   href={ev.url}
