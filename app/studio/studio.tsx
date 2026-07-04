@@ -22,6 +22,7 @@ import {
 import { SEED_LISTS, SEED_LISTS_META } from "@/lib/seed-leads";
 import { UNIS_LIST } from "@/lib/seed-unis";
 import { SEED_EVENTS, SEED_EVENTS_META, type StudioEvent } from "@/lib/seed-events";
+import { QrPanel } from "./qr-panel";
 
 const ALL_LISTS = [...SEED_LISTS, UNIS_LIST];
 
@@ -49,7 +50,7 @@ const CITIES = [
   "St. Gallen",
 ] as const;
 
-type Tab = "hunt" | "lists" | "events" | "pipeline" | "enrich";
+type Tab = "hunt" | "lists" | "events" | "pipeline" | "enrich" | "qr";
 
 /* ============================ Root ============================ */
 export function Studio({ onLock }: { onLock: () => void }) {
@@ -108,6 +109,7 @@ export function Studio({ onLock }: { onLock: () => void }) {
               ["events", `Events · ${SEED_EVENTS.length}`],
               ["pipeline", `Pipeline${pipeline.length ? ` · ${pipeline.length}` : ""}`],
               ["enrich", "Enrich"],
+              ["qr", "QR Studio"],
             ] as [Tab, string][]
           ).map(([id, label]) => (
             <button
@@ -148,6 +150,7 @@ export function Studio({ onLock }: { onLock: () => void }) {
                 />
               )}
               {tab === "enrich" && <EnrichPanel />}
+              {tab === "qr" && <QrPanel />}
             </motion.div>
           </AnimatePresence>
         </div>
