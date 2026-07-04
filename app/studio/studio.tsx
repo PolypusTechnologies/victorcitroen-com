@@ -20,6 +20,10 @@ import {
   toDomain,
 } from "@/lib/studio";
 import { SEED_LISTS, SEED_LISTS_META } from "@/lib/seed-leads";
+import { UNIS_LIST } from "@/lib/seed-unis";
+import { SEED_EVENTS, SEED_EVENTS_META, type StudioEvent } from "@/lib/seed-events";
+
+const ALL_LISTS = [...SEED_LISTS, UNIS_LIST];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -45,7 +49,7 @@ const CITIES = [
   "St. Gallen",
 ] as const;
 
-type Tab = "hunt" | "lists" | "pipeline" | "enrich";
+type Tab = "hunt" | "lists" | "events" | "pipeline" | "enrich";
 
 /* ============================ Root ============================ */
 export function Studio({ onLock }: { onLock: () => void }) {
@@ -100,7 +104,8 @@ export function Studio({ onLock }: { onLock: () => void }) {
           {(
             [
               ["hunt", "Hunt"],
-              ["lists", `Target Lists · ${SEED_LISTS.reduce((n, l) => n + l.leads.length, 0)}`],
+              ["lists", `Target Lists · ${ALL_LISTS.reduce((n, l) => n + l.leads.length, 0)}`],
+              ["events", `Events · ${SEED_EVENTS.length}`],
               ["pipeline", `Pipeline${pipeline.length ? ` · ${pipeline.length}` : ""}`],
               ["enrich", "Enrich"],
             ] as [Tab, string][]
@@ -134,6 +139,7 @@ export function Studio({ onLock }: { onLock: () => void }) {
               {tab === "lists" && (
                 <TargetListsPanel savedIds={savedIds} onSave={saveProspect} />
               )}
+              {tab === "events" && <EventsPanel />}
               {tab === "pipeline" && (
                 <PipelinePanel
                   pipeline={pipeline}
@@ -561,8 +567,8 @@ function TargetListsPanel({
   const [activeList, setActiveList] = useState<string | null>(null);
 
   const lists = activeList
-    ? SEED_LISTS.filter((l) => l.id === activeList)
-    : SEED_LISTS;
+    ? ALL_LISTS.filter((l) => l.id === activeList)
+    : ALL_LISTS;
 
   return (
     <div>
@@ -577,9 +583,9 @@ function TargetListsPanel({
 
         <div className="mt-5 flex flex-wrap gap-2">
           <Chip active={activeList === null} onClick={() => setActiveList(null)}>
-            All · {SEED_LISTS.reduce((n, l) => n + l.leads.length, 0)}
+            All · {ALL_LISTS.reduce((n, l) => n + l.leads.length, 0)}
           </Chip>
-          {SEED_LISTS.map((l) => (
+          {ALL_LISTS.map((l) => (
             <Chip
               key={l.id}
               active={activeList === l.id}
@@ -635,6 +641,94 @@ function TargetListsPanel({
         );
       })}
     </div>
+  );
+}
+
+/* ============================ Events ============================ */
+const PRIORITY_STYLE: Record<StudioEvent["priority"], string> = {
+  "must-go": "bg-[rgba(0,113,227,0.1)] text-accent",
+  "worth it": "bg-paper text-ink",
+  optional: "bg-paper text-muted",
+};
+
+function EventsPanel() {
+  const confirmed = SEED_EVENTS.filter((e) => e.dateConfirmed).sort((a, b) =>
+    (a.date || "").localeCompare(b.date || "")
+  );
+  const tbc = SEED_EVENTS.filter((e) => !e.dateConfirmed);
+
+  return (
+    <div>
+      <div className="rounded-3xl border border-line bg-paper2 p-6 sm:p-8">
+        <SectionLabel>Events</SectionLabel>
+        <h2 className="mt-1 text-[22px] font-semibold tracking-tight">
+          {SEED_EVENTS_META.title}
+        </h2>
+        <p className="mt-1.5 max-w-[640px] text-[14px] text-muted">
+          {SEED_EVENTS_META.blurb}
+        </p>
+      </div>
+
+      <EventSection title="Confirmed — next up" events={confirmed} />
+      <EventSection title="Date TBC — verify before planning" events={tbc} />
+    </div>
+  );
+}
+
+function EventSection({
+  title,
+  events,
+}: {
+  title: string;
+  events: StudioEvent[];
+}) {
+  if (events.length === 0) return null;
+  return (
+    <section className="mt-8">
+      <h3 className="mb-4 text-[18px] font-semibold tracking-tight">{title}</h3>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {events.map((ev) => (
+          <div
+            key={ev.id}
+            className="flex flex-col rounded-2xl border border-line bg-paper2 p-5"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h4 className="text-[16.5px] font-semibold tracking-tight">
+                  {ev.name}
+                </h4>
+                <p className="mt-0.5 text-[13px] text-muted">
+                  {ev.dateLabel} · {ev.city}
+                </p>
+              </div>
+              <span
+                className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${PRIORITY_STYLE[ev.priority]}`}
+              >
+                {ev.priority}
+              </span>
+            </div>
+            <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
+              {ev.why}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
+              <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] uppercase tracking-wider text-muted">
+                {ev.category}
+              </span>
+              {ev.url && (
+                <a
+                  href={ev.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-accent hover:underline"
+                >
+                  Event site ↗
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
