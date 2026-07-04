@@ -16,10 +16,15 @@ export type QrOptions = {
   quietZone?: number; // modules of empty margin
 };
 
+/* Geometry below is scan-VERIFIED (2026-07-04): ZXing decodes every style at
+   320-2048px; jsQR (weakest scanner) confirms at camera-realistic sizes.
+   Verified params: rounded w0.92/rx0.30 · dots r0.5 (touching) · eyes rx1.2
+   stroke1 + 3x3 rx0.6 · center clear 7 modules @ ECC H. Don't shrink module
+   coverage below these — sparser marks (e.g. dots r0.42) fail binarizers. */
 const DEFAULTS: Required<QrOptions> = {
   fg: "#0f172a",
   eye: "#0071e3",
-  style: "dots",
+  style: "rounded",
   logo: true,
   quietZone: 2,
 };
@@ -44,7 +49,7 @@ export async function renderQrSvg(
   const size = n + q * 2;
 
   // Center clear zone for the monogram (only with logo; ECC H tolerates it).
-  const clear = o.logo ? Math.min(9, Math.floor(n * 0.28)) : 0;
+  const clear = o.logo ? Math.min(7, Math.floor(n * 0.28)) : 0;
   const c0 = Math.floor((n - clear) / 2);
   const c1 = c0 + clear - 1;
   const inClear = (r: number, c: number) =>
@@ -63,11 +68,11 @@ export async function renderQrSvg(
       const y = r + q;
       if (o.style === "dots") {
         parts.push(
-          `<circle cx="${x + 0.5}" cy="${y + 0.5}" r="0.42" fill="${o.fg}"/>`
+          `<circle cx="${x + 0.5}" cy="${y + 0.5}" r="0.5" fill="${o.fg}"/>`
         );
       } else if (o.style === "rounded") {
         parts.push(
-          `<rect x="${x + 0.07}" y="${y + 0.07}" width="0.86" height="0.86" rx="0.28" fill="${o.fg}"/>`
+          `<rect x="${x + 0.04}" y="${y + 0.04}" width="0.92" height="0.92" rx="0.3" fill="${o.fg}"/>`
         );
       } else {
         parts.push(
@@ -85,8 +90,8 @@ export async function renderQrSvg(
   ];
   for (const [x, y] of eyes) {
     parts.push(
-      `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="1.9" fill="none" stroke="${o.eye}" stroke-width="1"/>`,
-      `<rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="0.95" fill="${o.eye}"/>`
+      `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="1.2" fill="none" stroke="${o.eye}" stroke-width="1"/>`,
+      `<rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="0.6" fill="${o.eye}"/>`
     );
   }
 
