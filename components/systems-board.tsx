@@ -313,21 +313,22 @@ function SystemModal({ s, onClose }: { s: System; onClose: () => void }) {
    the cards come alive one after another in reading order — a serpent running
    PYTHIA → SAGA → … → TICKER, on desktop and mobile alike. Click for the film. */
 export function SystemsBoard({ items }: { items: System[] }) {
-  const reduce = useReducedMotion();
   const ref = useRef<HTMLUListElement>(null);
   const inView = useInView(ref, { margin: "-12% 0px" });
   const [active, setActive] = useState(-1);
   const [selected, setSelected] = useState<System | null>(null);
 
   useEffect(() => {
-    if (!inView || reduce || selected) {
+    // Under reduced motion the pulse still travels (subtle border highlight,
+    // no movement) — CardMedia separately keeps videos off via !reduce.
+    if (!inView || selected) {
       setActive(-1);
       return;
     }
     setActive(0);
     const t = setInterval(() => setActive((a) => (a + 1) % items.length), STEP_MS);
     return () => clearInterval(t);
-  }, [inView, reduce, items.length, selected]);
+  }, [inView, items.length, selected]);
 
   return (
     <>

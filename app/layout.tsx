@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { AutoplayRescue } from "@/components/autoplay-rescue";
 import { SiteNav } from "@/components/site-nav";
 import { jsonLd } from "@/lib/jsonld";
 
@@ -74,6 +75,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SmoothScroll />
+        <AutoplayRescue />
         <SiteNav />
         {children}
       </body>
