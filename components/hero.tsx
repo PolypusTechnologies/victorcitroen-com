@@ -15,8 +15,8 @@ function ShowreelCard() {
     <div className="relative overflow-hidden rounded-3xl border border-line bg-ink shadow-[0_40px_110px_-40px_rgba(0,0,0,0.45)]">
       <video
         ref={ref}
-        src="/assets/vc-trailer.mp4"
-        poster="/assets/vc-trailer-poster.jpg"
+        src="/assets/vc-trailer.mp4?v=2"
+        poster="/assets/vc-trailer-poster.jpg?v=2"
         autoPlay
         muted={muted}
         loop
@@ -79,43 +79,49 @@ export function Hero() {
       <div className="vc-aurora vc-aurora-a pointer-events-none absolute -z-10" aria-hidden />
       <div className="vc-aurora vc-aurora-b pointer-events-none absolute -z-10" aria-hidden />
 
-      <div className="mx-auto max-w-[920px]">
-        <motion.p
-          {...rise(0)}
-          className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent"
-        >
-          AI Systems Builder &amp; Founder · Zürich
-        </motion.p>
-        <motion.h1
-          {...rise(1)}
-          className="tracking-tighter2 text-[clamp(56px,11vw,128px)] font-semibold leading-[0.92]"
-        >
-          Victor <span className="text-accent">Citroën</span>
-        </motion.h1>
-        <motion.p
-          {...rise(2)}
-          className="mx-auto mt-8 max-w-[640px] text-[clamp(19px,2.4vw,27px)] font-medium leading-[1.35] tracking-tight text-ink"
-        >
-          I build AI systems, run them in the real world, and keep what they teach.
-        </motion.p>
-
-        <motion.div {...rise(3)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#systems"
-            className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+      {/* SWADS-style split: story left, live showreel right (stacked on mobile) */}
+      <div className="mx-auto grid max-w-[1280px] items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:text-left">
+        <div>
+          <motion.p
+            {...rise(0)}
+            className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent"
           >
-            See the systems
-            <span className="transition-transform group-hover:translate-y-0.5">↓</span>
-          </a>
-          <a
-            href="/cv.pdf"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/60 px-6 py-3 text-[15px] font-medium text-accent backdrop-blur-sm transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+            AI Systems Builder &amp; Founder · Zürich
+          </motion.p>
+          <motion.h1
+            {...rise(1)}
+            className="tracking-tighter2 text-[clamp(56px,9vw,108px)] font-semibold leading-[0.92]"
           >
-            Download CV
-          </a>
-        </motion.div>
+            Victor <span className="text-accent">Citroën</span>
+          </motion.h1>
+          <motion.p
+            {...rise(2)}
+            className="mx-auto mt-8 max-w-[640px] text-[clamp(19px,2.4vw,27px)] font-medium leading-[1.35] tracking-tight text-ink lg:mx-0 lg:max-w-[520px]"
+          >
+            I build AI systems, run them in the real world, and keep what they teach.
+          </motion.p>
 
-        <motion.div {...rise(4)} className="mx-auto mt-14 w-full max-w-[760px]">
+          <motion.div
+            {...rise(3)}
+            className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+          >
+            <a
+              href="#systems"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+            >
+              See the systems
+              <span className="transition-transform group-hover:translate-y-0.5">↓</span>
+            </a>
+            <a
+              href="/cv.pdf"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/60 px-6 py-3 text-[15px] font-medium text-accent backdrop-blur-sm transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+            >
+              Download CV
+            </a>
+          </motion.div>
+        </div>
+
+        <motion.div {...rise(4)} className="mx-auto w-full max-w-[760px] lg:mx-0 lg:max-w-none">
           <ShowreelCard />
         </motion.div>
       </div>
