@@ -15,8 +15,8 @@ function ShowreelCard() {
     <div className="relative overflow-hidden rounded-3xl border border-line bg-ink shadow-[0_40px_110px_-40px_rgba(0,0,0,0.45)]">
       <video
         ref={ref}
-        src="/assets/vc-trailer.mp4?v=2"
-        poster="/assets/vc-trailer-poster.jpg?v=2"
+        src="/assets/vc-trailer.mp4?v=3"
+        poster="/assets/vc-trailer-poster.jpg?v=3"
         autoPlay
         muted={muted}
         loop
