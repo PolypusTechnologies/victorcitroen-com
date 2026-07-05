@@ -204,13 +204,23 @@ export const work: WorkItem[] = [
   { img: "/assets/twohi.jpg", title: "TWOHI", loc: "Venezuela", ct: "Multi-brand e-commerce" },
 ];
 
-export type EventItem = { title: string; where: string; when: string; tag: string; desc: string };
+export type EventItem = {
+  title: string;
+  where: string;
+  when: string;
+  tag: string;
+  desc: string;
+  img?: string;
+  imgAlt?: string;
+};
 export const events: EventItem[] = [
   {
-    title: "AI Hackathon — London",
+    title: "Hack for the Futures",
     where: "London, UK",
     when: "June 2026",
-    tag: "Hackathon",
-    desc: "48 hours of building with AI teams from across Europe. Full story coming soon.",
+    tag: "Hackathon · London Climate Action Week",
+    desc: "Climate-action hackathon co-hosted with The Global Youth Coalition during London Climate Action Week. Teams spent the day building working prototypes across four tracks — climate finance & data, climate mitigation & energy, adaptation & resilience, and youth climate empowerment (ACE). I build and run the event's digital hub.",
+    img: "/assets/events/hack-for-the-futures.jpg",
+    imgAlt: "Hack for the Futures teams, mentors and judges at London Climate Action Week",
   },
 ];
