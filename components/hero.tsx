@@ -1,9 +1,48 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { NeuralField } from "@/components/neural-field";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/* SWADS-style framed showreel: the 30s systems trailer, LIVE-badge, muted
+   autoplay loop with a tap-for-sound toggle. Cut from the systems' own films. */
+function ShowreelCard() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-line bg-ink shadow-[0_40px_110px_-40px_rgba(0,0,0,0.45)]">
+      <video
+        ref={ref}
+        src="/assets/vc-trailer.mp4"
+        poster="/assets/vc-trailer-poster.jpg"
+        autoPlay
+        muted={muted}
+        loop
+        playsInline
+        preload="metadata"
+        className="aspect-video w-full object-cover"
+      />
+      <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 backdrop-blur-sm">
+        <span className="vc-dot inline-block h-2 w-2 rounded-full bg-accent" />
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+          Showreel · 10 systems
+        </span>
+      </div>
+      <button
+        onClick={() => {
+          setMuted((m) => !m);
+          ref.current?.play().catch(() => {});
+        }}
+        aria-label={muted ? "Unmute showreel" : "Mute showreel"}
+        className="absolute bottom-4 right-4 rounded-full bg-black/60 px-4 py-2 text-[12px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/75"
+      >
+        {muted ? "🔊 Sound on" : "🔇 Mute"}
+      </button>
+    </div>
+  );
+}
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -74,6 +113,10 @@ export function Hero() {
           >
             Download CV
           </a>
+        </motion.div>
+
+        <motion.div {...rise(4)} className="mx-auto mt-14 w-full max-w-[760px]">
+          <ShowreelCard />
         </motion.div>
       </div>
     </header>
