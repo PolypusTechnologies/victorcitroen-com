@@ -223,4 +223,13 @@ export const events: EventItem[] = [
     img: "/assets/events/hack-for-the-futures.jpg",
     imgAlt: "Hack for the Futures teams, mentors and judges at London Climate Action Week",
   },
+  {
+    title: "DMWF Europe — Digital Marketing World Forum",
+    where: "RAI Amsterdam, NL",
+    when: "Nov 25–26, 2025",
+    tag: "Conference · MarTech & AI",
+    desc: "Two days at Europe's definitive marketing-technology forum — 2,000+ senior marketers from the world's biggest brands comparing notes on AI, data, digital transformation and leadership. The conversations on what AI is actually changing in marketing are exactly what I turned into working systems: AI content engines, automation and data products that now run in production.",
+    img: "/assets/events/dmwf-amsterdam.jpg",
+    imgAlt: "Victor at DMWF Amsterdam, Day 2 — Digital Transformation & Leadership stage",
+  },
 ];
