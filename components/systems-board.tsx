@@ -116,6 +116,24 @@ function Card({
             <span className="font-tele mr-2 text-[10.5px] uppercase text-bronze">Learned</span>
             <span className="italic text-bronze">{s.lesson}</span>
           </p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpen(s);
+              }}
+              className="rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+            >
+              Test demo
+            </button>
+            <a
+              href="#contact"
+              onClick={(e) => e.stopPropagation()}
+              className="rounded-full border border-line px-5 py-2.5 text-[13.5px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+            >
+              Build yours →
+            </a>
+          </div>
         </div>
       </div>
     </motion.li>
