@@ -174,12 +174,12 @@ export function SystemBuilder() {
             className="flex max-h-[94vh] w-full max-w-[1060px] flex-col overflow-hidden rounded-t-3xl border border-line bg-paper sm:rounded-3xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-4 sm:px-8">
-              <div>
+            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-line px-6 py-4 sm:px-8">
+              <div className="min-w-0">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
                   System Builder{seed ? ` · inspired by ${seed}` : ""}
                 </p>
-                <h2 className="mt-0.5 text-[20px] font-semibold tracking-tight">
+                <h2 className="mt-0.5 text-[17px] font-semibold tracking-tight sm:text-[20px]">
                   {step === 1 && "Design your AI system"}
                   {step === 2 && "Almost there — where do we send the plan?"}
                   {step === 3 && "Brief received"}
@@ -204,10 +204,12 @@ export function SystemBuilder() {
               </div>
             </div>
 
-            {/* Step 1 — compose */}
+            {/* Step 1 — compose. Mobile: blueprint on top (watch it grow while
+                tapping modules below), one outer scroll. Desktop: two columns,
+                each with its own scroll (min-h-0 so nested overflow engages). */}
             {step === 1 && (
-              <div className="grid flex-1 gap-0 overflow-hidden sm:grid-cols-[340px_1fr]">
-                <div className="overflow-y-auto border-b border-line p-5 sm:max-h-[62vh] sm:border-b-0 sm:border-r">
+              <div className="grid min-h-0 flex-1 gap-0 overflow-y-auto sm:grid-cols-[340px_1fr] sm:overflow-hidden">
+                <div className="order-2 border-t border-line p-5 sm:order-none sm:h-full sm:min-h-0 sm:overflow-y-auto sm:border-t-0 sm:border-r">
                   <p className="mb-4 text-[13px] text-muted">
                     Drag modules onto the blueprint — or tap to add. Pick anything; we&apos;ll wire it together.
                   </p>
@@ -241,7 +243,7 @@ export function SystemBuilder() {
                   ))}
                 </div>
 
-                <div className="flex flex-col p-5 sm:max-h-[62vh] sm:p-6">
+                <div className="order-1 flex flex-col p-5 sm:order-none sm:h-full sm:min-h-0 sm:p-6">
                   <div
                     onDragOver={(e) => {
                       e.preventDefault();
@@ -254,7 +256,7 @@ export function SystemBuilder() {
                       const id = e.dataTransfer.getData("text/module");
                       if (id) add(id);
                     }}
-                    className={`relative flex-1 overflow-y-auto rounded-2xl border-2 border-dashed p-5 transition-colors ${
+                    className={`relative max-h-[38vh] min-h-[210px] flex-1 overflow-y-auto rounded-2xl border-2 border-dashed p-5 transition-colors sm:max-h-none ${
                       dragOver ? "border-accent bg-[rgba(0,113,227,0.05)]" : "border-line bg-paper2"
                     }`}
                     style={{
@@ -323,7 +325,7 @@ export function SystemBuilder() {
 
             {/* Step 2 — contact */}
             {step === 2 && (
-              <form onSubmit={onSubmit} className="overflow-y-auto p-6 sm:p-8">
+              <form onSubmit={onSubmit} className="min-h-0 flex-1 overflow-y-auto p-6 sm:p-8">
                 <div className="mb-6 flex flex-wrap gap-2">
                   {pickedModules.map((m) => (
                     <span key={m.id} className="rounded-full border border-line bg-paper2 px-3 py-1.5 text-[12.5px]">
