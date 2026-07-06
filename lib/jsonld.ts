@@ -9,6 +9,7 @@ export const jsonLd = {
       "@id": "https://victorcitroen.com/#person",
       name: "Victor Citroën",
       jobTitle: [
+        "AI Specialist",
         "AI Systems Builder",
         "Founder & Principal",
         "AI Deployment Manager",
@@ -30,7 +31,7 @@ export const jsonLd = {
         "Palantir Foundry", "Palantir AIP", "Retrieval-Augmented Generation",
         "AI product management", "AI delivery management", "GDPR-compliant AI deployment",
         "Data pipelines", "Ontology modelling", "Workflow automation", "n8n", "Python", "Docker",
-        "Enterprise AI strategy", "AI for automotive", "AI in healthcare", "AI for financial services",
+        "AI agents and agentic automation", "AI video generation", "Web scraping and lead intelligence", "Algorithmic trading research", "AI chatbots and concierges", "Enterprise AI strategy", "AI for automotive", "AI in healthcare", "AI for financial services",
         "AI for logistics", "AI for the public sector", "AI for SaaS and managed services",
         "AI for gaming", "AI for travel and education", "AI for HR and recruitment", "AI for talent acquisition",
       ],

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { openBuilder } from "@/components/system-builder";
 import type { System } from "@/lib/site-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -126,13 +127,15 @@ function Card({
             >
               Test demo
             </button>
-            <a
-              href="#contact"
-              onClick={(e) => e.stopPropagation()}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                openBuilder(s.code);
+              }}
               className="rounded-full border border-line px-5 py-2.5 text-[13.5px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
             >
               Build yours →
-            </a>
+            </button>
           </div>
         </div>
       </div>

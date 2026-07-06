@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   keywords: [
-    "AI systems builder", "AI consultant Zürich", "AI specialist Zürich", "AI consultant Switzerland",
+    "AI specialist", "AI specialist Zürich", "AI specialist Switzerland", "AI systems builder", "AI consultant Zürich", "AI consultant Switzerland", "custom AI systems", "build AI system", "AI agency Zürich", "AI automation agency Switzerland", "hire AI developer Zürich",
     "AI product lead", "AI delivery lead", "AI agents", "agentic systems", "Palantir Foundry consultant",
     "Palantir AIP", "GenAI consultant", "LLM integration", "RAG", "GDPR-compliant AI deployment",
     "AI strategy", "workflow automation", "fractional AI lead", "enterprise AI",

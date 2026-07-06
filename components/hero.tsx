@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { NeuralField } from "@/components/neural-field";
+import { openBuilder } from "@/components/system-builder";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -112,17 +113,23 @@ export function Hero() {
               See the systems
               <span className="transition-transform group-hover:translate-y-0.5">↓</span>
             </a>
-            <a
-              href="/cv.pdf"
+            <button
+              onClick={() => openBuilder()}
               className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/60 px-6 py-3 text-[15px] font-medium text-accent backdrop-blur-sm transition-colors hover:bg-[rgba(0,113,227,0.06)]"
             >
-              Download CV
-            </a>
+              Build your AI system ✦
+            </button>
           </motion.div>
         </div>
 
         <motion.div {...rise(4)} className="mx-auto w-full max-w-[760px] lg:mx-0 lg:max-w-none">
           <ShowreelCard />
+          <button
+            onClick={() => openBuilder()}
+            className="mt-4 w-full rounded-full bg-ink py-3.5 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
+          >
+            Request a demo · Build your AI system →
+          </button>
         </motion.div>
       </div>
     </header>

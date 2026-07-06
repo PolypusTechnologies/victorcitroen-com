@@ -3,6 +3,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 import { SystemsBoard } from "@/components/systems-board";
 import { WorkGallery } from "@/components/work-gallery";
 import { ContactForm } from "@/components/contact-form";
+import { SystemBuilder } from "@/components/system-builder";
 import { TechMarquee } from "@/components/logo-marquee";
 import { systems, stats, clients, experience, events } from "@/lib/site-data";
 
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <main id="top">
       <Hero />
+      <SystemBuilder />
 
       {/* ===== The stack — everything I build with ===== */}
       <section aria-label="Technology stack" className="px-6 pb-20">
