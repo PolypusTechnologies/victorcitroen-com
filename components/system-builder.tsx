@@ -258,15 +258,15 @@ export function SystemBuilder() {
                 overflow-y-auto actually scroll (auto rows grow to content and
                 break scrolling). Mobile: blueprint on top, palette below. */}
             {step === 1 && (
-              <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden sm:grid-cols-[360px_1fr] sm:grid-rows-[minmax(0,1fr)]">
-                {/* ===== Palette column ===== */}
-                <div className="relative order-2 flex min-h-0 flex-col border-t border-line sm:order-none sm:border-r sm:border-t-0">
-                  <div className="px-5 pt-4">
-                    <p className="text-[13px] text-muted">
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden sm:grid sm:grid-cols-[360px_1fr] sm:grid-rows-[minmax(0,1fr)]">
+                {/* ===== Palette column (flex-1 on mobile so it fills + scrolls; grid handles it on desktop) ===== */}
+                <div className="relative order-2 flex min-h-0 flex-1 flex-col border-t border-line sm:order-none sm:flex-none sm:border-r sm:border-t-0">
+                  <div className="px-5 pt-3 sm:pt-4">
+                    <p className="hidden text-[13px] text-muted sm:block">
                       Tap a module to add it — or drag it onto the blueprint. Use the filters to jump around.
                     </p>
                     {/* Category jump chips */}
-                    <div className="mt-3 flex flex-wrap gap-1.5 pb-3">
+                    <div className="mt-0 flex flex-wrap gap-1.5 pb-2.5 sm:mt-3 sm:pb-3">
                       {["All", ...GROUPS.map((g) => g.title)].map((c) => (
                         <button
                           key={c}
@@ -347,7 +347,7 @@ export function SystemBuilder() {
                   </AnimatePresence>
                 </div>
 
-                <div className="order-1 flex min-h-0 flex-col p-5 sm:order-none sm:p-6">
+                <div className="order-1 flex shrink-0 flex-col p-5 sm:order-none sm:h-full sm:min-h-0 sm:shrink sm:p-6">
                   <div
                     onDragOver={(e) => {
                       e.preventDefault();
@@ -360,7 +360,7 @@ export function SystemBuilder() {
                       const id = e.dataTransfer.getData("text/module");
                       if (id) add(id);
                     }}
-                    className={`relative max-h-[38vh] min-h-[210px] flex-1 overflow-y-auto rounded-2xl border-2 border-dashed p-5 transition-colors sm:max-h-none ${
+                    className={`relative h-[17vh] min-h-[112px] shrink-0 overflow-y-auto rounded-2xl border-2 border-dashed p-4 transition-colors sm:h-auto sm:min-h-0 sm:flex-1 sm:p-5 ${
                       dragOver ? "border-accent bg-[rgba(0,113,227,0.05)]" : "border-line bg-paper2"
                     }`}
                     style={{
@@ -369,11 +369,12 @@ export function SystemBuilder() {
                     }}
                   >
                     {pickedModules.length === 0 ? (
-                      <div className="flex h-full min-h-[220px] flex-col items-center justify-center text-center">
-                        <span className="text-[34px]">🧩</span>
-                        <p className="mt-3 text-[15px] font-medium">Your blueprint is empty</p>
-                        <p className="mt-1 max-w-[300px] text-[13px] text-muted">
-                          Drop your first module here — an AI agent, a scraper, a dashboard…
+                      <div className="flex h-full flex-col items-center justify-center text-center">
+                        <span className="text-[26px] sm:text-[34px]">🧩</span>
+                        <p className="mt-2 text-[14px] font-medium sm:mt-3 sm:text-[15px]">Your blueprint is empty</p>
+                        <p className="mt-1 max-w-[300px] text-[12px] text-muted sm:text-[13px]">
+                          Tap a module below to add it here.
+                          <span className="hidden sm:inline"> Drag it onto the canvas, or just tap.</span>
                         </p>
                       </div>
                     ) : (
@@ -409,16 +410,19 @@ export function SystemBuilder() {
                     )}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-3">
-                    <p className="text-[13px] text-muted">
+                  <div className="mt-3 flex items-center justify-between gap-3 sm:mt-4">
+                    <p className="hidden text-[13px] text-muted sm:block">
                       {pickedModules.length === 0
                         ? "Tip: great systems start with 3–6 modules."
                         : `${pickedModules.length} module${pickedModules.length > 1 ? "s" : ""} — looking good.`}
                     </p>
+                    <p className="text-[12.5px] text-muted sm:hidden">
+                      {pickedModules.length === 0 ? "Pick 3–6 modules" : `${pickedModules.length} added`}
+                    </p>
                     <button
                       onClick={() => pickedModules.length > 0 && setStep(2)}
                       disabled={pickedModules.length === 0}
-                      className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-45"
+                      className="rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-45 sm:px-6 sm:py-3 sm:text-[15px]"
                     >
                       Continue →
                     </button>
