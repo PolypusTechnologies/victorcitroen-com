@@ -6,7 +6,7 @@
    lands in the inbox as a structured brief. Open from anywhere via:
    window.dispatchEvent(new CustomEvent("open-builder", { detail: { seed?: string } })) */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,10 +21,13 @@ const GROUPS: Group[] = [
     tint: "#0071e3",
     modules: [
       { id: "agent", icon: "🤖", name: "AI Agent", blurb: "an autonomous worker that acts for you" },
+      { id: "multiagent", icon: "🕸️", name: "Multi-Agent Team", blurb: "agents that coordinate on big jobs" },
       { id: "brain", icon: "🧠", name: "LLM Brain", blurb: "Claude/GPT reasoning at the center" },
       { id: "rag", icon: "📚", name: "Knowledge Base (RAG)", blurb: "answers from your own documents" },
       { id: "vision", icon: "👁️", name: "Vision / OCR", blurb: "reads images, PDFs and screens" },
       { id: "voice", icon: "🎙️", name: "Voice & Speech", blurb: "talks and listens, any language" },
+      { id: "translate", icon: "🌐", name: "Translation", blurb: "every language, on the fly" },
+      { id: "memory", icon: "🧬", name: "Long-term Memory", blurb: "remembers every conversation" },
     ],
   },
   {
@@ -36,6 +39,9 @@ const GROUPS: Group[] = [
       { id: "dashboard", icon: "📊", name: "Analytics Dashboard", blurb: "your numbers, live" },
       { id: "signals", icon: "📡", name: "Market Signals", blurb: "real-time monitoring & alerts" },
       { id: "reports", icon: "📄", name: "Auto-Reports", blurb: "PDFs & letters that write themselves" },
+      { id: "database", icon: "🗄️", name: "Database", blurb: "Supabase/Postgres, your data home" },
+      { id: "forecast", icon: "🔮", name: "Forecasting / ML", blurb: "predicts trends from your history" },
+      { id: "search", icon: "🔎", name: "Smart Search", blurb: "semantic search across everything" },
     ],
   },
   {
@@ -47,6 +53,9 @@ const GROUPS: Group[] = [
       { id: "telegram", icon: "📲", name: "Telegram / WhatsApp Bot", blurb: "your system in your pocket" },
       { id: "scheduler", icon: "⏰", name: "Scheduler & Watchdog", blurb: "runs 24/7, tells you if it breaks" },
       { id: "integrations", icon: "🔌", name: "API Integrations", blurb: "connects the tools you already use" },
+      { id: "docs", icon: "📑", name: "Document Automation", blurb: "contracts, invoices, forms — signed" },
+      { id: "calendar", icon: "📅", name: "Calendar & Booking", blurb: "schedules and reminders itself" },
+      { id: "alerts", icon: "🔔", name: "Alerts & Notifications", blurb: "the right ping at the right moment" },
     ],
   },
   {
@@ -57,6 +66,8 @@ const GROUPS: Group[] = [
       { id: "imagery", icon: "🖼️", name: "AI Imagery", blurb: "product photos & campaign art" },
       { id: "copy", icon: "✍️", name: "Content Writer", blurb: "brand-locked copy, multilingual" },
       { id: "social", icon: "📣", name: "Social Pipeline", blurb: "publish everywhere, on schedule" },
+      { id: "avatar", icon: "🧑‍💼", name: "AI Avatar / Presenter", blurb: "a face & voice for your brand" },
+      { id: "music", icon: "🎵", name: "Audio & Music", blurb: "voiceovers, jingles, podcasts" },
     ],
   },
   {
@@ -68,6 +79,19 @@ const GROUPS: Group[] = [
       { id: "tickets", icon: "🎟️", name: "Event & Ticketing", blurb: "RSVP, wallet passes, door scan" },
       { id: "payments", icon: "💳", name: "Payments", blurb: "Stripe/Twint, subscriptions" },
       { id: "concierge", icon: "💬", name: "AI Concierge", blurb: "site chat that actually helps" },
+      { id: "booking", icon: "🛎️", name: "Bookings & Reservations", blurb: "tables, rooms, appointments" },
+      { id: "loyalty", icon: "🎁", name: "Loyalty & Rewards", blurb: "keep customers coming back" },
+    ],
+  },
+  {
+    title: "Trust & Infrastructure",
+    tint: "#3d7a5a",
+    modules: [
+      { id: "auth", icon: "🔐", name: "Login & Accounts", blurb: "secure sign-in, roles, teams" },
+      { id: "gdpr", icon: "🛡️", name: "GDPR / Compliance", blurb: "PII redaction, audit logs, EU data" },
+      { id: "hosting", icon: "☁️", name: "Hosting & Deploy", blurb: "runs on your cloud, we set it up" },
+      { id: "website", icon: "🌍", name: "Website / Landing", blurb: "a home for your system online" },
+      { id: "monitoring", icon: "📈", name: "Monitoring & Uptime", blurb: "we watch it so you don't have to" },
     ],
   },
 ];
@@ -96,6 +120,30 @@ export function SystemBuilder() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [dragOver, setDragOver] = useState(false);
+  const [filter, setFilter] = useState<string>("All");
+
+  // Palette scroll + up/down affordances.
+  const paletteRef = useRef<HTMLDivElement>(null);
+  const [canUp, setCanUp] = useState(false);
+  const [canDown, setCanDown] = useState(false);
+  const syncArrows = useCallback(() => {
+    const el = paletteRef.current;
+    if (!el) return;
+    setCanUp(el.scrollTop > 8);
+    setCanDown(el.scrollTop + el.clientHeight < el.scrollHeight - 8);
+  }, []);
+  const nudge = useCallback((dir: 1 | -1) => {
+    const el = paletteRef.current;
+    if (!el) return;
+    el.scrollBy({ top: dir * Math.max(220, el.clientHeight * 0.7), behavior: "smooth" });
+  }, []);
+  useEffect(() => {
+    if (open && step === 1) {
+      // Let layout settle, then measure.
+      const t = setTimeout(syncArrows, 60);
+      return () => clearTimeout(t);
+    }
+  }, [open, step, filter, picked, syncArrows]);
 
   useEffect(() => {
     const onOpen = (e: Event) => {
@@ -104,6 +152,7 @@ export function SystemBuilder() {
       setPicked(s && SEEDS[s] ? [...SEEDS[s]] : []);
       setStep(1);
       setStatus("idle");
+      setFilter("All");
       setOpen(true);
     };
     window.addEventListener("open-builder", onOpen);
@@ -204,46 +253,101 @@ export function SystemBuilder() {
               </div>
             </div>
 
-            {/* Step 1 — compose. Mobile: blueprint on top (watch it grow while
-                tapping modules below), one outer scroll. Desktop: two columns,
-                each with its own scroll (min-h-0 so nested overflow engages). */}
+            {/* Step 1 — compose. The grid uses explicit minmax(0,1fr) rows so each
+                column gets a BOUNDED height — that's what lets the inner
+                overflow-y-auto actually scroll (auto rows grow to content and
+                break scrolling). Mobile: blueprint on top, palette below. */}
             {step === 1 && (
-              <div className="grid min-h-0 flex-1 gap-0 overflow-y-auto sm:grid-cols-[340px_1fr] sm:overflow-hidden">
-                <div className="order-2 border-t border-line p-5 sm:order-none sm:h-full sm:min-h-0 sm:overflow-y-auto sm:border-t-0 sm:border-r">
-                  <p className="mb-4 text-[13px] text-muted">
-                    Drag modules onto the blueprint — or tap to add. Pick anything; we&apos;ll wire it together.
-                  </p>
-                  {GROUPS.map((g) => (
-                    <div key={g.title} className="mb-5">
-                      <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: g.tint }}>
-                        {g.title}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {g.modules.map((m) => {
-                          const used = picked.includes(m.id);
-                          return (
-                            <button
-                              key={m.id}
-                              draggable={!used}
-                              onDragStart={(e) => e.dataTransfer.setData("text/module", m.id)}
-                              onClick={() => (used ? remove(m.id) : add(m.id))}
-                              title={m.blurb}
-                              className={`cursor-grab rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all active:cursor-grabbing ${
-                                used
-                                  ? "border-line bg-paper2 text-muted opacity-45"
-                                  : "border-line bg-paper2 text-ink hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_8px_20px_-10px_rgba(0,113,227,0.4)]"
-                              }`}
-                            >
-                              {m.icon} {m.name}
-                            </button>
-                          );
-                        })}
-                      </div>
+              <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden sm:grid-cols-[360px_1fr] sm:grid-rows-[minmax(0,1fr)]">
+                {/* ===== Palette column ===== */}
+                <div className="relative order-2 flex min-h-0 flex-col border-t border-line sm:order-none sm:border-r sm:border-t-0">
+                  <div className="px-5 pt-4">
+                    <p className="text-[13px] text-muted">
+                      Tap a module to add it — or drag it onto the blueprint. Use the filters to jump around.
+                    </p>
+                    {/* Category jump chips */}
+                    <div className="mt-3 flex flex-wrap gap-1.5 pb-3">
+                      {["All", ...GROUPS.map((g) => g.title)].map((c) => (
+                        <button
+                          key={c}
+                          onClick={() => {
+                            setFilter(c);
+                            paletteRef.current?.scrollTo({ top: 0 });
+                          }}
+                          className={`rounded-full border px-3 py-1 text-[11.5px] font-medium transition-colors ${
+                            filter === c
+                              ? "border-accent bg-[rgba(0,113,227,0.08)] text-accent"
+                              : "border-line text-muted hover:text-ink"
+                          }`}
+                        >
+                          {c === "All" ? "All modules" : c.replace(" & Intelligence", "").replace(" & Content", "").replace(" & Clients", "").replace(" & Infrastructure", "")}
+                        </button>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+
+                  {/* Scrollable module list */}
+                  <div ref={paletteRef} onScroll={syncArrows} className="min-h-0 flex-1 overflow-y-auto px-5 pb-6 pt-1">
+                    {GROUPS.filter((g) => filter === "All" || g.title === filter).map((g) => (
+                      <div key={g.title} className="mb-5">
+                        <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: g.tint }}>
+                          {g.title}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {g.modules.map((m) => {
+                            const used = picked.includes(m.id);
+                            return (
+                              <button
+                                key={m.id}
+                                draggable={!used}
+                                onDragStart={(e) => e.dataTransfer.setData("text/module", m.id)}
+                                onClick={() => (used ? remove(m.id) : add(m.id))}
+                                title={m.blurb}
+                                className={`cursor-grab rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all active:cursor-grabbing ${
+                                  used
+                                    ? "border-accent bg-[rgba(0,113,227,0.08)] text-accent"
+                                    : "border-line bg-paper2 text-ink hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_8px_20px_-10px_rgba(0,113,227,0.4)]"
+                                }`}
+                              >
+                                {used ? "✓ " : ""}{m.icon} {m.name}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Up / Down scroll arrows — appear only when there's more to see */}
+                  <AnimatePresence>
+                    {canUp && (
+                      <motion.button
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        onClick={() => nudge(-1)}
+                        aria-label="Scroll up"
+                        className="absolute left-1/2 top-[68px] z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-paper/90 text-[15px] text-ink shadow-[0_6px_16px_-6px_rgba(0,0,0,0.3)] backdrop-blur-sm"
+                      >
+                        ↑
+                      </motion.button>
+                    )}
+                    {canDown && (
+                      <motion.button
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 4 }}
+                        onClick={() => nudge(1)}
+                        aria-label="Scroll down for more modules"
+                        className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-line bg-paper/90 px-4 py-2 text-[12px] font-medium text-accent shadow-[0_6px_16px_-6px_rgba(0,0,0,0.3)] backdrop-blur-sm"
+                      >
+                        More ↓
+                      </motion.button>
+                    )}
+                  </AnimatePresence>
                 </div>
 
-                <div className="order-1 flex flex-col p-5 sm:order-none sm:h-full sm:min-h-0 sm:p-6">
+                <div className="order-1 flex min-h-0 flex-col p-5 sm:order-none sm:p-6">
                   <div
                     onDragOver={(e) => {
                       e.preventDefault();
