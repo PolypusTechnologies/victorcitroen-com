@@ -4,7 +4,7 @@ import { SystemsBoard } from "@/components/systems-board";
 import { WorkGallery } from "@/components/work-gallery";
 import { ContactForm } from "@/components/contact-form";
 import { SystemBuilder } from "@/components/system-builder";
-import { TechMarquee } from "@/components/logo-marquee";
+import { PartnersMarquee } from "@/components/partners-marquee";
 import { systems, stats, clients, experience, events } from "@/lib/site-data";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -21,14 +21,17 @@ export default function Home() {
       <Hero />
       <SystemBuilder />
 
-      {/* ===== The stack — everything I build with ===== */}
+      {/* ===== Built with — the full stack, servers & suppliers ===== */}
       <section aria-label="Technology stack" className="px-6 pb-20">
         <div className="mx-auto max-w-[1120px]">
           <Reveal>
-            <p className="mb-5 text-center text-[12px] uppercase tracking-[0.16em] text-muted">
-              The stack — AI · engineering · security
+            <p className="mb-1 text-center text-[12px] uppercase tracking-[0.16em] text-muted">
+              Built with
             </p>
-            <TechMarquee />
+            <p className="mb-6 text-center text-[13px] text-muted/70">
+              AI models · cloud &amp; servers · 3D rendering · data intelligence
+            </p>
+            <PartnersMarquee />
           </Reveal>
         </div>
       </section>
@@ -42,9 +45,9 @@ export default function Home() {
               Ten systems. Ten lessons.
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-muted">
-              Built, shipped and operated end to end — codenamed because several run live. The{" "}
-              <span className="italic text-bronze">bronze line</span> under each one is what it
-              taught me. Happy to walk through any architecture in person.
+              Built, shipped and operated end to end — codenamed because several run live. Tap any
+              system for the film and the <span className="italic text-bronze">lesson</span> it
+              taught me — or test one live below. Happy to walk through any architecture in person.
             </p>
           </Reveal>
 

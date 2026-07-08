@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { openBuilder } from "@/components/system-builder";
 import type { System } from "@/lib/site-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const STEP_MS = 3200; // one 3s loop per card, then the pulse moves on
 
 function StatusMark({ status }: { status: System["status"] }) {
   const live = status === "LIVE";
@@ -23,123 +22,89 @@ function StatusMark({ status }: { status: System["status"] }) {
   );
 }
 
-/* Still by default; comes alive as a muted 3s loop while it holds the serpent
-   pulse (or is hovered on desktop). Reduced motion keeps stills. */
-function CardMedia({ s, active }: { s: System; active: boolean }) {
-  const reduce = useReducedMotion();
-  const [hovered, setHovered] = useState(false);
-  const showVideo = Boolean(s.video) && !reduce && (active || hovered);
-
+/* Compact tile — the systems ride the same belts as the tech stack.
+   Hover pauses the belt (vc-marquee CSS); click opens the film. */
+function BeltTile({
+  s,
+  onOpen,
+  dup = false,
+}: {
+  s: System;
+  onOpen: (s: System) => void;
+  dup?: boolean;
+}) {
   return (
     <div
-      className="relative overflow-hidden bg-paper"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      role={dup ? undefined : "button"}
+      tabIndex={dup ? -1 : 0}
+      aria-hidden={dup || undefined}
+      aria-label={dup ? undefined : `Open ${s.name}`}
+      onClick={() => onOpen(s)}
+      onKeyDown={(e) => {
+        if (!dup && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onOpen(s);
+        }
+      }}
+      className={`group/tile w-[240px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-line bg-paper2 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(0,113,227,0.55)] hover:shadow-[0_20px_48px_-24px_rgba(0,113,227,0.35)] sm:w-[280px] ${
+        dup ? "vc-belt-dup" : ""
+      }`}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={s.img}
-        alt={`${s.name} (${s.code})`}
-        loading="lazy"
-        className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-          s.featured ? "aspect-[16/9]" : "aspect-[16/10]"
-        }`}
-      />
-      {showVideo && (
-        <video
-          src={s.video}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden
-          className="absolute inset-0 h-full w-full object-cover"
+      <div className="relative overflow-hidden bg-paper">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={s.img}
+          alt={dup ? "" : `${s.name} (${s.code})`}
+          loading="lazy"
+          draggable={false}
+          className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover/tile:scale-[1.04]"
         />
-      )}
-      <div className="absolute right-4 top-4">
-        <StatusMark status={s.status} />
+        <div className="absolute right-3 top-3">
+          <StatusMark status={s.status} />
+        </div>
+      </div>
+      <div className="p-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="truncate text-[14.5px] font-semibold tracking-tight text-ink">
+            {s.name}
+          </span>
+          <span className="font-tele shrink-0 text-[9.5px] uppercase tracking-wide text-muted">
+            {s.code}
+          </span>
+        </div>
+        <p className="mt-1 text-[12.5px] text-muted">{s.cat}</p>
       </div>
     </div>
   );
 }
 
-function Card({
-  s,
-  i,
-  active,
+function BeltRow({
+  items,
+  reverse = false,
+  duration,
   onOpen,
 }: {
-  s: System;
-  i: number;
-  active: boolean;
+  items: System[];
+  reverse?: boolean;
+  duration: string;
   onOpen: (s: System) => void;
 }) {
-  const reduce = useReducedMotion();
-  /* Same tree under reduced motion (see reveal.tsx) — zero duration, no offset. */
-  const anim = {
-    initial: { opacity: 0, y: reduce ? 0 : 18 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-8% 0px" } as const,
-    transition: reduce ? { duration: 0 } : { duration: 0.6, ease: EASE, delay: (i % 3) * 0.05 },
-  };
-
   return (
-    <motion.li
-      {...anim}
-      className={`group h-full ${s.featured ? "sm:col-span-3" : "sm:col-span-2"}`}
-    >
+    <div className="vc-marquee vc-fade relative w-full overflow-hidden py-2">
       <div
-        role="button"
-        tabIndex={0}
-        aria-label={`Open ${s.name}`}
-        onClick={() => onOpen(s)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onOpen(s);
-          }
-        }}
-        className={`flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border bg-paper2 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_64px_-30px_rgba(0,0,0,0.25)] ${
-          active
-            ? "-translate-y-1 border-[rgba(0,113,227,0.55)] shadow-[0_28px_64px_-28px_rgba(0,113,227,0.35)]"
-            : "border-line"
+        className={`flex w-max items-stretch gap-5 ${
+          reverse ? "vc-marquee-track-rev" : "vc-marquee-track"
         }`}
+        style={{ animationDuration: duration }}
       >
-        <CardMedia s={s} active={active} />
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="text-[18px] font-semibold tracking-tight text-ink">{s.name}</span>
-            <span className="font-tele text-[10.5px] uppercase tracking-wide text-muted">{s.code}</span>
-          </div>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{s.desc}</p>
-          <p className="mt-auto border-t border-line pt-4 text-[14px] leading-relaxed">
-            <span className="font-tele mr-2 text-[10.5px] uppercase text-bronze">Learned</span>
-            <span className="italic text-bronze">{s.lesson}</span>
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpen(s);
-              }}
-              className="rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
-            >
-              Test demo
-            </button>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                openBuilder(s.code);
-              }}
-              className="rounded-full border border-line px-5 py-2.5 text-[13.5px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
-            >
-              Build yours →
-            </button>
-          </div>
-        </div>
+        {items.map((s) => (
+          <BeltTile key={s.code} s={s} onOpen={onOpen} />
+        ))}
+        {items.map((s) => (
+          <BeltTile key={`${s.code}-dup`} s={s} onOpen={onOpen} dup />
+        ))}
       </div>
-    </motion.li>
+    </div>
   );
 }
 
@@ -230,7 +195,7 @@ function DemoRequestForm({ s, onBack }: { s: System; onBack: () => void }) {
 }
 
 /* Click-through modal: the system's film, a teaser that doesn't tell everything,
-   and one clear next step. */
+   the bronze lesson, and one clear next step. */
 function SystemModal({ s, onClose }: { s: System; onClose: () => void }) {
   const reduce = useReducedMotion();
   const [view, setView] = useState<"teaser" | "form">("teaser");
@@ -303,7 +268,11 @@ function SystemModal({ s, onClose }: { s: System; onClose: () => void }) {
           {view === "teaser" ? (
             <>
               <p className="mt-3 text-[16px] leading-relaxed text-muted">{s.teaser}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <p className="mt-4 border-t border-line pt-4 text-[14px] leading-relaxed">
+                <span className="font-tele mr-2 text-[10.5px] uppercase text-bronze">Learned</span>
+                <span className="italic text-bronze">{s.lesson}</span>
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => setView("form")}
                   className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
@@ -330,34 +299,143 @@ function SystemModal({ s, onClose }: { s: System; onClose: () => void }) {
   );
 }
 
-/* Apple-style bento with a travelling pulse: once the board scrolls into view,
-   the cards come alive one after another in reading order — a serpent running
-   PYTHIA → SAGA → … → TICKER, on desktop and mobile alike. Click for the film. */
-export function SystemsBoard({ items }: { items: System[] }) {
-  const ref = useRef<HTMLUListElement>(null);
-  const inView = useInView(ref, { margin: "-12% 0px" });
-  const [active, setActive] = useState(-1);
-  const [selected, setSelected] = useState<System | null>(null);
+/* "Test demo" picker — choose the type of project, land on its film. */
+function DemoPicker({
+  items,
+  onPick,
+  onClose,
+}: {
+  items: System[];
+  onPick: (s: System) => void;
+  onClose: () => void;
+}) {
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    // Under reduced motion the pulse still travels (subtle border highlight,
-    // no movement) — CardMedia separately keeps videos off via !reduce.
-    if (!inView || selected) {
-      setActive(-1);
-      return;
-    }
-    setActive(0);
-    const t = setInterval(() => setActive((a) => (a + 1) % items.length), STEP_MS);
-    return () => clearInterval(t);
-  }, [inView, items.length, selected]);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6"
+      initial={{ opacity: reduce ? 1 : 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: reduce ? 1 : 0 }}
+      transition={{ duration: 0.25 }}
+      aria-modal="true"
+      role="dialog"
+      aria-label="Pick a project type"
+    >
+      <div
+        className="absolute inset-0 bg-[rgba(29,29,31,0.45)] backdrop-blur-md"
+        onClick={onClose}
+        aria-hidden
+      />
+      <motion.div
+        className="relative flex max-h-[82vh] w-full max-w-[560px] flex-col overflow-hidden rounded-3xl border border-line bg-paper2 shadow-[0_60px_140px_-40px_rgba(0,0,0,0.5)]"
+        initial={reduce ? {} : { opacity: 0, y: 26, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={reduce ? {} : { opacity: 0, y: 18, scale: 0.98 }}
+        transition={{ duration: 0.35, ease: EASE }}
+      >
+        <div className="flex items-center justify-between border-b border-line px-7 py-5">
+          <div>
+            <h3 className="text-[20px] font-semibold tracking-tight">Test a demo</h3>
+            <p className="mt-0.5 text-[13.5px] text-muted">Pick the type of project.</p>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-[16px] text-ink transition-colors hover:bg-paper2"
+          >
+            ✕
+          </button>
+        </div>
+        <ul className="overflow-y-auto py-2">
+          {items.map((s) => (
+            <li key={s.code}>
+              <button
+                onClick={() => onPick(s)}
+                className="group/row flex w-full items-center gap-4 px-7 py-3.5 text-left transition-colors hover:bg-[rgba(0,113,227,0.05)]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.img}
+                  alt=""
+                  loading="lazy"
+                  className="h-11 w-[72px] shrink-0 rounded-lg border border-line object-cover"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
+                    {s.cat}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[15.5px] font-semibold tracking-tight text-ink">
+                    {s.name}
+                  </span>
+                </span>
+                <span className="shrink-0 text-[15px] text-muted transition-transform duration-300 group-hover/row:translate-x-1 group-hover/row:text-accent">
+                  →
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* The fleet on two counter-rotating belts — same motion language as the tech
+   stack. Hover pauses, click opens the film; one CTA pair below serves all ten. */
+export function SystemsBoard({ items }: { items: System[] }) {
+  const [selected, setSelected] = useState<System | null>(null);
+  const [picking, setPicking] = useState(false);
+
+  const half = Math.ceil(items.length / 2);
+  const rowA = items.slice(0, half);
+  const rowB = items.slice(half);
 
   return (
     <>
-      <ul ref={ref} className="mt-12 grid list-none grid-cols-1 gap-5 sm:grid-cols-6">
-        {items.map((s, i) => (
-          <Card key={s.code} s={s} i={i} active={i === active} onOpen={setSelected} />
-        ))}
-      </ul>
+      <div className="mt-12 space-y-4">
+        <BeltRow items={rowA} duration="64s" onOpen={setSelected} />
+        <BeltRow items={rowB} duration="72s" reverse onOpen={setSelected} />
+      </div>
+
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <button
+          onClick={() => setPicking(true)}
+          className="rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+        >
+          Test demo
+        </button>
+        <button
+          onClick={() => openBuilder()}
+          className="rounded-full border border-line px-7 py-3.5 text-[15px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+        >
+          Build yours →
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {picking && (
+          <DemoPicker
+            items={items}
+            onClose={() => setPicking(false)}
+            onPick={(s) => {
+              setPicking(false);
+              setSelected(s);
+            }}
+          />
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {selected && <SystemModal s={selected} onClose={() => setSelected(null)} />}
       </AnimatePresence>

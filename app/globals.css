@@ -96,6 +96,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes vc-scroll-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) {
   .vc-marquee-track, .vc-marquee-track-rev { animation: none; flex-wrap: wrap; justify-content: center; }
+  .vc-belt-dup { display: none; }
 }
 
 /* Hero aurora — two soft tinted fields drifting very slowly */

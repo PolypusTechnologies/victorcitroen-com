@@ -20,7 +20,7 @@ export const systems: System[] = [
   {
     code: "PYTHIA",
     teaser: "Three desks, one AI decision gate, zero human clicks. What it found out is the interesting part.",
-    video: "/assets/sys-video/pythia.mp4",
+    video: "/assets/sys-video/pythia.mp4?v=2",
     name: "Autonomous Trading Research",
     featured: true,
     img: "/assets/ai-pythia.jpg",
@@ -32,7 +32,7 @@ export const systems: System[] = [
   {
     code: "SAGA",
     teaser: "A script goes in, a finished episode comes out. The middle is the secret.",
-    video: "/assets/sys-video/saga.mp4",
+    video: "/assets/sys-video/saga.mp4?v=2",
     name: "AI Story-Video Engine",
     featured: true,
     img: "/assets/sys-saga.jpg",
@@ -44,7 +44,7 @@ export const systems: System[] = [
   {
     code: "SENTINEL",
     teaser: "An AI that lives on my own machine and answers my messages. Ask me how it's caged.",
-    video: "/assets/sys-video/sentinel.mp4",
+    video: "/assets/sys-video/sentinel.mp4?v=2",
     name: "Self-Hosted AI Agent",
     img: "/assets/ai-sentinel.jpg",
     cat: "Agents",
@@ -55,7 +55,7 @@ export const systems: System[] = [
   {
     code: "HERMES",
     teaser: "Every domain, one inbox, no mail server owned. There's a trick to it.",
-    video: "/assets/sys-video/hermes.mp4",
+    video: "/assets/sys-video/hermes.mp4?v=2",
     name: "Multi-Domain Mail Platform",
     img: "/assets/sys-hermes.jpg",
     cat: "Infrastructure",
@@ -67,7 +67,7 @@ export const systems: System[] = [
     code: "BEACON",
     teaser: "From first visit to signed quote on one surface. The concierge handles the night shift.",
     demo: "https://swads-version-3.vercel.app",
-    video: "/assets/sys-video/beacon.mp4",
+    video: "/assets/sys-video/beacon.mp4?v=2",
     name: "Marketing Site + AI CRM",
     img: "/assets/sys-beacon.jpg",
     cat: "Commerce systems",
@@ -79,7 +79,7 @@ export const systems: System[] = [
     code: "ATRIUM",
     teaser: "RSVP to wallet ticket in one flow. The door is the demo.",
     demo: "https://thecirclezurich.ch",
-    video: "/assets/sys-video/atrium.mp4",
+    video: "/assets/sys-video/atrium.mp4?v=2",
     name: "Event Guest & Ticketing System",
     img: "/assets/sys-atrium.jpg",
     cat: "Events",
@@ -91,7 +91,7 @@ export const systems: System[] = [
     code: "PULSE",
     teaser: "Seven regions, one academic baseline, live market numbers. Watch it move.",
     demo: "https://ve-housing-tracker.vercel.app",
-    video: "/assets/sys-video/pulse.mp4",
+    video: "/assets/sys-video/pulse.mp4?v=2",
     name: "Housing-Market Tracker",
     img: "/assets/sys-pulse.jpg",
     cat: "Data products",
@@ -103,7 +103,7 @@ export const systems: System[] = [
     code: "QUARRY",
     teaser: "Point it at a question, get back a clean dataset. It just mapped every business worth contacting across Switzerland.",
     demo: "https://scrapper-engine-ruddy.vercel.app",
-    video: "/assets/sys-video/quarry.mp4",
+    video: "/assets/sys-video/quarry.mp4?v=2",
     name: "Scrapper Engine",
     img: "/assets/ai-quarry.jpg",
     cat: "Data tooling",
@@ -115,7 +115,7 @@ export const systems: System[] = [
     code: "ATELIER",
     teaser: "The catalogue writes itself. The taste doesn't.",
     demo: "https://soruel.com",
-    video: "/assets/sys-video/atelier.mp4",
+    video: "/assets/sys-video/atelier.mp4?v=2",
     name: "AI Commerce Engine",
     featured: true,
     img: "/assets/ai-atelier.jpg",
@@ -127,7 +127,7 @@ export const systems: System[] = [
   {
     code: "TICKER",
     teaser: "Signals in, history forever. Boring by design — that's why it survives.",
-    video: "/assets/sys-video/ticker.mp4",
+    video: "/assets/sys-video/ticker.mp4?v=2",
     name: "Market-Signal Pipeline",
     featured: true,
     img: "/assets/ai-ticker.jpg",
@@ -147,6 +147,8 @@ export const stats: Stat[] = [
 
 /* Named record — real engagements, real clients. */
 export const clients: string[] = [
+  "P100 · autonomous trading research, Zürich",
+  "Polypustech · Venezuela Observatory — live tracking",
   "VW Service Xpress · 200+ dealerships, Mexico",
   "International Trucks — Uptime",
   "SAGE Jr. · GDPR-compliant AI support, Netherlands",
@@ -180,6 +182,8 @@ export const stackEng: string[] = [
 
 export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
 export const work: WorkItem[] = [
+  { img: "/assets/p100.jpg", title: "P100", loc: "Zürich, Switzerland", ct: "Autonomous trading research · live ops" },
+  { img: "/assets/polypustech.jpg", title: "Polypustech", loc: "Zürich, Switzerland", ct: "Data observatory · live tracking", href: "https://polypustech.com" },
   { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Zürich, Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
   { img: "/assets/soruel.jpg", title: "Soruel", loc: "Miami, USA", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
   { img: "/assets/hanaboua.jpg", title: "Hana Boua", loc: "Zürich ↔ Marrakech", ct: "Personal brand · skincare & events", href: "https://hanaboua.com" },
