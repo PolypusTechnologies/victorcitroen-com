@@ -29,7 +29,7 @@ export default function Home() {
               Built with
             </p>
             <p className="mb-6 text-center text-[13px] text-muted/70">
-              AI models · cloud &amp; servers · 3D rendering · data intelligence
+              AI models · cloud &amp; servers · 3D rendering · data intelligence · markets &amp; quant
             </p>
             <PartnersMarquee />
           </Reveal>

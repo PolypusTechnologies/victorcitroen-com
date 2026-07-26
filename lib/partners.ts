@@ -85,4 +85,19 @@ export const belts: Belt[] = [
       ic("Shopify", siShopify),
     ],
   },
+  {
+    label: "Markets · quant · APIs",
+    speed: 25,
+    items: [
+      mo("OANDA", "Oa", "#003B7A"),
+      mo("OKX", "OKX", "#1F2937"),
+      mo("Binance", "BN", "#F0B90B"),
+      mo("Deribit", "Db", "#04A6BC"),
+      mo("TradingView", "TV", "#2962FF"),
+      mo("FRED", "FRED", "#1A4480"),
+      mo("GDELT", "GD", "#D97706"),
+      mo("CFTC · COT", "COT", "#0B7B3E"),
+      mo("scikit-learn", "sk", "#F7931E"),
+    ],
+  },
 ];
