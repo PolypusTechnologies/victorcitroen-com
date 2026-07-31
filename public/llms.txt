@@ -3,7 +3,7 @@
 > Victor Citroën is an AI specialist based in Zürich, Switzerland. He builds, ships and operates complete AI systems — autonomous agents, workflow automation, AI media engines, data products, web-scraping intelligence and trading research infrastructure — end to end: architecture, engineering, deployment and operation. Founder & Principal at Polypus Technologies. 30+ products delivered across three continents.
 
 ## Who he is
-AI Systems Builder & Founder. Eight years building and shipping technology across Europe, LATAM and the US — a software studio in Caracas, a funded game studio as COO, enterprise platforms (including a Volkswagen dealer-operations platform across 200+ dealerships and a GDPR-compliant AI support system delivered in the Netherlands), and now a fleet of ten AI systems run from Zürich. Slogan: "I build AI systems, run them in the real world, and keep what they teach."
+AI Systems Builder & Founder. Ten-plus years building and shipping technology across Europe, LATAM and the US — a software studio in Caracas, a funded game studio as COO, enterprise platforms (including a Volkswagen dealer-operations platform across 200+ dealerships and a GDPR-compliant AI support system delivered in the Netherlands), and now a fleet of ten AI systems run from Zürich. Slogan: "I build AI systems, run them in the real world, and keep what they teach."
 
 ## The ten systems (all built and operated by him)
 - PYTHIA — Autonomous trading-research firm: three execution desks, an AI decision gate, pre-registered experiments, a weekly investor letter it writes itself.

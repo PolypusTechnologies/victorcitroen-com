@@ -131,7 +131,7 @@ export default function Home() {
             <Reveal delay={0.06}>
               <div className="mt-6 max-w-[620px] space-y-4 text-[15.5px] leading-relaxed text-muted">
                 <p>
-                  Eight years building and shipping technology across Europe, LATAM and the US — a
+                  Ten-plus years building and shipping technology across Europe, LATAM and the US — a
                   software studio in Caracas, a funded game studio as COO, enterprise platforms, and
                   now a fleet of AI systems run from Zürich.
                 </p>

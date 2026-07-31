@@ -33,6 +33,7 @@ function BeltTile({
   onOpen: (s: System) => void;
   dup?: boolean;
 }) {
+  const reduce = useReducedMotion();
   return (
     <div
       role={dup ? undefined : "button"}
@@ -50,15 +51,27 @@ function BeltTile({
         dup ? "vc-belt-dup" : ""
       }`}
     >
-      <div className="relative overflow-hidden bg-paper">
+      <div className="relative aspect-[16/9] overflow-hidden bg-paper">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={s.img}
           alt={dup ? "" : `${s.name} (${s.code})`}
           loading="lazy"
           draggable={false}
-          className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover/tile:scale-[1.04]"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/tile:scale-[1.04]"
         />
+        {s.video && !reduce && (
+          <video
+            src={s.video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/tile:scale-[1.04]"
+          />
+        )}
         <div className="absolute right-3 top-3">
           <StatusMark status={s.status} />
         </div>
@@ -90,7 +103,7 @@ function BeltRow({
   onOpen: (s: System) => void;
 }) {
   return (
-    <div className="vc-marquee vc-fade relative w-full overflow-hidden py-2">
+    <div className="vc-marquee vc-live vc-fade relative w-full overflow-hidden py-2">
       <div
         className={`flex w-max items-stretch gap-5 ${
           reverse ? "vc-marquee-track-rev" : "vc-marquee-track"
