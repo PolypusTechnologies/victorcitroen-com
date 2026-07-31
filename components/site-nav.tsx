@@ -26,6 +26,8 @@ export function SiteNav() {
   // The public nav is hidden inside the private /studio cockpit,
   // which supplies its own bespoke chrome.
   if (pathname?.startsWith("/studio")) return null;
+  // The "/" front door (two-studios hub) is a self-contained splash — no nav.
+  if (pathname === "/") return null;
 
   return (
     <header
