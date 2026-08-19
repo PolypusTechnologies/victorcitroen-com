@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
         destination: "https://victorcitroen.com/:path*",
         permanent: true,
       },
+      { source: "/media", destination: "https://vccmedia.ch/", permanent: true },
+      { source: "/media/:path*", destination: "https://vccmedia.ch/:path*", permanent: true },
     ];
   },
   async rewrites() {
