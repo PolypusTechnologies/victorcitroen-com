@@ -219,9 +219,9 @@ export type EventItem = {
 export const events: EventItem[] = [
   {
     title: "Hack for the Futures",
-    where: "London, UK",
+    where: "UCL, London, UK",
     when: "June 2026",
-    tag: "Hackathon · London Climate Action Week",
+    tag: "Hackathon · London Climate Action Week · UCL",
     desc: "Climate-action hackathon co-hosted with The Global Youth Coalition during London Climate Action Week. Teams spent the day building working prototypes across four tracks — climate finance & data, climate mitigation & energy, adaptation & resilience, and youth climate empowerment (ACE). I build and run the event's digital hub.",
     img: "/assets/events/hack-for-the-futures.jpg",
     imgAlt: "Hack for the Futures teams, mentors and judges at London Climate Action Week",
