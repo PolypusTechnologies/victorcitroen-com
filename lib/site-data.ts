@@ -147,7 +147,7 @@ export const stats: Stat[] = [
 
 /* Named record — real engagements, real clients. */
 export const clients: string[] = [
-  "P100 · autonomous trading research, Zürich",
+  "SWADS · wearable-media platform, Zürich",
   "Polypustech · Venezuela Observatory — live tracking",
   "VW Service Xpress · 200+ dealerships, Mexico",
   "International Trucks — Uptime",
@@ -182,7 +182,7 @@ export const stackEng: string[] = [
 
 export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
 export const work: WorkItem[] = [
-  { img: "/assets/p100.jpg", title: "P100", loc: "Zürich, Switzerland", ct: "Autonomous trading research · live ops" },
+  { img: "/assets/swads.jpg", title: "SWADS", loc: "Zürich, Switzerland", ct: "Wearable-media platform · site + AI CRM", href: "https://swisswads.ch" },
   { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Zürich, Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
   { img: "/assets/soruel.jpg", title: "Soruel", loc: "Miami, USA", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
   { img: "/assets/hanaboua.jpg", title: "Hana Boua", loc: "Zürich ↔ Marrakech", ct: "Personal brand · skincare & events", href: "https://hanaboua.com" },

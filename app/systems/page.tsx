@@ -40,9 +40,9 @@ export default function Home() {
       <section id="systems" className="border-t border-line px-6 py-24 sm:py-32">
         <div className="mx-auto max-w-[1120px]">
           <Reveal className="max-w-[760px]">
-            <SectionLabel>Systems</SectionLabel>
+            <SectionLabel>AI Projects</SectionLabel>
             <h2 className="tracking-tighter2 text-[clamp(34px,5vw,56px)] font-semibold leading-[1.05]">
-              Ten systems. Ten lessons.
+              10 Systems.
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-muted">
               Built, shipped and operated end to end — codenamed because several run live. Tap any
@@ -59,9 +59,9 @@ export default function Home() {
       <section id="work" className="border-t border-line bg-paper2 px-6 py-24 sm:py-32">
         <div className="mx-auto max-w-[1120px]">
           <Reveal className="max-w-[760px]">
-            <SectionLabel>Selected Work</SectionLabel>
+            <SectionLabel>Apps / Web</SectionLabel>
             <h2 className="tracking-tighter2 text-[clamp(34px,5vw,56px)] font-semibold leading-[1.05]">
-              30+ products, three continents.
+              Client Portfolio.
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-muted">
               Delivered through <b className="font-semibold text-ink">SeaiLab</b> and{" "}

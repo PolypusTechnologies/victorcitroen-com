@@ -46,3 +46,5 @@ gemini_key.txt
 *.key
 _legacy/
 gen_images.py
+public/assets/_new/
+public/assets/_old/
