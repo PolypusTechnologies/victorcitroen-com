@@ -18,7 +18,7 @@ type Group = { title: string; tint: string; modules: Module[] };
 const GROUPS: Group[] = [
   {
     title: "AI Core",
-    tint: "#0071e3",
+    tint: "#cea96c",
     modules: [
       { id: "agent", icon: "🤖", name: "AI Agent", blurb: "an autonomous worker that acts for you" },
       { id: "multiagent", icon: "🕸️", name: "Multi-Agent Team", blurb: "agents that coordinate on big jobs" },
@@ -211,7 +211,7 @@ export function SystemBuilder() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-[rgba(29,29,31,0.5)] backdrop-blur-md sm:items-center sm:p-6"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-[rgba(5,6,8,0.72)] backdrop-blur-md sm:items-center sm:p-6"
           onClick={() => setOpen(false)}
         >
           <motion.div
@@ -276,7 +276,7 @@ export function SystemBuilder() {
                           }}
                           className={`rounded-full border px-3 py-1 text-[11.5px] font-medium transition-colors ${
                             filter === c
-                              ? "border-accent bg-[rgba(0,113,227,0.08)] text-accent"
+                              ? "border-accent bg-[rgba(206,169,108,0.08)] text-accent"
                               : "border-line text-muted hover:text-ink"
                           }`}
                         >
@@ -305,8 +305,8 @@ export function SystemBuilder() {
                                 title={m.blurb}
                                 className={`cursor-grab rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all active:cursor-grabbing ${
                                   used
-                                    ? "border-accent bg-[rgba(0,113,227,0.08)] text-accent"
-                                    : "border-line bg-paper2 text-ink hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_8px_20px_-10px_rgba(0,113,227,0.4)]"
+                                    ? "border-accent bg-[rgba(206,169,108,0.08)] text-accent"
+                                    : "border-line bg-paper2 text-ink hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_8px_20px_-10px_rgba(206,169,108,0.4)]"
                                 }`}
                               >
                                 {used ? "✓ " : ""}{m.icon} {m.name}
@@ -361,10 +361,10 @@ export function SystemBuilder() {
                       if (id) add(id);
                     }}
                     className={`relative h-[17vh] min-h-[112px] shrink-0 overflow-y-auto rounded-2xl border-2 border-dashed p-4 transition-colors sm:h-auto sm:min-h-0 sm:flex-1 sm:p-5 ${
-                      dragOver ? "border-accent bg-[rgba(0,113,227,0.05)]" : "border-line bg-paper2"
+                      dragOver ? "border-accent bg-[rgba(206,169,108,0.05)]" : "border-line bg-paper2"
                     }`}
                     style={{
-                      backgroundImage: "radial-gradient(circle, rgba(0,113,227,0.10) 1px, transparent 1px)",
+                      backgroundImage: "radial-gradient(circle, rgba(206,169,108,0.10) 1px, transparent 1px)",
                       backgroundSize: "22px 22px",
                     }}
                   >
@@ -396,7 +396,7 @@ export function SystemBuilder() {
                               <button
                                 onClick={() => remove(m.id)}
                                 aria-label={`Remove ${m.name}`}
-                                className="absolute -right-2 -top-2 hidden h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] text-white group-hover:flex"
+                                className="absolute -right-2 -top-2 hidden h-6 w-6 items-center justify-center rounded-full bg-black text-[11px] text-white group-hover:flex"
                               >
                                 ✕
                               </button>
@@ -422,7 +422,7 @@ export function SystemBuilder() {
                     <button
                       onClick={() => pickedModules.length > 0 && setStep(2)}
                       disabled={pickedModules.length === 0}
-                      className="rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-45 sm:px-6 sm:py-3 sm:text-[15px]"
+                      className="rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-45 sm:px-6 sm:py-3 sm:text-[15px]"
                     >
                       Continue →
                     </button>
@@ -468,7 +468,7 @@ export function SystemBuilder() {
                   <button type="button" onClick={() => setStep(1)} className="rounded-full border border-line px-5 py-3 text-[14px] font-medium text-muted transition-colors hover:text-ink">
                     Back
                   </button>
-                  <button type="submit" disabled={status === "sending"} className="rounded-full bg-accent px-7 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60">
+                  <button type="submit" disabled={status === "sending"} className="rounded-full bg-accent px-7 py-3 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60">
                     {status === "sending" ? "Sending…" : "Send my system brief"}
                   </button>
                 </div>
@@ -493,7 +493,7 @@ export function SystemBuilder() {
                 </p>
                 <button
                   onClick={() => setOpen(false)}
-                  className="mt-8 rounded-full bg-accent px-7 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+                  className="mt-8 rounded-full bg-accent px-7 py-3 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)]"
                 >
                   Done
                 </button>

@@ -7,11 +7,9 @@ import { SystemBuilder } from "@/components/system-builder";
 import { PartnersMarquee } from "@/components/partners-marquee";
 import { systems, stats, clients, experience, events } from "@/lib/site-data";
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function SectionLabel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent">
-      {children}
-    </p>
+    <p className={`snum ${className}`}>{children}</p>
   );
 }
 
@@ -22,7 +20,7 @@ export default function Home() {
       <SystemBuilder />
 
       {/* ===== Built with — the full stack, servers & suppliers ===== */}
-      <section aria-label="Technology stack" className="px-6 pb-20">
+      <section aria-label="Technology stack" className="px-6 pb-20 pt-16">
         <div className="mx-auto max-w-[1120px]">
           <Reveal>
             <p className="mb-1 text-center text-[12px] uppercase tracking-[0.16em] text-muted">
@@ -40,9 +38,9 @@ export default function Home() {
       <section id="systems" className="border-t border-line px-6 py-24 sm:py-32">
         <div className="mx-auto max-w-[1120px]">
           <Reveal className="max-w-[760px]">
-            <SectionLabel>AI Projects</SectionLabel>
-            <h2 className="tracking-tighter2 text-[clamp(34px,5vw,56px)] font-semibold leading-[1.05]">
-              10 Systems.
+            <SectionLabel>01 — AI Projects</SectionLabel>
+            <h2 className="sec-title">
+              10 Systems. <em>Built and run.</em>
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-muted">
               Built, shipped and operated end to end — codenamed because several run live. Tap any
@@ -59,9 +57,9 @@ export default function Home() {
       <section id="work" className="border-t border-line bg-paper2 px-6 py-24 sm:py-32">
         <div className="mx-auto max-w-[1120px]">
           <Reveal className="max-w-[760px]">
-            <SectionLabel>Apps / Web</SectionLabel>
-            <h2 className="tracking-tighter2 text-[clamp(34px,5vw,56px)] font-semibold leading-[1.05]">
-              Client Portfolio.
+            <SectionLabel>02 — Apps / Web</SectionLabel>
+            <h2 className="sec-title">
+              Client <em>portfolio.</em>
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-muted">
               Delivered through <b className="font-semibold text-ink">SeaiLab</b> and{" "}
@@ -78,25 +76,23 @@ export default function Home() {
       </section>
 
       {/* ===== Proof — the dark "pro" moment ===== */}
-      <section id="proof" className="bg-[#1d1d1f] px-6 py-24 text-[#f5f5f7] sm:py-28">
+      <section id="proof" className="border-t border-line px-6 py-24 sm:py-28">
         <div className="mx-auto max-w-[1120px]">
           <Reveal>
-            <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#2997ff]">
-              Proof
-            </p>
+            <p className="snum">03 — Proof</p>
           </Reveal>
-          <Stagger className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#3a3a3c] bg-[#3a3a3c] lg:grid-cols-4">
+          <Stagger className="grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-line bg-line lg:grid-cols-4">
             {stats.map((s) => (
-              <StaggerItem key={s.l} className="bg-[#262628] px-6 py-8">
-                <div className="text-[clamp(32px,4.5vw,48px)] font-semibold leading-none tracking-tight">
+              <StaggerItem key={s.l} className="bg-paper px-6 py-8">
+                <div className="futura text-[clamp(32px,4.5vw,48px)] font-extrabold leading-none tracking-[-0.02em] text-accent">
                   {s.n}
                 </div>
-                <div className="mt-2.5 text-[12px] uppercase tracking-wider text-[#a1a1a6]">{s.l}</div>
+                <div className="mt-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-muted">{s.l}</div>
               </StaggerItem>
             ))}
           </Stagger>
           <Reveal delay={0.08}>
-            <p className="mt-8 max-w-[860px] text-[15px] leading-relaxed text-[#d2d2d7]">
+            <p className="mt-8 max-w-[860px] text-[15px] leading-relaxed text-muted">
               On the record: a Volkswagen service-operations platform across 200+ dealerships, a
               GDPR-compliant AI support system delivered in the Netherlands, and a luxury event
               ticketed end to end at Baur au Lac, Zürich.
@@ -120,11 +116,11 @@ export default function Home() {
           </Reveal>
           <div>
             <Reveal>
-              <SectionLabel>About</SectionLabel>
-              <h2 className="tracking-tighter2 text-[clamp(30px,4.2vw,46px)] font-semibold">
-                Victor Citroën
+              <SectionLabel>04 — About</SectionLabel>
+              <h2 className="sec-title">
+                Victor <em>Citroën</em>
               </h2>
-              <p className="mt-1.5 text-[15px] font-medium tracking-wide text-accent">
+              <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-accent">
                 AI Systems Builder &amp; Founder · Polypus Technologies, Zürich
               </p>
             </Reveal>
@@ -151,13 +147,13 @@ export default function Home() {
                   href="https://www.linkedin.com/in/victorcitroen/"
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[14px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[14px] font-medium text-accent transition-colors hover:bg-[rgba(206,169,108,0.06)]"
                 >
                   LinkedIn ↗
                 </a>
                 <a
                   href="/cv.pdf"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)]"
                 >
                   Download CV
                 </a>
@@ -171,7 +167,7 @@ export default function Home() {
       <section id="record" className="border-t border-line bg-paper2 px-6 py-24 sm:py-32">
         <div className="mx-auto max-w-[900px]">
           <Reveal>
-            <SectionLabel>Record</SectionLabel>
+            <SectionLabel>05 — Record</SectionLabel>
           </Reveal>
           <Stagger className="mt-4">
             {experience.map((j) => (
@@ -188,7 +184,7 @@ export default function Home() {
           </Stagger>
           <Reveal delay={0.08}>
             <p className="mt-10 text-[14px] leading-[1.9] text-muted">
-              <span className="mr-2 font-semibold uppercase tracking-wider text-accent text-[11px]">Named work</span>
+              <span className="mr-2 text-[11px] font-bold uppercase tracking-[0.24em] text-accent">Named work</span>
               {clients.join("  ·  ")}
             </p>
           </Reveal>
@@ -199,9 +195,9 @@ export default function Home() {
       <section id="events" className="border-t border-line px-6 py-24 sm:py-32">
         <div className="mx-auto max-w-[900px]">
           <Reveal>
-            <SectionLabel>Events</SectionLabel>
-            <h2 className="tracking-tighter2 text-[clamp(30px,4.2vw,46px)] font-semibold leading-[1.08]">
-              Out in the field.
+            <SectionLabel>06 — Events</SectionLabel>
+            <h2 className="sec-title">
+              Out in <em>the field.</em>
             </h2>
             <p className="mt-4 max-w-[620px] text-[16px] leading-relaxed text-muted">
               Hackathons, talks and the rooms where the AI scene actually meets.
@@ -210,7 +206,7 @@ export default function Home() {
           <Stagger className="mt-10 grid grid-cols-1 gap-5">
             {events.map((e) => (
               <StaggerItem key={e.title}>
-                <div className="overflow-hidden rounded-3xl border border-line bg-paper2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.22)]">
+                <div className="overflow-hidden rounded-[14px] border border-line bg-paper2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.22)]">
                   {e.img && (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
@@ -242,9 +238,9 @@ export default function Home() {
       <section id="contact" className="border-t border-line px-6 py-28 sm:py-36">
         <div className="mx-auto max-w-[820px] text-center">
           <Reveal>
-            <SectionLabel>Contact</SectionLabel>
-            <h2 className="tracking-tighter2 text-[clamp(30px,4.6vw,52px)] font-semibold leading-[1.08]">
-              Something should exist?
+            <SectionLabel className="center">07 — Contact</SectionLabel>
+            <h2 className="sec-title">
+              Something should <em>exist?</em>
             </h2>
             <p className="mx-auto mt-5 max-w-[520px] text-[16.5px] leading-relaxed text-muted">
               Open to consulting engagements and senior AI roles in Zürich and across Switzerland.

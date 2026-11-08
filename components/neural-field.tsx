@@ -11,8 +11,8 @@ import { useReducedMotion } from "framer-motion";
 type Node = { x: number; y: number; vx: number; vy: number; r: number; hue: 0 | 1 };
 type Pulse = { a: number; b: number; t: number; speed: number };
 
-const BLUE = "0,113,227";
-const VIOLET = "94,92,230";
+const BLUE = "206,169,108";
+const VIOLET = "230,201,141";
 const LINK_DIST = 150;
 
 export function NeuralField() {

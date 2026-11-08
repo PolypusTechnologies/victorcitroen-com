@@ -195,7 +195,7 @@ export function QrPanel() {
             <button
               onClick={downloadSvg}
               disabled={!svg}
-              className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+              className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
             >
               Download SVG
             </button>
@@ -266,7 +266,7 @@ function Chip({
       onClick={onClick}
       className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
         active
-          ? "border-accent bg-[rgba(0,113,227,0.08)] text-accent"
+          ? "border-accent bg-[rgba(206,169,108,0.08)] text-accent"
           : "border-line text-muted hover:text-ink"
       }`}
     >

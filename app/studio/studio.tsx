@@ -117,7 +117,7 @@ export function Studio({ onLock }: { onLock: () => void }) {
               onClick={() => setTab(id)}
               className={`rounded-full px-5 py-2 text-[14px] font-medium transition-colors ${
                 tab === id
-                  ? "bg-ink text-white"
+                  ? "bg-black text-white"
                   : "border border-line text-muted hover:text-ink"
               }`}
             >
@@ -414,7 +414,7 @@ function HuntPanel({
           <button
             onClick={run}
             disabled={status === "running"}
-            className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+            className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
           >
             {status === "running" ? "Harvesting…" : "Run hunt"}
           </button>
@@ -543,14 +543,14 @@ function ResultCard({
           className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
             saved
               ? "border border-line text-muted"
-              : "bg-ink text-white hover:opacity-90"
+              : "bg-black text-white hover:opacity-90"
           }`}
         >
           {saved ? "Saved ✓" : "Save to pipeline"}
         </button>
         <a
           href={draftMailto({ name, email, primaryFocus: row.primaryFocus })}
-          className="rounded-full border border-line px-4 py-2 text-[13px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+          className="rounded-full border border-line px-4 py-2 text-[13px] font-medium text-accent transition-colors hover:bg-[rgba(206,169,108,0.06)]"
         >
           Draft email
         </a>
@@ -619,7 +619,7 @@ function TargetListsPanel({
                 className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
                   unsaved.length === 0
                     ? "border border-line text-muted"
-                    : "bg-ink text-white hover:opacity-90"
+                    : "bg-black text-white hover:opacity-90"
                 }`}
               >
                 {unsaved.length === 0
@@ -649,7 +649,7 @@ function TargetListsPanel({
 
 /* ============================ Events ============================ */
 const PRIORITY_STYLE: Record<StudioEvent["priority"], string> = {
-  "must-go": "bg-[rgba(0,113,227,0.1)] text-accent",
+  "must-go": "bg-[rgba(206,169,108,0.1)] text-accent",
   "worth it": "bg-paper text-ink",
   optional: "bg-paper text-muted",
 };
@@ -1139,7 +1139,7 @@ function EnrichPanel() {
         />
         <button
           onClick={() => url.trim() && setRunUrl(url.trim())}
-          className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+          className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)]"
         >
           Enrich
         </button>
@@ -1223,7 +1223,7 @@ function EnrichRunner({ url, auto = false }: { url: string; auto?: boolean }) {
         <button
           onClick={run}
           disabled={status === "running"}
-          className="rounded-full border border-line px-4 py-2 text-[13px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)] disabled:opacity-60"
+          className="rounded-full border border-line px-4 py-2 text-[13px] font-medium text-accent transition-colors hover:bg-[rgba(206,169,108,0.06)] disabled:opacity-60"
         >
           {status === "running" ? "Enriching…" : "Run enrichment"}
         </button>
@@ -1333,7 +1333,7 @@ function Chip({
       onClick={onClick}
       className={`rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
         active
-          ? "border-accent bg-[rgba(0,113,227,0.08)] text-accent"
+          ? "border-accent bg-[rgba(206,169,108,0.08)] text-accent"
           : "border-line text-muted hover:text-ink"
       }`}
     >

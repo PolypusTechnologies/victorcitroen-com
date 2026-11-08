@@ -47,7 +47,7 @@ function BeltTile({
           onOpen(s);
         }
       }}
-      className={`group/tile w-[240px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-line bg-paper2 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(0,113,227,0.55)] hover:shadow-[0_20px_48px_-24px_rgba(0,113,227,0.35)] sm:w-[280px] ${
+      className={`group/tile w-[240px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-line bg-paper2 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(206,169,108,0.55)] hover:shadow-[0_20px_48px_-24px_rgba(206,169,108,0.35)] sm:w-[280px] ${
         dup ? "vc-belt-dup" : ""
       }`}
     >
@@ -185,7 +185,7 @@ function DemoRequestForm({ s, onBack }: { s: System; onBack: () => void }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+          className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Request access"}
         </button>
@@ -236,7 +236,7 @@ function SystemModal({ s, onClose }: { s: System; onClose: () => void }) {
       aria-label={s.name}
     >
       <div
-        className="absolute inset-0 bg-[rgba(29,29,31,0.45)] backdrop-blur-md"
+        className="absolute inset-0 bg-[rgba(5,6,8,0.72)] backdrop-blur-md"
         onClick={onClose}
         aria-hidden
       />
@@ -288,14 +288,14 @@ function SystemModal({ s, onClose }: { s: System; onClose: () => void }) {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => setView("form")}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)]"
                 >
                   Try it live <span aria-hidden>→</span>
                 </button>
                 <a
                   href="#contact"
                   onClick={onClose}
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[15px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[15px] font-medium text-accent transition-colors hover:bg-[rgba(206,169,108,0.06)]"
                 >
                   Ask me about it
                 </a>
@@ -347,7 +347,7 @@ function DemoPicker({
       aria-label="Pick a project type"
     >
       <div
-        className="absolute inset-0 bg-[rgba(29,29,31,0.45)] backdrop-blur-md"
+        className="absolute inset-0 bg-[rgba(5,6,8,0.72)] backdrop-blur-md"
         onClick={onClose}
         aria-hidden
       />
@@ -376,7 +376,7 @@ function DemoPicker({
             <li key={s.code}>
               <button
                 onClick={() => onPick(s)}
-                className="group/row flex w-full items-center gap-4 px-7 py-3.5 text-left transition-colors hover:bg-[rgba(0,113,227,0.05)]"
+                className="group/row flex w-full items-center gap-4 px-7 py-3.5 text-left transition-colors hover:bg-[rgba(206,169,108,0.05)]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -425,13 +425,13 @@ export function SystemsBoard({ items }: { items: System[] }) {
       <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={() => setPicking(true)}
-          className="rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+          className="rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)]"
         >
           Test demo
         </button>
         <button
           onClick={() => openBuilder()}
-          className="rounded-full border border-line px-7 py-3.5 text-[15px] font-medium text-accent transition-colors hover:bg-[rgba(0,113,227,0.06)]"
+          className="rounded-full border border-line px-7 py-3.5 text-[15px] font-medium text-accent transition-colors hover:bg-[rgba(206,169,108,0.06)]"
         >
           Build yours →
         </button>

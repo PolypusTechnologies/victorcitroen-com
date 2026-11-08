@@ -10,7 +10,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
    autoplay loop with a tap-for-sound toggle. Cut from the systems' own films. */
 function ShowreelCard() {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-line bg-ink shadow-[0_40px_110px_-40px_rgba(0,0,0,0.45)]">
+    <div className="relative overflow-hidden rounded-[14px] border border-line bg-black shadow-[0_40px_110px_-40px_rgba(0,0,0,0.45)]">
       <video
         src="/assets/vc-trailer.mp4?v=6"
         poster="/assets/vc-trailer-poster.jpg?v=6"
@@ -23,7 +23,7 @@ function ShowreelCard() {
       />
       <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 backdrop-blur-sm">
         <span className="vc-dot inline-block h-2 w-2 rounded-full bg-accent" />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
           Showreel · 10 systems
         </span>
       </div>
@@ -41,68 +41,43 @@ export function Hero() {
   });
 
   return (
-    <header className="relative overflow-hidden px-6 pt-36 pb-24 text-center sm:pt-44 sm:pb-28">
-      {/* generated circuit render — faint depth layer */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-30 bg-cover bg-center opacity-70"
-        style={{
-          backgroundImage: "url(/assets/hero-tech.jpg)",
-          maskImage: "radial-gradient(140% 95% at 50% 18%, #000 10%, transparent 80%)",
-          WebkitMaskImage: "radial-gradient(140% 95% at 50% 18%, #000 10%, transparent 80%)",
-        }}
-        aria-hidden
-      />
-      {/* the living neural field — nodes, synapses and signals; follows the cursor */}
-      <div className="pointer-events-none absolute inset-0 -z-20" aria-hidden>
+    <header className="relative overflow-hidden border-b border-line px-[clamp(20px,5vw,64px)] pb-24 pt-32 sm:pb-28 sm:pt-40">
+      {/* the living neural field — gold nodes and signals; follows the cursor */}
+      <div className="pointer-events-none absolute inset-0 -z-20 opacity-70" aria-hidden>
         <NeuralField />
       </div>
-      {/* white wash so the type stays crisp over the motion */}
+      {/* dark wash so the type stays crisp over the motion */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
-        style={{ background: "radial-gradient(90% 62% at 50% 44%, rgba(245,245,247,0.55) 0%, rgba(245,245,247,0.18) 62%, rgba(245,245,247,0) 100%)" }}
+        style={{ background: "radial-gradient(80% 70% at 30% 50%, rgba(8,9,11,0.82) 0%, rgba(8,9,11,0.4) 60%, rgba(8,9,11,0) 100%)" }}
         aria-hidden
       />
-      {/* slow-drifting aurora */}
       <div className="vc-aurora vc-aurora-a pointer-events-none absolute -z-10" aria-hidden />
-      <div className="vc-aurora vc-aurora-b pointer-events-none absolute -z-10" aria-hidden />
 
-      {/* SWADS-style split: story left, live showreel right (stacked on mobile) */}
-      <div className="mx-auto grid max-w-[1280px] items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:text-left">
+      {/* story left, live showreel right (stacked on mobile) */}
+      <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div>
-          <motion.p
-            {...rise(0)}
-            className="mb-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent"
-          >
-            AI Systems Builder &amp; Founder · Zürich
+          <motion.p {...rise(0)} className="snum">
+            00 — AI Systems Builder &amp; Founder · Zürich
           </motion.p>
           <motion.h1
             {...rise(1)}
-            className="tracking-tighter2 text-[clamp(56px,9vw,108px)] font-semibold leading-[0.92]"
+            className="disp text-[clamp(52px,8.4vw,104px)] font-medium leading-[0.95] tracking-[-0.03em]"
           >
-            Victor <span className="text-accent">Citroën</span>
+            Victor <span className="serif-it text-accent">Citroën</span>
           </motion.h1>
           <motion.p
             {...rise(2)}
-            className="mx-auto mt-8 max-w-[640px] text-[clamp(19px,2.4vw,27px)] font-medium leading-[1.35] tracking-tight text-ink lg:mx-0 lg:max-w-[520px]"
+            className="mt-7 max-w-[520px] text-[clamp(18px,2.1vw,24px)] leading-[1.4] tracking-[-0.01em] text-ink/90"
           >
             I build AI systems, run them in the real world, and keep what they teach.
           </motion.p>
 
-          <motion.div
-            {...rise(3)}
-            className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
-          >
-            <a
-              href="#systems"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
-            >
-              See the systems
-              <span className="transition-transform group-hover:translate-y-0.5">↓</span>
+          <motion.div {...rise(3)} className="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#systems" className="btn-outline">
+              See the systems <span aria-hidden>↓</span>
             </a>
-            <button
-              onClick={() => openBuilder()}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-paper/60 px-6 py-3 text-[15px] font-medium text-accent backdrop-blur-sm transition-colors hover:bg-[rgba(0,113,227,0.06)]"
-            >
+            <button onClick={() => openBuilder()} className="btn-gold">
               Build your AI system ✦
             </button>
           </motion.div>
@@ -112,7 +87,7 @@ export function Hero() {
           <ShowreelCard />
           <button
             onClick={() => openBuilder()}
-            className="mt-4 w-full rounded-full bg-ink py-3.5 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
+            className="mt-4 w-full rounded-[3px] border border-line py-3.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] sm:text-[11.5px] sm:tracking-[0.22em] text-ink transition-colors hover:border-accent hover:text-accent"
           >
             Request a demo · Build your AI system →
           </button>

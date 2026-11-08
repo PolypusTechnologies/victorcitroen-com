@@ -104,7 +104,7 @@ export function StudioGate() {
           )}
           <button
             type="submit"
-            className="mt-4 w-full rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+            className="mt-4 w-full rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-on-accent transition-colors hover:bg-[var(--accent-hover)]"
           >
             Unlock
           </button>
