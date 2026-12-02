@@ -182,14 +182,14 @@ export const stackEng: string[] = [
 
 export type WorkItem = { img: string; title: string; loc: string; ct: string; href?: string };
 export const work: WorkItem[] = [
-  { img: "/assets/swads.jpg", title: "SWADS", loc: "Zürich, Switzerland", ct: "Wearable-media platform · site + AI CRM", href: "https://swisswads.ch" },
-  { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Zürich, Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
-  { img: "/assets/soruel.jpg", title: "Soruel", loc: "Miami, USA", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
-  { img: "/assets/hanaboua.jpg", title: "Hana Boua", loc: "Zürich ↔ Marrakech", ct: "Personal brand · skincare & events", href: "https://hanaboua.com" },
   { img: "/assets/servicexpress.jpg", title: "VW Service Xpress", loc: "Mexico", ct: "Service-ops · 200+ dealerships" },
   { img: "/assets/uptime.jpg", title: "International Trucks — Uptime", loc: "Mexico", ct: "Workforce compliance" },
   { img: "/assets/varkalai.jpg", title: "Varkalai — Cradle of Fate", loc: "USD 500K-funded", ct: "PC game · COO / Product Owner" },
   { img: "/assets/sheldon.jpg", title: "Sheldon", loc: "Argentina", ct: "AI commercial assistant" },
+  { img: "/assets/swads.jpg", title: "SWADS", loc: "Zürich, Switzerland", ct: "Wearable-media platform · site + AI CRM", href: "https://swisswads.ch" },
+  { img: "/assets/thecircle.jpg", title: "The Circle Zürich", loc: "Zürich, Switzerland", ct: "Luxury event · RSVP & guest CRM", href: "https://thecirclezurich.ch" },
+  { img: "/assets/soruel.jpg", title: "Soruel", loc: "Miami, USA", ct: "Botanical hair-care e-commerce", href: "https://soruel.com" },
+  { img: "/assets/hanaboua.jpg", title: "Hana Boua", loc: "Zürich ↔ Marrakech", ct: "Personal brand · skincare & events", href: "https://hanaboua.com" },
   { img: "/assets/tripsafety.jpg", title: "Trip Safety", loc: "United States", ct: "Student-safety platform" },
   { img: "/assets/goeducational.jpg", title: "GO Educational Tours", loc: "United States", ct: "Travel + trip builder" },
   { img: "/assets/zanarplus.jpg", title: "ZanarPlus", loc: "Colombia", ct: "Healthcare platform" },
