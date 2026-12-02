@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
         destination: "https://victorcitroen.com/:path*",
         permanent: true,
       },
+      // Hub removed 2026-12-02 — the front door is the consultancy site.
+      { source: "/", destination: "/systems", permanent: false },
       { source: "/media", destination: "https://vccmedia.ch/", permanent: true },
       { source: "/media/:path*", destination: "https://vccmedia.ch/:path*", permanent: true },
     ];
