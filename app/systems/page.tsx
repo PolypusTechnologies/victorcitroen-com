@@ -125,24 +125,31 @@ export default function Home() {
                 Victor Citroën
               </h2>
               <p className="mt-1.5 text-[15px] font-medium tracking-wide text-accent">
-                AI Systems Builder &amp; Founder · Polypus Technologies, Zürich
+                Forward Deployed AI Engineer · LLM Systems &amp; Product · Zürich
               </p>
             </Reveal>
             <Reveal delay={0.06}>
               <div className="mt-6 max-w-[620px] space-y-4 text-[15.5px] leading-relaxed text-muted">
                 <p>
-                  Ten-plus years building and shipping technology across Europe, LATAM and the US — a
-                  software studio in Caracas, a funded game studio as COO, enterprise platforms, and
-                  now a fleet of AI systems run from Zürich.
+                  Almost ten years across fintech, enterprise software and AI products in Europe, LATAM
+                  and the US. Most recently I designed and shipped a production LLM system: a two-model
+                  gateway (local Ollama + Anthropic Claude) with confidence-scored routing, PII
+                  redaction and GDPR-grade audit logging.
                 </p>
                 <p>
-                  Hands-on with the whole stack: agents, automation, media pipelines, data products.
-                  Technical enough to build it, commercial enough to ship it and make it pay.
+                  Before that I sold knowledge-graph AI to tier-1 banks in London, co-founded a
+                  software studio that served 40+ clients in 10+ countries (including a platform
+                  across 200+ Volkswagen Mexico dealerships), and led product and technology as
+                  co-founder of a USD 500K-funded PC game.
+                </p>
+                <p>
+                  Today I build daily with Claude Code, MCP and multi-agent workflows, shipping in days
+                  what used to take a team weeks. I'm technical enough to build it and commercial enough
+                  to ship it.
                 </p>
               </div>
               <p className="mt-6 text-[13.5px] text-muted">
-                Dutch, Spanish &amp; English — native · Italian — professional · Portuguese —
-                conversational · German — improving in Zürich
+                Dutch, Spanish &amp; English — native · Italian B2 · Portuguese B1 · German A2
               </p>
             </Reveal>
             <Reveal delay={0.1}>
