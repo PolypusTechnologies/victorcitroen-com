@@ -131,7 +131,7 @@ export default function Home() {
             <Reveal delay={0.06}>
               <div className="mt-6 max-w-[620px] space-y-4 text-[15.5px] leading-relaxed text-muted">
                 <p>
-                  Almost ten years across fintech, enterprise software and AI products in Europe, LATAM
+                  Ten years across fintech, enterprise software and AI products in Europe, LATAM
                   and the US. Most recently I designed and shipped a production LLM system: a two-model
                   gateway (local Ollama + Anthropic Claude) with confidence-scored routing, PII
                   redaction and GDPR-grade audit logging.
